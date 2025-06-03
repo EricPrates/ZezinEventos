@@ -1,4 +1,4 @@
-package Zezin.eventos.com.Model;
+package Zezin.eventos.com.Model.ZezinEventos;
 
 import Zezin.eventos.com.Model.Usuario.Usuario;
 
