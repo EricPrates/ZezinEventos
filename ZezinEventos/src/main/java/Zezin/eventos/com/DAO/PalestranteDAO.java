@@ -1,20 +1,29 @@
 package Zezin.eventos.com.DAO;
 
+import Zezin.eventos.com.DAO.conexao.ConnectionFactory;
+import Zezin.eventos.com.Model.Usuario.Palestrante;
+
+import java.sql.Connection;
 import java.util.ArrayList;
 
-public class PalestranteDAO implements IGenericsDAO{
+public class PalestranteDAO implements IGenericsDAO <Palestrante, Integer>{
     @Override
-    public void inserir(Object obj) throws Exception {
-        
+    public void inserir(Palestrante obj) throws Exception {
+        if(obj.getNome().isEmpty()){
+            throw new Exception("O nome do Palestrante não pode ser nulo");
+        }
+        Connection c = ConnectionFactory.getConnection();
+
+
     }
 
     @Override
-    public void apagar(Object id) throws Exception {
+    public void apagar(Integer id) throws Exception {
 
     }
 
     @Override
-    public void alterar(Object obj) throws Exception {
+    public void alterar(Palestrante obj) throws Exception {
 
     }
 
@@ -24,7 +33,8 @@ public class PalestranteDAO implements IGenericsDAO{
     }
 
     @Override
-    public Object buscarPelaChave(Object id) throws Exception {
+    public Palestrante buscarPelaChave(Integer id) throws Exception {
         return null;
     }
+
 }

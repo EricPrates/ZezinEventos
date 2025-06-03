@@ -12,7 +12,7 @@ public class ConnectionFactory {
         Class.forName("com.mysql.cj.jdbc.Driver");
 
         return DriverManager.getConnection(
-                "jdbc:mysql://localhost:3306/ZezinEventos"
+                "jdbc:mysql://localhost:3306/zezineventos"
                 , "root"
                 , "root123");
     }

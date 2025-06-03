@@ -1,20 +1,22 @@
 package Zezin.eventos.com.DAO;
 
+import Zezin.eventos.com.Model.Usuario.Participante;
+
 import java.util.ArrayList;
 
-public class ParticipanteDAO implements IGenericsDAO {
+public class ParticipanteDAO implements IGenericsDAO <Participante, Integer> {
     @Override
-    public void inserir(Object obj) throws Exception {
+    public void inserir(Participante obj) throws Exception {
 
     }
 
     @Override
-    public void apagar(Object id) throws Exception {
+    public void apagar(Integer id) throws Exception {
 
     }
 
     @Override
-    public void alterar(Object obj) throws Exception {
+    public void alterar(Participante obj) throws Exception {
 
     }
 
@@ -24,7 +26,7 @@ public class ParticipanteDAO implements IGenericsDAO {
     }
 
     @Override
-    public Object buscarPelaChave(Object id) throws Exception {
+    public Participante buscarPelaChave(Integer id) throws Exception {
         return null;
     }
 }

@@ -1,21 +1,23 @@
 package Zezin.eventos.com.DAO;
 
+import Zezin.eventos.com.Model.Usuario.Administrador;
+
 import java.util.ArrayList;
 
-public class AdministradorDAO implements IGenericsDAO {
+public class AdministradorDAO implements IGenericsDAO <Administrador, Integer> {
 
     @Override
-    public void inserir(Object obj) throws Exception {
+    public void inserir( Administrador obj) throws Exception {
 
     }
 
     @Override
-    public void apagar(Object id) throws Exception {
+    public void apagar( Integer id) throws Exception {
 
     }
 
     @Override
-    public void alterar(Object obj) throws Exception {
+    public void alterar( Administrador obj) throws Exception {
 
     }
 
@@ -25,7 +27,7 @@ public class AdministradorDAO implements IGenericsDAO {
     }
 
     @Override
-    public Object buscarPelaChave(Object id) throws Exception {
+    public Administrador buscarPelaChave( Integer id) throws Exception {
         return null;
     }
 }

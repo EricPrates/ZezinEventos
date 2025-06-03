@@ -1,5 +1,7 @@
 package Zezin.eventos.com.DAO;
 
+import Zezin.eventos.com.Model.Usuario.Participante;
+
 import java.util.ArrayList;
 
 public interface IGenericsDAO <C, K> {
@@ -8,4 +10,5 @@ public interface IGenericsDAO <C, K> {
     public void alterar(C obj)throws Exception;
     public ArrayList<C> buscarTodos() throws Exception;
     public C buscarPelaChave(K id) throws Exception;
+
 }
