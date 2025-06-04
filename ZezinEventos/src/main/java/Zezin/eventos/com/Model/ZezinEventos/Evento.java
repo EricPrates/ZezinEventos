@@ -1,5 +1,6 @@
 package Zezin.eventos.com.Model.ZezinEventos;
 
+import Zezin.eventos.com.Model.Usuario.Administrador;
 import Zezin.eventos.com.Model.Usuario.Palestrante;
 import Zezin.eventos.com.Model.Usuario.Participante;
 import Zezin.eventos.com.Model.enuns.ELocal;
@@ -12,18 +13,20 @@ public class Evento {
     private int id;
     private String nome;
     private EtipoEvento tipo;
-    private ELocal Local;
+    private ELocal local;
     private LocalDateTime dataHora;
+    private Administrador adm;
     private ArrayList<Palestrante> palestrante;
     private ArrayList<Participante> participantes;
     private int vagas;
 
-    public Evento(int id, String nome, EtipoEvento tipo, ELocal local, LocalDateTime dataHora, ArrayList<Palestrante> palestrante, ArrayList<Participante> participantes, int vagas) {
+    public Evento(int id, String nome, EtipoEvento tipo, ELocal local, LocalDateTime dataHora, Administrador adm, ArrayList<Palestrante> palestrante, ArrayList<Participante> participantes, int vagas) {
         this.id = id;
         this.nome = nome;
         this.tipo = tipo;
-        Local = local;
+        this.local = local;
         this.dataHora = dataHora;
+        this.adm = adm;
         this.palestrante = palestrante;
         this.participantes = participantes;
         this.vagas = vagas;
@@ -59,11 +62,11 @@ public class Evento {
     }
 
     public ELocal getLocal() {
-        return Local;
+        return local;
     }
 
     public void setLocal(ELocal local) {
-        Local = local;
+        local = local;
     }
 
     public LocalDateTime getDataHora() {
