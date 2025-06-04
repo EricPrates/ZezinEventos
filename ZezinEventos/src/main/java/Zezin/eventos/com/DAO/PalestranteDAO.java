@@ -1,18 +1,18 @@
 package Zezin.eventos.com.DAO;
-
 import Zezin.eventos.com.DAO.conexao.ConnectionFactory;
 import Zezin.eventos.com.Model.Usuario.Palestrante;
-import Zezin.eventos.com.Model.Usuario.Usuario;
+import Zezin.eventos.com.Model.Usuario.Palestrante;
 import Zezin.eventos.com.Model.ZezinEventos.Evento;
-import Zezin.eventos.com.Model.ZezinEventos.ZezinEventos;
-import static Zezin.eventos.com.Main.zev;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
 
-public class PalestranteDAO implements IGenericsDAO <Palestrante, Integer>{
-    @Override
+import static Zezin.eventos.com.Main.zev;
+
+public class PalestranteDAO implements IGenericsDAO <Palestrante, Integer>, IUserDAO <Palestrante>{
+
     public void inserir(Palestrante obj) throws Exception {
         if(obj.getNome().isEmpty()){
             throw new Exception("O nome do Palestrante não pode ser nulo");
@@ -20,11 +20,11 @@ public class PalestranteDAO implements IGenericsDAO <Palestrante, Integer>{
         Connection c = ConnectionFactory.getConnection();
 
         String sql = "INSERT INTO `zezineventos`.`palestrante`\n" +
-                    "(`nome`,\n" +
-                    "`login`,\n" +
-                    "`senha`)\n" +
-                    "VALUES\n" +
-                    "(?,?,md5(?)) ";
+                "(`nome`,\n" +
+                "`login`,\n" +
+                "`senha`)\n" +
+                "VALUES\n" +
+                "(?,?,md5(?)) ";
 
         PreparedStatement pst = c.prepareStatement(sql);
 
@@ -37,7 +37,7 @@ public class PalestranteDAO implements IGenericsDAO <Palestrante, Integer>{
     public boolean verificaValidadeId(Integer id){
         int idMaior = 0;
         for(Evento ev : zev.getEventos()){
-            for(Palestrante palestrante: ev.getPalestrante()){
+            for(Palestrante palestrante: ev.getPalestrantes()){
                 if(palestrante.getId() > idMaior ){
                     idMaior = palestrante.getId();
                 }
@@ -70,8 +70,8 @@ public class PalestranteDAO implements IGenericsDAO <Palestrante, Integer>{
                 "SET\n" +
                 "`nome` = ?,\n" +
                 "`login` = ?,\n" +
-               // "`senha` = ?\n" +
-                "WHERE `idParticipante` = ?";
+                // "`senha` = ?\n" +
+                "WHERE `idPalestrante` = ?";
 
         PreparedStatement pst = c.prepareStatement(sql);
 
@@ -109,4 +109,15 @@ public class PalestranteDAO implements IGenericsDAO <Palestrante, Integer>{
         return null;
     }
 
+    @Override
+    public Palestrante buscarPeloLoginSenha() {
+        return null;
+    }
+
+    @Override
+    public Palestrante alteraSenha() {
+        return null;
+    }
 }
+
+

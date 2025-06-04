@@ -1,6 +1,7 @@
 package Zezin.eventos.com.DAO;
 
 import Zezin.eventos.com.DAO.conexao.ConnectionFactory;
+import Zezin.eventos.com.Model.Usuario.Palestrante;
 import Zezin.eventos.com.Model.Usuario.Participante;
 import Zezin.eventos.com.Model.Usuario.Participante;
 import Zezin.eventos.com.Model.ZezinEventos.Evento;
@@ -12,7 +13,7 @@ import java.util.ArrayList;
 
 import static Zezin.eventos.com.Main.zev;
 
-public class ParticipanteDAO implements IGenericsDAO <Participante, Integer> {
+public class ParticipanteDAO implements IGenericsDAO <Participante, Integer>, IUserDAO <Palestrante> {
     @Override
     public void inserir(Participante obj) throws Exception {
         if(obj.getNome().isEmpty()){
@@ -107,6 +108,16 @@ public class ParticipanteDAO implements IGenericsDAO <Participante, Integer> {
 
     @Override
     public Participante buscarPelaChave(Integer id) throws Exception {
+        return null;
+    }
+
+    @Override
+    public Palestrante buscarPeloLoginSenha() {
+        return null;
+    }
+
+    @Override
+    public Palestrante alteraSenha() {
         return null;
     }
 }

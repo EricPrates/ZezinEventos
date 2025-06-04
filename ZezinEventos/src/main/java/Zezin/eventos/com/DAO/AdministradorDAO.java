@@ -1,33 +1,122 @@
 package Zezin.eventos.com.DAO;
 
+import Zezin.eventos.com.DAO.conexao.ConnectionFactory;
 import Zezin.eventos.com.Model.Usuario.Administrador;
+import Zezin.eventos.com.Model.Usuario.Administrador;
+import Zezin.eventos.com.Model.ZezinEventos.Evento;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.util.ArrayList;
 
-public class AdministradorDAO implements IGenericsDAO <Administrador, Integer> {
+import static Zezin.eventos.com.Main.zev;
 
+public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, IUserDAO <Administrador> {
+
+    public void inserir(Administrador obj) throws Exception {
+        if(obj.getNome().isEmpty()){
+            throw new Exception("O nome do Administrador não pode ser nulo");
+        }
+        Connection c = ConnectionFactory.getConnection();
+
+        String sql = "INSERT INTO `zezineventos`.`administrador`\n" +
+                "(`nome`,\n" +
+                "`login`,\n" +
+                "`senha`)\n" +
+                "VALUES\n" +
+                "(?,?,md5(?)) ";
+
+        PreparedStatement pst = c.prepareStatement(sql);
+
+        pst.setString(1, obj.getNome());
+        pst.setString(2, obj.getLogin());
+        pst.setString(3, obj.getSenha());
+
+        pst.execute();
+    }
+    public boolean verificaValidadeId(Integer id){
+        int idMaior = 0;
+        for(Evento ev : zev.getEventos()){
+            if(ev.getAdm().getId() < idMaior){
+                idMaior = ev.getAdm().getId();
+            }
+
+        }
+
+        return id <= idMaior;
+    }
     @Override
-    public void inserir( Administrador obj) throws Exception {
+    public void apagar(Integer id) throws Exception {
+        if(!verificaValidadeId(id)){
+            throw new Exception("Informe um id válido");
+        }
+
+        Connection c = ConnectionFactory.getConnection();
+
+        String sql = "DELETE FROM `zezineventos`.`administrador`\n" +
+                "WHERE id = ? \n";
+
+        PreparedStatement pst = c.prepareStatement(sql);
+        pst.setInt(1,id);
 
     }
 
     @Override
-    public void apagar( Integer id) throws Exception {
+    public void alterar(Administrador obj) throws Exception {
 
-    }
+        Connection c = ConnectionFactory.getConnection();
 
-    @Override
-    public void alterar( Administrador obj) throws Exception {
+        String sql = "UPDATE `zezineventos`.`administrador`\n" +
+                "SET\n" +
+                "`nome` = ?,\n" +
+                "`login` = ?,\n" +
+                // "`senha` = ?\n" +
+                "WHERE `idAdministrador` = ?";
+
+        PreparedStatement pst = c.prepareStatement(sql);
+
+        pst.setString(1,obj.getNome());
+        pst.setString(2,obj.getLogin());
 
     }
 
     @Override
     public ArrayList buscarTodos() throws Exception {
+
+        Connection c = ConnectionFactory.getConnection();
+        String sql = "SELECT `administrador`.`idAdministrador`,\n" +
+                "    `administrador`.`nome`,\n" +
+                "    `administrador`.`login`,\n" +
+                "    `administrador`.`senha`\n" +
+                "FROM `zezineventos`.`administrador` ";
+
+        ArrayList <Administrador> lista = new ArrayList<>();
+        PreparedStatement pst = c.prepareStatement(sql);
+
+        ResultSet rs = pst.executeQuery();
+        while (rs.next()){
+            Administrador p = new Administrador();
+            p.setNome(rs.getString(2));
+            p.setLogin(rs.getString(3));
+            p.setSenha(rs.getString(4));
+            lista.add(p);
+        }
+        return lista;
+    }
+
+    @Override
+    public Administrador buscarPelaChave(Integer id) throws Exception {
         return null;
     }
 
     @Override
-    public Administrador buscarPelaChave( Integer id) throws Exception {
+    public Administrador buscarPeloLoginSenha() {
+        return null;
+    }
+
+    @Override
+    public Administrador alteraSenha() {
         return null;
     }
 }
