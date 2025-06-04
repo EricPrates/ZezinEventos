@@ -16,25 +16,25 @@ public class Evento {
     private ELocal local;
     private LocalDateTime dataHora;
     private Administrador adm;
-    private ArrayList<Palestrante> palestrante;
+    private ArrayList<Palestrante> palestrantes;
     private ArrayList<Participante> participantes;
     private int vagas;
 
-    public Evento(int id, String nome, EtipoEvento tipo, ELocal local, LocalDateTime dataHora, Administrador adm, ArrayList<Palestrante> palestrante, ArrayList<Participante> participantes, int vagas) {
+    public Evento(int id, String nome, EtipoEvento tipo, ELocal local, LocalDateTime dataHora, Administrador adm, ArrayList<Palestrante> palestrantes, ArrayList<Participante> participantes, int vagas) {
         this.id = id;
         this.nome = nome;
         this.tipo = tipo;
         this.local = local;
         this.dataHora = dataHora;
         this.adm = adm;
-        this.palestrante = palestrante;
+        this.palestrantes = palestrantes;
         this.participantes = participantes;
         this.vagas = vagas;
     }
 
     public Evento() {
         participantes = new ArrayList<>();
-        palestrante = new ArrayList<>();
+        palestrantes = new ArrayList<>();
     }
 
     public int getId() {
@@ -66,7 +66,7 @@ public class Evento {
     }
 
     public void setLocal(ELocal local) {
-        local = local;
+        this.local = local;
     }
 
     public LocalDateTime getDataHora() {
@@ -77,20 +77,20 @@ public class Evento {
         this.dataHora = dataHora;
     }
 
-    public ArrayList<Palestrante> getPalestrante() {
-        return palestrante;
+    public ArrayList<Palestrante> getPalestrantes() {
+        return palestrantes;
     }
 
-    public void setPalestrante(ArrayList<Palestrante> palestrante) {
-        this.palestrante = palestrante;
+    public void addPalestrante(Palestrante palestrante) {
+        this.palestrantes.add(palestrante);
     }
 
     public ArrayList<Participante> getParticipantes() {
         return participantes;
     }
 
-    public void setParticipantes(ArrayList<Participante> participantes) {
-        this.participantes = participantes;
+    public void addParticipante(Participante participante) {
+        this.participantes.add(participante);
     }
 
     public int getVagas() {
@@ -99,5 +99,13 @@ public class Evento {
 
     public void setVagas(int vagas) {
         this.vagas = vagas;
+    }
+
+    public Administrador getAdm() {
+        return adm;
+    }
+
+    public void setAdm(Administrador adm) {
+        this.adm = adm;
     }
 }

@@ -2,9 +2,13 @@ package Zezin.eventos.com.DAO;
 
 import Zezin.eventos.com.DAO.conexao.ConnectionFactory;
 import Zezin.eventos.com.Model.Usuario.Palestrante;
-
+import Zezin.eventos.com.Model.Usuario.Usuario;
+import Zezin.eventos.com.Model.ZezinEventos.Evento;
+import Zezin.eventos.com.Model.ZezinEventos.ZezinEventos;
+import static Zezin.eventos.com.Main.zev;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.util.ArrayList;
 
 public class PalestranteDAO implements IGenericsDAO <Palestrante, Integer>{
@@ -20,30 +24,84 @@ public class PalestranteDAO implements IGenericsDAO <Palestrante, Integer>{
                     "`login`,\n" +
                     "`senha`)\n" +
                     "VALUES\n" +
-                    "(?,?,md5(?));";
+                    "(?,?,md5(?)) ";
 
         PreparedStatement pst = c.prepareStatement(sql);
 
         pst.setString(1, obj.getNome());
         pst.setString(2, obj.getLogin());
         pst.setString(3, obj.getSenha());
-        
+
         pst.execute();
     }
-
+    public boolean verificaValidadeId(Integer id){
+        int idMaior = 0;
+        for(Evento ev : zev.getEventos()){
+            for(Palestrante palestrante: ev.getPalestrante()){
+                if(palestrante.getId() > idMaior ){
+                    idMaior = palestrante.getId();
+                }
+            }
+        }
+        return id <= idMaior;
+    }
     @Override
     public void apagar(Integer id) throws Exception {
+        if(!verificaValidadeId(id)){
+            throw new Exception("Informe um id válido");
+        }
+
+        Connection c = ConnectionFactory.getConnection();
+
+        String sql = "DELETE FROM `zezineventos`.`palestrante`\n" +
+                "WHERE id = ? \n";
+
+        PreparedStatement pst = c.prepareStatement(sql);
+        pst.setInt(1,id);
 
     }
 
     @Override
     public void alterar(Palestrante obj) throws Exception {
 
+        Connection c = ConnectionFactory.getConnection();
+
+        String sql = "UPDATE `zezineventos`.`palestrante`\n" +
+                "SET\n" +
+                "`nome` = ?,\n" +
+                "`login` = ?,\n" +
+               // "`senha` = ?\n" +
+                "WHERE `idParticipante` = ?";
+
+        PreparedStatement pst = c.prepareStatement(sql);
+
+        pst.setString(1,obj.getNome());
+        pst.setString(2,obj.getLogin());
+
     }
 
     @Override
     public ArrayList buscarTodos() throws Exception {
-        return null;
+
+        Connection c = ConnectionFactory.getConnection();
+        String sql = "SELECT `palestrante`.`idPalestrante`,\n" +
+                "    `palestrante`.`nome`,\n" +
+                "    `palestrante`.`login`,\n" +
+                "    `palestrante`.`senha`\n" +
+                "FROM `zezineventos`.`palestrante` ";
+
+        ArrayList <Palestrante> lista = new ArrayList<>();
+        PreparedStatement pst = c.prepareStatement(sql);
+
+        ResultSet rs = pst.executeQuery();
+        while (rs.next()){
+            Palestrante p = new Palestrante();
+            p.setNome(rs.getString(2));
+            p.setLogin(rs.getString(3));
+            p.setSenha(rs.getString(4));
+            lista.add(p);
+        }
+        return lista;
     }
 
     @Override
