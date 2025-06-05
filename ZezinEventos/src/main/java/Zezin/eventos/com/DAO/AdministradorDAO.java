@@ -107,7 +107,7 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
 
     @Override
     public Administrador buscarPelaChave(Integer id) throws Exception {
-        return null;
+
     }
 
     @Override

@@ -2,6 +2,7 @@ package Zezin.eventos.com.DAO;
 import Zezin.eventos.com.DAO.conexao.ConnectionFactory;
 import Zezin.eventos.com.Model.Usuario.Atracao;
 import Zezin.eventos.com.Model.ZezinEventos.Evento;
+import Zezin.eventos.com.Model.enuns.ETipoAtracao;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -108,7 +109,37 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
 
     @Override
     public Atracao buscarPelaChave(Integer id) throws Exception {
-        return null;
+        if(!verificaValidadeId(id) || id <= 0){
+            throw new Exception("Digite um id Válido");
+        }
+        else{
+            Connection c = ConnectionFactory.getConnection();
+
+            String sql = "SELECT `atracao`.`idAtracao`,\n" +
+                    "    `atracao`.`nome`,\n" +
+                    "    `atracao`.`login`,\n" +
+                    "    `atracao`.`senha`,\n" +
+                    "    `atracao`.`ETipoAtracao`,\n" +
+                    "    `atracao`.`preco`\n" +
+                    "FROM `zezineventos`.`atracao`\n" +
+                    "WHERE `atracao`.`idAtracao`= ?;";
+
+            PreparedStatement pst = c.prepareStatement(sql);
+            pst.setInt(1, id);
+
+            ResultSet rs = pst.executeQuery();
+
+            if(!rs.next()){
+                return null;
+            }
+            Atracao atracao = new Atracao();
+
+            atracao.setPreco(rs.getDouble("preco"));
+            atracao.setNome(rs.getString("nome"));
+            atracao.setLogin(rs.getString("login"));
+            atracao.setSenha(rs.getString("senha"));
+            atracao.setAtracao(ETipoAtracao.valueOf(rs.getString("ETipoAtracao")));
+        }
     }
 
     @Override

@@ -20,16 +20,17 @@ public class Evento {
     private ArrayList<Participante> participantes;
     private int vagas;
 
-    public Evento(int id, String nome, EtipoEvento tipo, ELocal local, LocalDateTime dataHora, Administrador adm, ArrayList<Atracao> atracoes, ArrayList<Participante> participantes, int vagas) {
+    public Evento(int id, String nome, EtipoEvento tipo, ELocal local, LocalDateTime dataHora, Administrador adm, ArrayList<Atracao> atracoes, ArrayList<Participante> participantes) {
         this.id = id;
         this.nome = nome;
         this.tipo = tipo;
         this.local = local;
         this.dataHora = dataHora;
+        this.vagas = local.getCapacidade();
         this.adm = adm;
         this.atracoes = atracoes;
         this.participantes = participantes;
-        this.vagas = vagas;
+
     }
 
     public Evento() {
@@ -97,8 +98,8 @@ public class Evento {
         return vagas;
     }
 
-    public void setVagas(int vagas) {
-        this.vagas = vagas;
+    public void  confirmarPresenca(int vagas) {
+        local.setConfirma(vagas);
     }
 
     public Administrador getAdm() {
@@ -107,5 +108,12 @@ public class Evento {
 
     public void setAdm(Administrador adm) {
         this.adm = adm;
+    }
+    public double valorTotalDoEvento(double tempoEvento){
+        double precoAtracoes = 0;
+        for(Atracao atr : atracoes){
+            precoAtracoes += atr.getPreco();
+        }
+        return  local.getPrecoLocacaoPorHora() * tempoEvento + precoAtracoes;
     }
 }
