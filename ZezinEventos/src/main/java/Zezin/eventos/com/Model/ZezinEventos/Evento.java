@@ -1,7 +1,7 @@
 package Zezin.eventos.com.Model.ZezinEventos;
 
 import Zezin.eventos.com.Model.Usuario.Administrador;
-import Zezin.eventos.com.Model.Usuario.Palestrante;
+import Zezin.eventos.com.Model.Usuario.Atracao;
 import Zezin.eventos.com.Model.Usuario.Participante;
 import Zezin.eventos.com.Model.enuns.ELocal;
 import Zezin.eventos.com.Model.enuns.EtipoEvento;
@@ -16,25 +16,25 @@ public class Evento {
     private ELocal local;
     private LocalDateTime dataHora;
     private Administrador adm;
-    private ArrayList<Palestrante> palestrantes;
+    private ArrayList<Atracao> atracoes;
     private ArrayList<Participante> participantes;
     private int vagas;
 
-    public Evento(int id, String nome, EtipoEvento tipo, ELocal local, LocalDateTime dataHora, Administrador adm, ArrayList<Palestrante> palestrantes, ArrayList<Participante> participantes, int vagas) {
+    public Evento(int id, String nome, EtipoEvento tipo, ELocal local, LocalDateTime dataHora, Administrador adm, ArrayList<Atracao> atracoes, ArrayList<Participante> participantes, int vagas) {
         this.id = id;
         this.nome = nome;
         this.tipo = tipo;
         this.local = local;
         this.dataHora = dataHora;
         this.adm = adm;
-        this.palestrantes = palestrantes;
+        this.atracoes = atracoes;
         this.participantes = participantes;
         this.vagas = vagas;
     }
 
     public Evento() {
         participantes = new ArrayList<>();
-        palestrantes = new ArrayList<>();
+        atracoes = new ArrayList<>();
     }
 
     public int getId() {
@@ -77,12 +77,12 @@ public class Evento {
         this.dataHora = dataHora;
     }
 
-    public ArrayList<Palestrante> getPalestrantes() {
-        return palestrantes;
+    public ArrayList<Atracao> getAtracoes() {
+        return atracoes;
     }
 
-    public void addPalestrante(Palestrante palestrante) {
-        this.palestrantes.add(palestrante);
+    public void addAtracao(Atracao atracao) {
+        this.atracoes.add(atracao);
     }
 
     public ArrayList<Participante> getParticipantes() {

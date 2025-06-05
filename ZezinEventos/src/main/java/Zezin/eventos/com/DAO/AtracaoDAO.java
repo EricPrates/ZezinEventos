@@ -1,7 +1,6 @@
 package Zezin.eventos.com.DAO;
 import Zezin.eventos.com.DAO.conexao.ConnectionFactory;
-import Zezin.eventos.com.Model.Usuario.Palestrante;
-import Zezin.eventos.com.Model.Usuario.Palestrante;
+import Zezin.eventos.com.Model.Usuario.Atracao;
 import Zezin.eventos.com.Model.ZezinEventos.Evento;
 
 import java.sql.Connection;
@@ -11,35 +10,38 @@ import java.util.ArrayList;
 
 import static Zezin.eventos.com.Main.zev;
 
-public class PalestranteDAO implements IGenericsDAO <Palestrante, Integer>, IUserDAO <Palestrante>{
+public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <Atracao>{
 
-    public void inserir(Palestrante obj) throws Exception {
+    public void inserir(Atracao obj) throws Exception {
         if(obj.getNome().isEmpty()){
-            throw new Exception("O nome do Palestrante não pode ser nulo");
+            throw new Exception("O nome do Atracao não pode ser nulo");
         }
         Connection c = ConnectionFactory.getConnection();
 
-        String sql = "INSERT INTO `zezineventos`.`palestrante`\n" +
+        String sql = "INSERT INTO `zezineventos`.`atracao`\n" +
                 "(`nome`,\n" +
                 "`login`,\n" +
-                "`senha`)\n" +
+                "`senha`,\n" +
+                "`ETipoAtracao`,\n" +
+                "`preco`)\n" +
                 "VALUES\n" +
-                "(?,?,md5(?)) ";
+                "(?,?,?,md5(?),?,?)";
 
         PreparedStatement pst = c.prepareStatement(sql);
 
         pst.setString(1, obj.getNome());
         pst.setString(2, obj.getLogin());
         pst.setString(3, obj.getSenha());
-
+        pst.setString(4, obj.getAtracao().toString());
+        pst.setDouble(5, obj.getPreco());
         pst.execute();
     }
     public boolean verificaValidadeId(Integer id){
         int idMaior = 0;
         for(Evento ev : zev.getEventos()){
-            for(Palestrante palestrante: ev.getPalestrantes()){
-                if(palestrante.getId() > idMaior ){
-                    idMaior = palestrante.getId();
+            for(Atracao atracao: ev.getAtracoes()){
+                if(atracao.getId() > idMaior ){
+                    idMaior = atracao.getId();
                 }
             }
         }
@@ -53,7 +55,7 @@ public class PalestranteDAO implements IGenericsDAO <Palestrante, Integer>, IUse
 
         Connection c = ConnectionFactory.getConnection();
 
-        String sql = "DELETE FROM `zezineventos`.`palestrante`\n" +
+        String sql = "DELETE FROM `zezineventos`.`atracao`\n" +
                 "WHERE id = ? \n";
 
         PreparedStatement pst = c.prepareStatement(sql);
@@ -62,16 +64,16 @@ public class PalestranteDAO implements IGenericsDAO <Palestrante, Integer>, IUse
     }
 
     @Override
-    public void alterar(Palestrante obj) throws Exception {
+    public void alterar(Atracao obj) throws Exception {
 
         Connection c = ConnectionFactory.getConnection();
 
-        String sql = "UPDATE `zezineventos`.`palestrante`\n" +
+        String sql = "UPDATE `zezineventos`.`atracao`\n" +
                 "SET\n" +
                 "`nome` = ?,\n" +
                 "`login` = ?,\n" +
                 // "`senha` = ?\n" +
-                "WHERE `idPalestrante` = ?";
+                "WHERE `idAtracao` = ?";
 
         PreparedStatement pst = c.prepareStatement(sql);
 
@@ -84,18 +86,18 @@ public class PalestranteDAO implements IGenericsDAO <Palestrante, Integer>, IUse
     public ArrayList buscarTodos() throws Exception {
 
         Connection c = ConnectionFactory.getConnection();
-        String sql = "SELECT `palestrante`.`idPalestrante`,\n" +
-                "    `palestrante`.`nome`,\n" +
-                "    `palestrante`.`login`,\n" +
-                "    `palestrante`.`senha`\n" +
-                "FROM `zezineventos`.`palestrante` ";
+        String sql = "SELECT `atracao`.`idAtracao`,\n" +
+                "    `atracao`.`nome`,\n" +
+                "    `atracao`.`login`,\n" +
+                "    `atracao`.`senha`\n" +
+                "FROM `zezineventos`.`atracao` ";
 
-        ArrayList <Palestrante> lista = new ArrayList<>();
+        ArrayList <Atracao> lista = new ArrayList<>();
         PreparedStatement pst = c.prepareStatement(sql);
 
         ResultSet rs = pst.executeQuery();
         while (rs.next()){
-            Palestrante p = new Palestrante();
+            Atracao p = new Atracao();
             p.setNome(rs.getString(2));
             p.setLogin(rs.getString(3));
             p.setSenha(rs.getString(4));
@@ -105,17 +107,17 @@ public class PalestranteDAO implements IGenericsDAO <Palestrante, Integer>, IUse
     }
 
     @Override
-    public Palestrante buscarPelaChave(Integer id) throws Exception {
+    public Atracao buscarPelaChave(Integer id) throws Exception {
         return null;
     }
 
     @Override
-    public Palestrante buscarPeloLoginSenha() {
+    public Atracao buscarPeloLoginSenha() {
         return null;
     }
 
     @Override
-    public Palestrante alteraSenha() {
+    public Atracao alteraSenha() {
         return null;
     }
 }
