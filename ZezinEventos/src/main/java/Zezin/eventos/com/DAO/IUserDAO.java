@@ -1,6 +1,10 @@
 package Zezin.eventos.com.DAO;
 
+import Zezin.eventos.com.Model.Usuario.Atracao;
+import Zezin.eventos.com.Model.Usuario.Participante;
+
 public interface IUserDAO <C>{
-    public C buscarPeloLoginSenha();
-    public C alteraSenha();
+    public C buscarPeloLoginSenha(String login, String senha) throws Exception;
+    public C alteraSenha(String senha)throws Exception;
+
 }

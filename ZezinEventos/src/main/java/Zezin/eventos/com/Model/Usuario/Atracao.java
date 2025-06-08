@@ -6,15 +6,14 @@ import Zezin.eventos.com.Model.enuns.ETipoAtracao;
 import java.util.ArrayList;
 
 public class Atracao extends Usuario{
-    private ETipoAtracao atracao;
+    private ETipoAtracao tipoAtracao;
     private double preco;
-    public Atracao(ETipoAtracao atracao) {
-        this.atracao = atracao;
-    }
+    private Evento evento;
 
-    public Atracao(int id, String nome, ArrayList<Evento> eventos, String login, String senha, ETipoAtracao atracao, double preco) {
+
+    public Atracao(int id, String nome, ArrayList<Evento> eventos, String login, String senha, ETipoAtracao tipoAtracao, double preco) {
         super(id, nome, eventos, login, senha);
-        this.atracao = atracao;
+        this.tipoAtracao = tipoAtracao;
         this.preco = preco;
     }
 
@@ -23,11 +22,11 @@ public class Atracao extends Usuario{
     }
 
     public ETipoAtracao getAtracao() {
-        return atracao;
+        return tipoAtracao;
     }
 
-    public void setAtracao(ETipoAtracao atracao) {
-        this.atracao = atracao;
+    public void setAtracao(ETipoAtracao tipoAtracao) {
+        this.tipoAtracao = Atracao.this.tipoAtracao;
     }
 
     public double getPreco() {

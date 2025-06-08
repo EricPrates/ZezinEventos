@@ -107,16 +107,16 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
 
     @Override
     public Administrador buscarPelaChave(Integer id) throws Exception {
-
-    }
-
-    @Override
-    public Administrador buscarPeloLoginSenha() {
         return null;
     }
 
     @Override
-    public Administrador alteraSenha() {
+    public Administrador buscarPeloLoginSenha(String login, String senha)throws Exception {
+        return null;
+    }
+
+    @Override
+    public Administrador alteraSenha(String senha)throws Exception {
         return null;
     }
 }

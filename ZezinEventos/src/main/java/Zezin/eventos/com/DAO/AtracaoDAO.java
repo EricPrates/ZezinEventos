@@ -112,7 +112,7 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
         if(!verificaValidadeId(id) || id <= 0){
             throw new Exception("Digite um id Válido");
         }
-        else{
+
             Connection c = ConnectionFactory.getConnection();
 
             String sql = "SELECT `atracao`.`idAtracao`,\n" +
@@ -139,16 +139,43 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
             atracao.setLogin(rs.getString("login"));
             atracao.setSenha(rs.getString("senha"));
             atracao.setAtracao(ETipoAtracao.valueOf(rs.getString("ETipoAtracao")));
+
+        return atracao;
+
+    }
+
+    @Override
+    public Atracao buscarPeloLoginSenha(String login, String senha) throws Exception {
+
+        Connection c = ConnectionFactory.getConnection();
+
+
+        String sql = "SELECT `atracao`.`idAtracao`,\n" +
+                "    `atracao`.`nome`,\n" +
+                "    `atracao`.`ETipoAtracao`,\n" +
+                "    `atracao`.`preco`\n" +
+                "FROM `zezineventos`.`atracao`\n" +
+                "WHERE login = ? and senha = ?;\n";
+
+        PreparedStatement pst = c.prepareStatement(sql);
+
+        ResultSet rs = pst.executeQuery();
+
+        if (!rs.next()){
+            return null;
         }
+        Atracao atracao = new Atracao();
+
+        atracao.setNome(rs.getString(1));
+        atracao.setAtracao(ETipoAtracao.valueOf(rs.getString(2)));
+        atracao.setPreco(rs.getDouble(3));
+
+        return atracao;
     }
 
-    @Override
-    public Atracao buscarPeloLoginSenha() {
-        return null;
-    }
 
     @Override
-    public Atracao alteraSenha() {
+    public Atracao alteraSenha(String senha)throws Exception {
         return null;
     }
 }
