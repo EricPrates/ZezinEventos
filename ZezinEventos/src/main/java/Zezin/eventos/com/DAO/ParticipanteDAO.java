@@ -2,7 +2,9 @@ package Zezin.eventos.com.DAO;
 
 import Zezin.eventos.com.DAO.conexao.ConnectionFactory;
 import Zezin.eventos.com.Model.Usuario.Participante;
+import Zezin.eventos.com.Model.Usuario.Participante;
 import Zezin.eventos.com.Model.ZezinEventos.Evento;
+
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -33,6 +35,26 @@ public class ParticipanteDAO implements IGenericsDAO <Participante, Integer>, IU
         pst.setString(3, obj.getSenha());
 
         pst.execute();
+        String sqlMax = "select max(idParticipante" +
+                ") id " +
+                "from participante";
+
+        PreparedStatement pstMax = c.prepareStatement(sqlMax);
+        ResultSet rs = pstMax.getResultSet();
+        rs.next();
+        int cod = rs.getInt("id");
+
+
+        String sqlAtracaoEvento =  "INSERT INTO evento_participante (idEvento, idParticipante" +
+                ") VALUES (?, ?)";;
+
+        PreparedStatement pstEA = c.prepareStatement(sqlAtracaoEvento);
+
+        for(Evento evento : obj.getEventos()){
+            pstEA.setInt(1, evento.getId());
+            pstEA.setInt(2, cod);
+            pstEA.executeUpdate();
+        }
     }
 
     public boolean verificaValidadeId(Integer id) {
@@ -113,7 +135,31 @@ public class ParticipanteDAO implements IGenericsDAO <Participante, Integer>, IU
 
     @Override
     public Participante buscarPeloLoginSenha(String login, String senha) throws Exception {
-        return null;
+
+        Connection c = ConnectionFactory.getConnection();
+
+
+        String sql = "SELECT `participante`.`idParticipante`,\n" +
+                "    `participante`.`nome`,\n" +
+                "    `participante`.`ETipoParticipante`,\n" +
+                "    `participante`.`preco`\n" +
+                "FROM `zezineventos`.`participante`\n" +
+                "WHERE login = ? and senha = ?;\n";
+
+        PreparedStatement pst = c.prepareStatement(sql);
+
+        ResultSet rs = pst.executeQuery();
+
+        if (!rs.next()){
+            return null;
+        }
+        Participante participante = new Participante();
+
+        participante.setId(rs.getInt(1));
+        participante.setNome(rs.getString(2));
+        //falta o restante
+
+        return participante;
     }
     public Participante alteraSenha(String senha)throws Exception{
         return null;

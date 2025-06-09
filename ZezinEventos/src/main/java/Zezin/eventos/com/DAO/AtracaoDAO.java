@@ -36,7 +36,28 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
         pst.setString(4, obj.getAtracao().toString());
         pst.setDouble(5, obj.getPreco());
         pst.execute();
+
+        String sqlMax = "select max(idAtracao) id " +
+                "from atracao";
+
+        PreparedStatement pstMax = c.prepareStatement(sqlMax);
+        ResultSet rs = pstMax.getResultSet();
+        rs.next();
+        int cod = rs.getInt("id");
+
+
+        String sqlAtracaoEvento =  "INSERT INTO evento_atracao (idEvento, idAtracao) VALUES (?, ?)";;
+
+        PreparedStatement pstEA = c.prepareStatement(sqlAtracaoEvento);
+
+        for(Evento evento : obj.getEventos()){
+            pstEA.setInt(1, evento.getId());
+            pstEA.setInt(2, cod);
+            pstEA.executeUpdate();
+        }
+
     }
+
     public boolean verificaValidadeId(Integer id){
         int idMaior = 0;
         for(Evento ev : zev.getEventos()){
@@ -166,9 +187,10 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
         }
         Atracao atracao = new Atracao();
 
-        atracao.setNome(rs.getString(1));
-        atracao.setAtracao(ETipoAtracao.valueOf(rs.getString(2)));
-        atracao.setPreco(rs.getDouble(3));
+        atracao.setId(rs.getInt(1));
+        atracao.setNome(rs.getString(2));
+        atracao.setAtracao(ETipoAtracao.valueOf(rs.getString(3)));
+        atracao.setPreco(rs.getDouble(4));
 
         return atracao;
     }
