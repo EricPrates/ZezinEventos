@@ -3,8 +3,9 @@ package Zezin.eventos.com.DAO;
 import Zezin.eventos.com.DAO.conexao.ConnectionFactory;
 import Zezin.eventos.com.Model.Usuario.Administrador;
 import Zezin.eventos.com.Model.Usuario.Administrador;
+import Zezin.eventos.com.Model.Usuario.Administrador;
+import Zezin.eventos.com.Model.Usuario.Administrador;
 import Zezin.eventos.com.Model.ZezinEventos.Evento;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -107,13 +108,64 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
 
     @Override
     public Administrador buscarPelaChave(Integer id) throws Exception {
-        return null;
+        if(!verificaValidadeId(id) || id <= 0){
+            throw new Exception("Digite um id Válido");
+        }
+
+        Connection c = ConnectionFactory.getConnection();
+
+        String sql = "SELECT `adm`.`idAdministrador`,\n" +
+                "    `adm`.`nome`,\n" +
+                "    `adm`.`login`,\n" +
+                "    `adm`.`senha`,\n" +
+                "FROM `zezineventos`.`adm`\n" +
+                "WHERE `adm`.`idAdministrador`= ?;";
+
+        PreparedStatement pst = c.prepareStatement(sql);
+        pst.setInt(1, id);
+
+        ResultSet rs = pst.executeQuery();
+
+        if(!rs.next()){
+            return null;
+        }
+        Administrador adm = new Administrador();
+
+
+        adm.setNome(rs.getString("nome"));
+        adm.setLogin(rs.getString("login"));
+        adm.setSenha(rs.getString("senha"));
+
+        return adm;
     }
 
     @Override
     public Administrador buscarPeloLoginSenha(String login, String senha)throws Exception {
-        return null;
+        Connection c = ConnectionFactory.getConnection();
+
+
+        String sql = "SELECT `administrador`.`idAdministrador`,\n" +
+                "    `administrador`.`nome`,\n" +
+                "    `administrador`.`login`,\n" +
+                "FROM `zezineventos`.`administrador`\n" +
+                "WHERE login = ? and senha = ?;\n";
+
+        PreparedStatement pst = c.prepareStatement(sql);
+
+        ResultSet rs = pst.executeQuery();
+
+        if (!rs.next()){
+            return null;
+        }
+        Administrador administrador = new Administrador();
+
+        administrador.setId(rs.getInt(1));
+        administrador.setNome(rs.getString(2));
+        administrador.setLogin(rs.getString(3));
+
+        return administrador;
     }
+
 
     @Override
     public Administrador alteraSenha(String senha)throws Exception {
