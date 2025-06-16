@@ -7,6 +7,7 @@ import Zezin.eventos.com.Model.enuns.ETipoAtracao;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 
 import static Zezin.eventos.com.Main.zev;
@@ -37,27 +38,25 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
         pst.setDouble(5, obj.getPreco());
         pst.execute();
 
-        String sqlMax = "select max(idAtracao) id " +
-                "from atracao";
 
-        PreparedStatement pstMax = c.prepareStatement(sqlMax);
-        ResultSet rs = pstMax.getResultSet();
-        rs.next();
-        int cod = rs.getInt("id");
+    }
+    public void inserirEventos(Atracao atracao) throws Exception {
 
-
-        String sqlAtracaoEvento =  "INSERT INTO evento_atracao (idEvento, idAtracao) VALUES (?, ?)";;
+        Connection c = ConnectionFactory.getConnection();
+        if(!verificaValidadeId(atracao.getId())){
+            throw new Exception("Informe um id Válido");
+        }
+        String sqlAtracaoEvento =  "INSERT INTO evento_atracao (idEvento, idAtracao) VALUES (?, ?)";
 
         PreparedStatement pstEA = c.prepareStatement(sqlAtracaoEvento);
 
-        for(Evento evento : obj.getEventos()){
+        for(Evento evento : atracao.getEventos()){
             pstEA.setInt(1, evento.getId());
-            pstEA.setInt(2, cod);
+            pstEA.setInt(2, atracao.getId());
             pstEA.executeUpdate();
         }
 
     }
-
     public boolean verificaValidadeId(Integer id){
         int idMaior = 0;
         for(Evento ev : zev.getEventos()){

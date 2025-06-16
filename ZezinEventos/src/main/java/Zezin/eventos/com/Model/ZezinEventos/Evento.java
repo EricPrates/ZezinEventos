@@ -98,8 +98,12 @@ public class Evento {
         return vagas;
     }
 
-    public void  confirmarPresenca(int vagas) {
-        local.setConfirma(vagas);
+    public void setVagas(int vagas) {
+        this.vagas = vagas;
+    }
+
+    public void  confirmarPresenca(int lugares) {
+        vagas-= lugares;
     }
 
     public Administrador getAdm() {

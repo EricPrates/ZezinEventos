@@ -56,7 +56,7 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
         Connection c = ConnectionFactory.getConnection();
 
         String sql = "DELETE FROM `zezineventos`.`administrador`\n" +
-                "WHERE id = ? \n";
+                "WHERE id= ? \n";
 
         PreparedStatement pst = c.prepareStatement(sql);
         pst.setInt(1,id);
@@ -114,12 +114,12 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
 
         Connection c = ConnectionFactory.getConnection();
 
-        String sql = "SELECT `adm`.`idAdministrador`,\n" +
-                "    `adm`.`nome`,\n" +
-                "    `adm`.`login`,\n" +
-                "    `adm`.`senha`,\n" +
+        String sql = "SELECT `administrador`.`idAdministrador`,\n" +
+                "    `administrador`.`nome`,\n" +
+                "    `administrador`.`login`,\n" +
+                "    `administrador`.`senha`,\n" +
                 "FROM `zezineventos`.`adm`\n" +
-                "WHERE `adm`.`idAdministrador`= ?;";
+                "WHERE `administrador`.`idAdministrador`= ?";
 
         PreparedStatement pst = c.prepareStatement(sql);
         pst.setInt(1, id);
