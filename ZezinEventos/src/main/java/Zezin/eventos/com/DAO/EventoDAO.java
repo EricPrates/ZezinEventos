@@ -142,7 +142,8 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
             adm.setLogin(rs.getString("administrador.login"));
             adm.setSenha(rs.getString("administrador.senha"));
             adm.setNome(rs.getString("administrador.nome"));
-
+            evento.setParticipantes(carregarParticipantes(evento.getId()));
+            evento.setAtracoes(carregarAtracoes(evento.getId()));
             evento.setAdm(adm);
             lista.add(evento);
         }
@@ -204,10 +205,10 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
         ArrayList <Participante> lista = new ArrayList<>();
         while (rs.next()){
             Participante participante = new Participante();
-            participante.setId(rs.getInt("a.idAtracao"));
-            participante.setNome(rs.getString("a.nome"));
-            participante.setLogin(rs.getString("a.login"));
-            participante.setSenha(rs.getString("a.senha"));
+            participante.setId(rs.getInt("p.idParticipante"));
+            participante.setNome(rs.getString("p.nome"));
+            participante.setLogin(rs.getString("p.login"));
+            participante.setSenha(rs.getString("p.senha"));
             lista.add(participante);
         }
         return lista;

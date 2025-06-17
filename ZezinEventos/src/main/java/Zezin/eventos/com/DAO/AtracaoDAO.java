@@ -2,7 +2,9 @@ package Zezin.eventos.com.DAO;
 import Zezin.eventos.com.DAO.conexao.ConnectionFactory;
 import Zezin.eventos.com.Model.Usuario.Atracao;
 import Zezin.eventos.com.Model.ZezinEventos.Evento;
+import Zezin.eventos.com.Model.enuns.ELocal;
 import Zezin.eventos.com.Model.enuns.ETipoAtracao;
+import Zezin.eventos.com.Model.enuns.EtipoEvento;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -38,6 +40,7 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
         pst.setDouble(5, obj.getPreco());
         pst.execute();
 
+        inserirEventos(obj);
 
     }
     public void inserirEventos(Atracao atracao) throws Exception {
@@ -118,11 +121,12 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
 
         ResultSet rs = pst.executeQuery();
         while (rs.next()){
-            Atracao p = new Atracao();
-            p.setNome(rs.getString(2));
-            p.setLogin(rs.getString(3));
-            p.setSenha(rs.getString(4));
-            lista.add(p);
+            Atracao atracao = new Atracao();
+            atracao.setNome(rs.getString(2));
+            atracao.setLogin(rs.getString(3));
+            atracao.setSenha(rs.getString(4));
+            atracao.setEventos(carregarEventos(atracao.getId()));
+            lista.add(atracao);
         }
         return lista;
     }
@@ -162,7 +166,7 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
             atracao.setLogin(rs.getString("login"));
             atracao.setSenha(rs.getString("senha"));
             atracao.setETipoAtracao(ETipoAtracao.valueOf(rs.getString("ETipoAtracao")));
-
+            atracao.setEventos(carregarEventos(id));
         return atracao;
 
     }
@@ -193,15 +197,39 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
         atracao.setNome(rs.getString(2));
         atracao.setETipoAtracao(ETipoAtracao.valueOf(rs.getString(3)));
         atracao.setPreco(rs.getDouble(4));
-
+        atracao.setEventos(carregarEventos(atracao.getId()));
         return atracao;
     }
 
-
     @Override
-    public Atracao alteraSenha(String senha)throws Exception {
+    public Atracao alteraSenha(String senha) throws Exception {
         return null;
     }
+
+    public ArrayList <Evento> carregarEventos(int id) throws SQLException, ClassNotFoundException {
+        Connection c = ConnectionFactory.getConnection();
+
+        String sql = "SELECT e.* FROM eventos e \n" +
+                "     INNER JOIN evento_atracao ea ON e.idEvento = ea.idEvento \n" +
+                "     WHERE ea.idAtracao = ?";
+
+        PreparedStatement pst = c.prepareStatement(sql);
+
+        pst.setInt(1,id);
+
+        ResultSet rs = pst.executeQuery();
+        ArrayList <Evento> lista = new ArrayList<>();
+        while (rs.next()){
+            Evento evento = new Evento();
+            evento.setNome(rs.getString("evento.nome"));
+            evento.setId(rs.getInt("evento.idEvento"));
+            evento.setTipo(EtipoEvento.valueOf(rs.getString("evento.tipoEvento")));
+            evento.setLocal(ELocal.valueOf(rs.getString("evento.ELocal")));
+            evento.setDataHora(rs.getTimestamp("evento.dataHora").toLocalDateTime());
+            lista.add(evento);
+        }
+        return lista;
+        }
 }
 
 
