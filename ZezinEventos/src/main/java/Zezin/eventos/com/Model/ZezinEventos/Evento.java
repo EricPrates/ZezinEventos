@@ -106,6 +106,14 @@ public class Evento {
         vagas-= lugares;
     }
 
+    public void setAtracoes(ArrayList<Atracao> atracoes) {
+        this.atracoes = atracoes;
+    }
+
+    public void setParticipantes(ArrayList<Participante> participantes) {
+        this.participantes = participantes;
+    }
+
     public Administrador getAdm() {
         return adm;
     }

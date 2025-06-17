@@ -3,8 +3,10 @@ package Zezin.eventos.com.DAO;
 import Zezin.eventos.com.DAO.conexao.ConnectionFactory;
 import Zezin.eventos.com.Model.Usuario.Administrador;
 import Zezin.eventos.com.Model.Usuario.Atracao;
+import Zezin.eventos.com.Model.Usuario.Participante;
 import Zezin.eventos.com.Model.ZezinEventos.Evento;
 import Zezin.eventos.com.Model.enuns.ELocal;
+import Zezin.eventos.com.Model.enuns.ETipoAtracao;
 import Zezin.eventos.com.Model.enuns.EtipoEvento;
 
 import java.sql.Connection;
@@ -18,7 +20,7 @@ import static Zezin.eventos.com.Main.zev;
 public class EventoDAO implements IGenericsDAO<Evento, Integer> {
     @Override
     public void inserir(Evento obj) throws Exception {
-        if(obj.getNome().isEmpty()){
+        if (obj.getNome().isEmpty()) {
             throw new Exception("O nome do Evento não pode ser nulo");
         }
         Connection c = ConnectionFactory.getConnection();
@@ -44,7 +46,17 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
         pst.setInt(7, obj.getAdm().getId());
         pst.execute();
 
+        String sqlAtracaoEvento = "INSERT INTO evento_atracao (idEvento, idAtracao) VALUES (?, ?)";
+        ;
 
+        PreparedStatement pstEA = c.prepareStatement(sqlAtracaoEvento);
+
+        for (Atracao atr : obj.getAtracoes()) {
+            pstEA.setInt(1, obj.getId());
+            pstEA.setInt(2, atr.getId());
+            pstEA.executeUpdate();
+
+        }
     }
     public boolean verificaValidadeId(Integer id){
         int idMaior = 0;
@@ -57,24 +69,7 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
         }
         return id <= idMaior;
     }
-    public void inserirAtracoes(Evento evento) throws Exception {
 
-        Connection c = ConnectionFactory.getConnection();
-
-        if(!verificaValidadeId(evento.getId())){
-            throw new Exception("Informe um id Válido");
-        }
-
-        String sqlAtracaoEvento =  "INSERT INTO evento_atracao (idEvento, idAtracao) VALUES (?, ?)";;
-
-        PreparedStatement pstEA = c.prepareStatement(sqlAtracaoEvento);
-
-        for(Atracao atr : evento.getAtracoes()){
-            pstEA.setInt(1, evento.getId());
-            pstEA.setInt(2, atr.getId());
-            pstEA.executeUpdate();
-        }
-    }
     @Override
     public void apagar(Integer id) throws Exception {
         if(!verificaValidadeId(id)){
@@ -156,6 +151,91 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
 
     @Override
     public Evento buscarPelaChave(Integer id) throws Exception {
-        return null;
+        if(!verificaValidadeId(id)) {
+            throw new Exception("Informe um id válido");
+        }
+            Connection c = ConnectionFactory.getConnection();
+
+            String sql = "select evento.*, administrador.*\n" +
+                    "from evento inner join administrador on\n" +
+                    " evento.idAdministrador = administrador.idAdministrador\n" +
+                    "where evento.idEvento = ?";
+
+            PreparedStatement pst = c.prepareStatement(sql);
+            pst.setInt(1,id);
+
+            ResultSet rs = pst.executeQuery();
+            Evento evento = null;
+
+            if(rs.next()){
+                evento.setNome(rs.getString("evento.nome"));
+                evento.setId(rs.getInt("evento.idEvento"));
+                evento.setTipo(EtipoEvento.valueOf(rs.getString("evento.tipoEvento")));
+                evento.setLocal(ELocal.valueOf(rs.getString("evento.ELocal")));
+                evento.setDataHora(rs.getTimestamp("evento.dataHora").toLocalDateTime());
+
+                Administrador adm = new Administrador();
+
+                adm.setId(rs.getInt("administrador.idAdministrador"));
+                adm.setLogin(rs.getString("administrador.login"));
+                adm.setSenha(rs.getString("administrador.senha"));
+                adm.setNome(rs.getString("administrador.nome"));
+
+                evento.setAdm(adm);
+
+                evento.setAtracoes(carregarAtracoes(id));
+                evento.setParticipantes(carregarParticipantes(id));
+            }
+        return evento;
+    }
+    public ArrayList <Participante> carregarParticipantes(int id) throws SQLException, ClassNotFoundException {
+
+        Connection c = ConnectionFactory.getConnection();
+
+        String sql = "SELECT p.* FROM participante p \n" +
+                "     INNER JOIN evento_participante ep ON p.idParticipante = ep.idParticipante \n" +
+                "     WHERE ep.idEvento = ?";
+
+        PreparedStatement pst = c.prepareStatement(sql);
+
+        pst.setInt(1,id);
+
+        ResultSet rs = pst.executeQuery();
+        ArrayList <Participante> lista = new ArrayList<>();
+        while (rs.next()){
+            Participante participante = new Participante();
+            participante.setId(rs.getInt("a.idAtracao"));
+            participante.setNome(rs.getString("a.nome"));
+            participante.setLogin(rs.getString("a.login"));
+            participante.setSenha(rs.getString("a.senha"));
+            lista.add(participante);
+        }
+        return lista;
+    }
+    public ArrayList <Atracao> carregarAtracoes(int id) throws SQLException, ClassNotFoundException {
+
+        Connection c = ConnectionFactory.getConnection();
+
+        String sql = "SELECT a.* FROM atracao a \n" +
+                "     INNER JOIN evento_atracao ea ON a.idAtracao = ea.idAtracao \n" +
+                "     WHERE ea.idEvento = ?";
+
+        PreparedStatement pst = c.prepareStatement(sql);
+
+        pst.setInt(1,id);
+
+        ResultSet rs = pst.executeQuery();
+        ArrayList <Atracao> lista = new ArrayList<>();
+        while (rs.next()){
+            Atracao atracao = new Atracao();
+            atracao.setId(rs.getInt("a.idAtracao"));
+            atracao.setETipoAtracao(ETipoAtracao.valueOf(rs.getString("a.ETipoAtracao")));
+            atracao.setPreco(rs.getDouble("a.preco"));
+            atracao.setNome(rs.getString("a.nome"));
+            atracao.setLogin(rs.getString("a.login"));
+            atracao.setSenha(rs.getString("a.senha"));
+            lista.add(atracao);
+        }
+        return lista;
     }
 }

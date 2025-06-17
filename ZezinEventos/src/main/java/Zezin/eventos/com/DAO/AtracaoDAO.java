@@ -135,14 +135,17 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
 
             Connection c = ConnectionFactory.getConnection();
 
-            String sql = "SELECT `atracao`.`idAtracao`,\n" +
-                    "    `atracao`.`nome`,\n" +
-                    "    `atracao`.`login`,\n" +
-                    "    `atracao`.`senha`,\n" +
-                    "    `atracao`.`ETipoAtracao`,\n" +
-                    "    `atracao`.`preco`\n" +
-                    "FROM `zezineventos`.`atracao`\n" +
-                    "WHERE `atracao`.`idAtracao`= ?;";
+            String sql = "SELECT `evento`.`idEvento`,\n" +
+                    "`administrador`.`idAdministrador`,\n" +
+                    "    `evento`.`tipoEvento`,\n" +
+                    "    `evento`.`nome`,\n" +
+                    "    `evento`.`ELocal`,\n" +
+                    "    `evento`.`dataHora`,\n" +
+                    "    `evento`.`vagas`,\n" +
+                    "    `evento`.`idAdministrador`\n" +
+                    "FROM `zezineventos`.`evento`\n" +
+                    "FROM `zezineventos`.`evento`\n" +
+                    "Where `evento`.`idEvento`= ?;";
 
             PreparedStatement pst = c.prepareStatement(sql);
             pst.setInt(1, id);
@@ -158,7 +161,7 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
             atracao.setNome(rs.getString("nome"));
             atracao.setLogin(rs.getString("login"));
             atracao.setSenha(rs.getString("senha"));
-            atracao.setAtracao(ETipoAtracao.valueOf(rs.getString("ETipoAtracao")));
+            atracao.setETipoAtracao(ETipoAtracao.valueOf(rs.getString("ETipoAtracao")));
 
         return atracao;
 
@@ -188,7 +191,7 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
 
         atracao.setId(rs.getInt(1));
         atracao.setNome(rs.getString(2));
-        atracao.setAtracao(ETipoAtracao.valueOf(rs.getString(3)));
+        atracao.setETipoAtracao(ETipoAtracao.valueOf(rs.getString(3)));
         atracao.setPreco(rs.getDouble(4));
 
         return atracao;

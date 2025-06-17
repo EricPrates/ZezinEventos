@@ -25,7 +25,7 @@ public class Atracao extends Usuario{
         return tipoAtracao;
     }
 
-    public void setAtracao(ETipoAtracao tipoAtracao) {
+    public void setETipoAtracao(ETipoAtracao tipoAtracao) {
         this.tipoAtracao = Atracao.this.tipoAtracao;
     }
 
