@@ -161,8 +161,23 @@ public class ParticipanteDAO implements IGenericsDAO <Participante, Integer>, IU
 
         return participante;
     }
-    public Participante alteraSenha(String senha)throws Exception{
-        return null;
+
+    @Override
+    public Participante alteraSenha(int id, String senha) throws Exception {
+        Connection c = ConnectionFactory.getConnection();
+
+        String sql= "UPDATE participante\n " +
+                "SET\n " +
+                "`senha` = md5(?) " +
+                "WHERE `id` = ?;";
+
+        PreparedStatement pst = c.prepareStatement(sql);
+        pst.setString(1, senha);
+        pst.setInt(2, id);
+
+        pst.execute();
+
+        return buscarPelaChave(id);
     }
 
 }

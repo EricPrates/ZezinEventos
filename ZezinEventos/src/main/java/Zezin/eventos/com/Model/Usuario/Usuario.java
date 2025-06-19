@@ -48,6 +48,9 @@ public class Usuario {
     public void setEventos(ArrayList<Evento> eventos) {
         this.eventos = eventos;
     }
+    public void addEventos(Evento evento){
+        this.eventos.add(evento);
+    }
 
     public String getLogin() {
         return login;

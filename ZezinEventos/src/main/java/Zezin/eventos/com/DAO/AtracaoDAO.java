@@ -202,7 +202,7 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
     }
 
     @Override
-    public Atracao alteraSenha(String senha) throws Exception {
+    public Atracao alteraSenha(int id, String senha) throws Exception {
         return null;
     }
 
