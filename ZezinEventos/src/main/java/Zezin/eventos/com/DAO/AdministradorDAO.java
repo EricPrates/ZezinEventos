@@ -9,10 +9,7 @@ import Zezin.eventos.com.Model.ZezinEventos.Evento;
 import Zezin.eventos.com.Model.enuns.ELocal;
 import Zezin.eventos.com.Model.enuns.EtipoEvento;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.Timestamp;
+import java.sql.*;
 import java.util.ArrayList;
 
 import static Zezin.eventos.com.Main.zev;
@@ -28,17 +25,29 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
         String sql = "INSERT INTO `zezineventos`.`administrador`\n" +
                 "(`nome`,\n" +
                 "`login`,\n" +
-                "`senha`)\n" +
+                "`senha`,\n" +
                 "VALUES\n" +
-                "(?,?,md5(?)) ";
+                "(?,?,md5(?))";
 
-        PreparedStatement pst = c.prepareStatement(sql);
+        PreparedStatement pst = c.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS);
 
         pst.setString(1, obj.getNome());
         pst.setString(2, obj.getLogin());
         pst.setString(3, obj.getSenha());
+        pst.executeUpdate();
 
-        pst.execute();
+        ResultSet rs = pst.getGeneratedKeys();
+        if(rs.next()){
+            obj.setId(rs.getInt(1));
+        }
+        String sqlEve = "UPDATE evento SET idAdministrador = ? WHERE idEvento = ?";
+
+        PreparedStatement pstEv = c.prepareStatement(sqlEve);
+        for (Evento eventos : obj.getEventos()){
+            pstEv.setInt(1,obj.getId());
+            pstEv.setInt(2,eventos.getId());
+            pstEv.executeUpdate();
+        }
     }
     public boolean verificaValidadeId(Integer id){
         int idMaior = 0;
@@ -64,25 +73,37 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
 
         PreparedStatement pst = c.prepareStatement(sql);
         pst.setInt(1,id);
-
+        pst.execute();
     }
 
     @Override
-    public void alterar(Administrador obj) throws Exception {
+    public void alterar(Administrador administrador) throws Exception {
 
         Connection c = ConnectionFactory.getConnection();
 
         String sql = "UPDATE `zezineventos`.`administrador`\n" +
                 "SET\n" +
                 "`nome` = ?,\n" +
-                "`login` = ?,\n" +
-                // "`senha` = ?\n" +
+                "`login` = ?\n" +
                 "WHERE `idAdministrador` = ?";
 
         PreparedStatement pst = c.prepareStatement(sql);
 
-        pst.setString(1,obj.getNome());
-        pst.setString(2,obj.getLogin());
+        pst.setString(1,administrador.getNome());
+        pst.setString(2,administrador.getLogin());
+        pst.setInt(3, administrador.getId());
+
+        pst.executeUpdate();
+        String sqlEve = "UPDATE administrador SET idEvento = ? WHERE idAdministrador = ?";
+
+        PreparedStatement pstEv = c.prepareStatement(sqlEve);
+
+
+        for (Evento evento : administrador.getEventos()){
+            pstEv.setInt(1,evento.getId());
+            pstEv.setInt(2,administrador.getId());
+            pstEv.executeUpdate();
+        }
 
     }
 
@@ -101,11 +122,16 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
 
         ResultSet rs = pst.executeQuery();
         while (rs.next()){
+
             Administrador administrador = new Administrador();
             administrador.setNome(rs.getString(2));
             administrador.setLogin(rs.getString(3));
             administrador.setSenha(rs.getString(4));
             lista.add(administrador);
+            ArrayList <Evento> eventos = carregarEventos(administrador);
+
+            administrador.setEventos(eventos);
+
         }
         return lista;
     }
@@ -137,14 +163,12 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
         adm.setLogin(rs.getString("login"));
         adm.setSenha(rs.getString("senha"));
 
-        evento.setId(rs.getInt("evento.idEvento"));
-        EventoDAO eventoDAO = new EventoDAO();
-        evento = eventoDAO.buscarPelaChave(evento.getId());
-        adm.addEventos(evento);
+        ArrayList <Evento> eventos = carregarEventos(adm);
 
-        evento.setAdm(adm);
+        adm.setEventos(eventos);
 
         return adm;
+
     }
 
     @Override
@@ -171,28 +195,39 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
         administrador.setNome(rs.getString(2));
         administrador.setLogin(rs.getString(3));
 
+       ArrayList <Evento> eventos = carregarEventos(administrador);
+
+       administrador.setEventos(eventos);
+
+       return administrador;
+    }
+
+    public ArrayList <Evento> carregarEventos(Administrador adm) throws Exception {
+
+        Connection c = ConnectionFactory.getConnection();
+
         String sqlEventos = "select evento.id from evento\n" +
                 "inner join administrador on administrador.idEvento = evento.idEvento\n" +
                 "where administrador.idAdministrador = ?";
 
         PreparedStatement pstEv = c.prepareStatement(sqlEventos);
-        pstEv.setInt(1, administrador.getId());
+        pstEv.setInt(1, adm.getId());
+
         ResultSet rse = pstEv.executeQuery();
 
-        ArrayList <Evento> eventos = new ArrayList<>();
+        ArrayList <Evento> listaEventos = new ArrayList<>();
+
         while (rse.next()) {
             Evento evento = null;
             evento.setId(rse.getInt("evento.idEvento"));
-           evento = new EventoDAO().buscarPelaChave(evento.getId());
-           if(evento != null) {
-               evento.setAdm(administrador);
-               administrador.addEventos(evento);
-           }
-           administrador.setEventos(eventos);
+            evento = new EventoDAO().buscarPelaChave(evento.getId());
+            if (evento != null) {
+                listaEventos.add(evento);
+                evento.setAdm(adm);
+            }
         }
-        return administrador;
+        return listaEventos;
     }
-
 
     @Override
     public Administrador alteraSenha(int id, String senha)throws Exception {

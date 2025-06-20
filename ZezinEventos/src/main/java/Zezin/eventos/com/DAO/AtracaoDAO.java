@@ -201,10 +201,6 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
         return atracao;
     }
 
-    @Override
-    public Atracao alteraSenha(int id, String senha) throws Exception {
-        return null;
-    }
 
     public ArrayList <Evento> carregarEventos(int id) throws SQLException, ClassNotFoundException {
         Connection c = ConnectionFactory.getConnection();
@@ -228,8 +224,25 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
             evento.setDataHora(rs.getTimestamp("evento.dataHora").toLocalDateTime());
             lista.add(evento);
         }
-        return lista;
-        }
+            return lista;
+    }
+    @Override
+    public Atracao alteraSenha(int id, String senha) throws Exception {
+        Connection c = ConnectionFactory.getConnection();
+
+        String sql= "UPDATE atracao\n " +
+                "SET\n " +
+                "`senha` = md5(?) " +
+                "WHERE `id` = ?;";
+
+        PreparedStatement pst = c.prepareStatement(sql);
+        pst.setString(1, senha);
+        pst.setInt(2, id);
+
+        pst.execute();
+
+        return buscarPelaChave(id);
+    }
 }
 
 
