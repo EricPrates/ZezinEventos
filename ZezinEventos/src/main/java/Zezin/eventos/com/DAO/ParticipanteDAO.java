@@ -1,6 +1,7 @@
 package Zezin.eventos.com.DAO;
 
 import Zezin.eventos.com.DAO.conexao.ConnectionFactory;
+import Zezin.eventos.com.Model.Usuario.Atracao;
 import Zezin.eventos.com.Model.Usuario.Participante;
 import Zezin.eventos.com.Model.Usuario.Participante;
 import Zezin.eventos.com.Model.ZezinEventos.Evento;
@@ -9,6 +10,7 @@ import Zezin.eventos.com.Model.ZezinEventos.Evento;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.Statement;
 import java.util.ArrayList;
 
 import static Zezin.eventos.com.Main.zev;
@@ -28,21 +30,24 @@ public class ParticipanteDAO implements IGenericsDAO <Participante, Integer>, IU
                 "VALUES\n" +
                 "(?,?,md5(?)) ";
 
-        PreparedStatement pst = c.prepareStatement(sql);
+        PreparedStatement pst = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
 
         pst.setString(1, obj.getNome());
         pst.setString(2, obj.getLogin());
         pst.setString(3, obj.getSenha());
 
         pst.execute();
-        String sqlMax = "select max(idParticipante" +
-                ") id " +
-                "from participante";
 
-        PreparedStatement pstMax = c.prepareStatement(sqlMax);
-        ResultSet rs = pstMax.getResultSet();
-        rs.next();
-        int cod = rs.getInt("id");
+        int cod;
+
+        try (ResultSet generatedKeys = pst.getGeneratedKeys()) {
+            if (generatedKeys.next()) {
+                cod = generatedKeys.getInt(1);
+            } else {
+                throw new Exception("Falha ao obter o ID do participante");
+            }
+        }
+
 
 
         String sqlAtracaoEvento =  "INSERT INTO evento_participante (idEvento, idParticipante" +
@@ -55,6 +60,7 @@ public class ParticipanteDAO implements IGenericsDAO <Participante, Integer>, IU
             pstEA.setInt(2, cod);
             pstEA.executeUpdate();
         }
+
     }
 
     public boolean verificaValidadeId(Integer id) {
@@ -102,6 +108,22 @@ public class ParticipanteDAO implements IGenericsDAO <Participante, Integer>, IU
         pst.setString(1, obj.getNome());
         pst.setString(2, obj.getLogin());
 
+        String sqlDelParticipanteEEvento = "delete evento_participante where idParticipante = ?";
+        ;
+
+        PreparedStatement pstPE = c.prepareStatement(sqlDelParticipanteEEvento);
+        pstPE.setInt(1, obj.getId());
+        pstPE.executeUpdate();
+
+
+        String sqlIserirEvento = "INSERT INTO evento_participante (idEvento, idParticipante) VALUES (?, ?)";
+        PreparedStatement pstIE = c.prepareStatement(sqlIserirEvento);
+
+        for(Evento evento: obj.getEventos()){
+            pstIE.setInt(1,evento.getId());
+            pstIE.setInt(2, obj.getId());
+            pstIE.executeUpdate();
+        }
     }
 
     @Override

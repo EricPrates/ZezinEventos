@@ -79,6 +79,11 @@ public class ViewPrincipal extends javax.swing.JFrame {
         cadastros.setText("Cadastros");
 
         cadastroAtracao.setText("Atração");
+        cadastroAtracao.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                cadastroAtracaoMouseClicked(evt);
+            }
+        });
         cadastroAtracao.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 cadastroAtracaoActionPerformed(evt);
@@ -162,6 +167,10 @@ public class ViewPrincipal extends javax.swing.JFrame {
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
         new ViewLogin(this, true).setVisible(true);
     }//GEN-LAST:event_formWindowOpened
+
+    private void cadastroAtracaoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_cadastroAtracaoMouseClicked
+         new ViewCadastroAtracao(this,true).setVisible(true);
+    }//GEN-LAST:event_cadastroAtracaoMouseClicked
 
     /**
      * @param args the command line arguments

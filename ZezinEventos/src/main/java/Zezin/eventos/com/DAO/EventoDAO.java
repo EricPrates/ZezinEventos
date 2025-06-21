@@ -57,6 +57,18 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
             pstEA.executeUpdate();
 
         }
+        String sqlParticipanteEvento = "INSERT INTO evento_participante (idEvento, idParticipante) VALUES (?, ?)";
+        ;
+
+        PreparedStatement pstEP = c.prepareStatement(sqlParticipanteEvento);
+
+        for (Participante participante : obj.getParticipantes()) {
+            pstEP.setInt(1, obj.getId());
+            pstEP.setInt(2, participante.getId());
+            pstEP.executeUpdate();
+
+        }
+
     }
     public boolean verificaValidadeId(Integer id){
         int idMaior = 0;
@@ -111,6 +123,40 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
         pst.setInt(6, obj.getAdm().getId());
         pst.execute();
 
+        String sqlDelAtracaoEvento = "delete evento_atracao where idEvento = ?";
+        ;
+
+        PreparedStatement pstDEA = c.prepareStatement(sqlDelAtracaoEvento);
+        pstDEA.setInt(1, obj.getId());
+        pstDEA.executeUpdate();
+
+
+        String sqlIserirAtracao = "INSERT INTO evento_atracao (idEvento, idAtracao) VALUES (?, ?)";
+        PreparedStatement pstIA = c.prepareStatement(sqlIserirAtracao);
+
+        for(Atracao atracao: obj.getAtracoes()){
+            pstIA.setInt(1,obj.getId());
+            pstIA.setInt(2, atracao.getId());
+            pstIA.executeUpdate();
+        }
+
+        String sqlDelParticipanteEvento = "DELETE evento_participante where idEvento = ?";
+        ;
+
+        PreparedStatement pstDEP = c.prepareStatement(sqlDelParticipanteEvento);
+        pstDEP.setInt(1, obj.getId());
+        pstDEP.executeUpdate();
+
+        String sqlInserirParticipante = "INSERT INTO evento_participante (idEvento, idParticipante) VALUES (?, ?)";
+        PreparedStatement pstIP = c.prepareStatement(sqlInserirParticipante);
+
+        for(Participante participante: obj.getParticipantes()){
+            pstIP.setInt(1,obj.getId());
+            pstIP.setInt(2, participante.getId());
+            pstIP.executeUpdate();
+        }
+
+
     }
 
     @Override
@@ -142,6 +188,7 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
             adm.setLogin(rs.getString("administrador.login"));
             adm.setSenha(rs.getString("administrador.senha"));
             adm.setNome(rs.getString("administrador.nome"));
+
             evento.setParticipantes(carregarParticipantes(evento.getId()));
             evento.setAtracoes(carregarAtracoes(evento.getId()));
             evento.setAdm(adm);

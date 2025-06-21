@@ -96,7 +96,6 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
                 "SET\n" +
                 "`nome` = ?,\n" +
                 "`login` = ?,\n" +
-                // "`senha` = ?\n" +
                 "WHERE `idAtracao` = ?";
 
         PreparedStatement pst = c.prepareStatement(sql);
