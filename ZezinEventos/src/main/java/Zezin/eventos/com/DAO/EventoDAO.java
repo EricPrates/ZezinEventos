@@ -164,12 +164,12 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
 
         Connection c = ConnectionFactory.getConnection();
 
-        String sql = "select evento.*, administrador.*\n" +
-                "from evento inner join administrador on \n" +
+        String sql = "select e.idEvento,e.tipoEvento, e.nome as enome, e.ELocal, e.dataHora, e.vagas, e.idAdministrador as eidAdministrador,\n" +
+                "a.idAdministrador as aidAdministrador, a.nome as anome, a.login as alogin, a.senha as asenha, a.idEvento as aidEvento a.administrador as aidAdministrador\n" +
+                "from evento e inner join administrador a on \n" +
                 "evento.idAdministrador = administrador.idAdministrador";
 
 
-        ArrayList <Evento> eventos;
         PreparedStatement pst = c.prepareStatement(sql);
 
         ResultSet rs = pst.executeQuery();
@@ -177,17 +177,17 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
         ArrayList <Evento> lista = new ArrayList<>();
         while (rs.next()){
             Evento evento = new Evento();
-            evento.setTipo(EtipoEvento.valueOf(rs.getString("evento.tipoEvento")));
-            evento.setNome(rs.getString("evento.nome"));
-            evento.setLocal(ELocal.valueOf(rs.getString("evento.ELocal")));
-            evento.setDataHora(rs.getTimestamp("evento.dataHora").toLocalDateTime());
-            evento.setVagas(rs.getInt("evento.vagas"));
+            evento.setTipo(EtipoEvento.valueOf(rs.getString("tipoEvento")));
+            evento.setNome(rs.getString("enome"));
+            evento.setLocal(ELocal.valueOf(rs.getString("ELocal")));
+            evento.setDataHora(rs.getTimestamp("dataHora").toLocalDateTime());
+            evento.setVagas(rs.getInt("vagas"));
 
             Administrador adm = new Administrador();
-            adm.setId(rs.getInt("administrador.idAdministrador"));
-            adm.setLogin(rs.getString("administrador.login"));
-            adm.setSenha(rs.getString("administrador.senha"));
-            adm.setNome(rs.getString("administrador.nome"));
+            adm.setId(rs.getInt("aidAdministrador"));
+            adm.setLogin(rs.getString("alogin"));
+            adm.setSenha(rs.getString("asenha"));
+            adm.setNome(rs.getString("anome"));
 
             evento.setParticipantes(carregarParticipantes(evento.getId()));
             evento.setAtracoes(carregarAtracoes(evento.getId()));
@@ -204,30 +204,30 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
         }
             Connection c = ConnectionFactory.getConnection();
 
-            String sql = "select evento.*, administrador.*\n" +
-                    "from evento inner join administrador on\n" +
-                    " evento.idAdministrador = administrador.idAdministrador\n" +
-                    "where evento.idEvento = ?";
+            String sql = "select e.idEvento,e.tipoEvento, e.nome as enome, e.ELocal, e.dataHora, e.vagas, e.idAdministrador as eidAdministrador,\n" +
+                    "a.idAdministrador as aidAdministrador, a.nome as anome, a.login as alogin, a.senha as asenha, a.idEvento as aidEvento, a.administrador as aidAdministrador\n" +
+                    "from evento e inner join administrador a on \n" +
+                    "where e.idEvento = ?";
 
             PreparedStatement pst = c.prepareStatement(sql);
             pst.setInt(1,id);
 
             ResultSet rs = pst.executeQuery();
-            Evento evento = null;
-
+            
             if(rs.next()){
-                evento.setNome(rs.getString("evento.nome"));
-                evento.setId(rs.getInt("evento.idEvento"));
-                evento.setTipo(EtipoEvento.valueOf(rs.getString("evento.tipoEvento")));
-                evento.setLocal(ELocal.valueOf(rs.getString("evento.ELocal")));
-                evento.setDataHora(rs.getTimestamp("evento.dataHora").toLocalDateTime());
+                Evento evento = new Evento();
+                evento.setNome(rs.getString("enome"));
+                evento.setId(rs.getInt("eidEvento"));
+                evento.setTipo(EtipoEvento.valueOf(rs.getString("etipoEvento")));
+                evento.setLocal(ELocal.valueOf(rs.getString("eELocal")));
+                evento.setDataHora(rs.getTimestamp("edataHora").toLocalDateTime());
 
                 Administrador adm = new Administrador();
 
-                adm.setId(rs.getInt("administrador.idAdministrador"));
-                adm.setLogin(rs.getString("administrador.login"));
-                adm.setSenha(rs.getString("administrador.senha"));
-                adm.setNome(rs.getString("administrador.nome"));
+                adm.setId(rs.getInt("aidAdministrador"));
+                adm.setLogin(rs.getString("alogin"));
+                adm.setSenha(rs.getString("asenha"));
+                adm.setNome(rs.getString("anome"));
 
                 evento.setAdm(adm);
 
@@ -240,7 +240,7 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
 
         Connection c = ConnectionFactory.getConnection();
 
-        String sql = "SELECT p.* FROM participante p \n" +
+        String sql = "SELECT p.idParticipante as pidParticipante, p.nome, p.login,p.senha FROM participante p \n" +
                 "     INNER JOIN evento_participante ep ON p.idParticipante = ep.idParticipante \n" +
                 "     WHERE ep.idEvento = ?";
 
@@ -252,10 +252,10 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
         ArrayList <Participante> lista = new ArrayList<>();
         while (rs.next()){
             Participante participante = new Participante();
-            participante.setId(rs.getInt("p.idParticipante"));
-            participante.setNome(rs.getString("p.nome"));
-            participante.setLogin(rs.getString("p.login"));
-            participante.setSenha(rs.getString("p.senha"));
+            participante.setId(rs.getInt("pidParticipante"));
+            participante.setNome(rs.getString("nome"));
+            participante.setLogin(rs.getString("login"));
+            participante.setSenha(rs.getString("senha"));
             lista.add(participante);
         }
         return lista;
@@ -264,7 +264,7 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
 
         Connection c = ConnectionFactory.getConnection();
 
-        String sql = "SELECT a.* FROM atracao a \n" +
+        String sql = "SELECT a.nome, a.idAtracao,a.login, a.senha, a.ETipoAtracao, a.preco  FROM atracao a \n" +
                 "     INNER JOIN evento_atracao ea ON a.idAtracao = ea.idAtracao \n" +
                 "     WHERE ea.idEvento = ?";
 
@@ -276,12 +276,12 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
         ArrayList <Atracao> lista = new ArrayList<>();
         while (rs.next()){
             Atracao atracao = new Atracao();
-            atracao.setId(rs.getInt("a.idAtracao"));
-            atracao.setETipoAtracao(ETipoAtracao.valueOf(rs.getString("a.ETipoAtracao")));
-            atracao.setPreco(rs.getDouble("a.preco"));
-            atracao.setNome(rs.getString("a.nome"));
-            atracao.setLogin(rs.getString("a.login"));
-            atracao.setSenha(rs.getString("a.senha"));
+            atracao.setId(rs.getInt("idAtracao"));
+            atracao.setETipoAtracao(ETipoAtracao.valueOf(rs.getString("ETipoAtracao")));
+            atracao.setPreco(rs.getDouble("preco"));
+            atracao.setNome(rs.getString("nome"));
+            atracao.setLogin(rs.getString("login"));
+            atracao.setSenha(rs.getString("senha"));
             lista.add(atracao);
         }
         return lista;
