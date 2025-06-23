@@ -29,7 +29,7 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
                 "`ETipoAtracao`,\n" +
                 "`preco`)\n" +
                 "VALUES\n" +
-                "(?,?,?,md5(?),?,?)";
+                "(?,?,md5(?),?,?,?)";
 
         PreparedStatement pst = c.prepareStatement(sql);
 
@@ -40,15 +40,12 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
         pst.setDouble(5, obj.getPreco());
         pst.execute();
 
-        inserirEventos(obj);
+        inserirEventos(obj,c);
 
     }
-    public void inserirEventos(Atracao atracao) throws Exception {
+    public void inserirEventos(Atracao atracao, Connection c) throws Exception {
 
-        Connection c = ConnectionFactory.getConnection();
-        if(!verificaValidadeId(atracao.getId())){
-            throw new Exception("Informe um id Válido");
-        }
+
         String sqlAtracaoEvento =  "INSERT INTO evento_atracao (idEvento, idAtracao) VALUES (?, ?)";
 
         PreparedStatement pstEA = c.prepareStatement(sqlAtracaoEvento);
@@ -96,12 +93,26 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
                 "SET\n" +
                 "`nome` = ?,\n" +
                 "`login` = ?,\n" +
+                "`preco` = ?,\n" +
+                "`ETipoAtracao` = ?\n" +
                 "WHERE `idAtracao` = ?";
 
         PreparedStatement pst = c.prepareStatement(sql);
 
-        pst.setString(1,obj.getNome());
-        pst.setString(2,obj.getLogin());
+        pst.setString(1, obj.getNome());
+        pst.setString(2, obj.getLogin());
+        pst.setDouble(3,obj.getPreco());
+        pst.setString(4, obj.getAtracao().toString());
+        pst.setInt(5,obj.getId());
+        pst.executeUpdate();
+
+        String sqlAtracaoEvento = "DELETE evento_atracao where  idAtracao = ?";
+        PreparedStatement pstAE = c.prepareStatement(sqlAtracaoEvento);
+
+        pstAE.setInt(1, obj.getId());
+        pstAE.executeUpdate();
+
+        inserirEventos(obj,c);
 
     }
 
@@ -138,17 +149,14 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
 
             Connection c = ConnectionFactory.getConnection();
 
-            String sql = "SELECT `evento`.`idEvento`,\n" +
-                    "`administrador`.`idAdministrador`,\n" +
-                    "    `evento`.`tipoEvento`,\n" +
-                    "    `evento`.`nome`,\n" +
-                    "    `evento`.`ELocal`,\n" +
-                    "    `evento`.`dataHora`,\n" +
-                    "    `evento`.`vagas`,\n" +
-                    "    `evento`.`idAdministrador`\n" +
-                    "FROM `zezineventos`.`evento`\n" +
-                    "FROM `zezineventos`.`evento`\n" +
-                    "Where `evento`.`idEvento`= ?;";
+            String sql = "SELECT `atracao`.`idAtracao`,\n" +
+                    "    `atracao`.`nome`,\n" +
+                    "    `atracao`.`login`,\n" +
+                    "    `atracao`.`senha`,\n" +
+                    "    `atracao`.`ETipoAtracao`,\n" +
+                    "    `atracao`.`preco`\n" +
+                    "FROM `zezineventos`.`atracao`\n" +
+                    "WHERE idAtracao = ?";
 
             PreparedStatement pst = c.prepareStatement(sql);
             pst.setInt(1, id);
@@ -176,15 +184,17 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
         Connection c = ConnectionFactory.getConnection();
 
 
-        String sql = "SELECT `atracao`.`idAtracao`,\n" +
+        String sql = "SELECT `atracao`.`idAtracao`,`atracao`.`login`,\n" +
+                "`atracao`.`senha`," +
                 "    `atracao`.`nome`,\n" +
                 "    `atracao`.`ETipoAtracao`,\n" +
                 "    `atracao`.`preco`\n" +
                 "FROM `zezineventos`.`atracao`\n" +
-                "WHERE login = ? and senha = ?;\n";
+                "WHERE login = ? and senha = md5(?)\n";
 
         PreparedStatement pst = c.prepareStatement(sql);
-
+        pst.setString(1,login);
+        pst.setString(2,senha);
         ResultSet rs = pst.executeQuery();
 
         if (!rs.next()){
@@ -192,10 +202,12 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
         }
         Atracao atracao = new Atracao();
 
-        atracao.setId(rs.getInt(1));
-        atracao.setNome(rs.getString(2));
-        atracao.setETipoAtracao(ETipoAtracao.valueOf(rs.getString(3)));
-        atracao.setPreco(rs.getDouble(4));
+        atracao.setId(rs.getInt("idAtracao"));
+        atracao.setNome(rs.getString("nome"));
+        atracao.setETipoAtracao(ETipoAtracao.valueOf(rs.getString("ETipoAtracao")));
+        atracao.setPreco(rs.getDouble("preco"));
+        atracao.setLogin(rs.getString("login"));
+        atracao.setSenha(rs.getString("senha"));
         atracao.setEventos(carregarEventos(atracao.getId()));
         return atracao;
     }
@@ -204,9 +216,9 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
     public ArrayList <Evento> carregarEventos(int id) throws SQLException, ClassNotFoundException {
         Connection c = ConnectionFactory.getConnection();
 
-        String sql = "SELECT e.* FROM eventos e \n" +
-                "     INNER JOIN evento_atracao ea ON e.idEvento = ea.idEvento \n" +
-                "     WHERE ea.idAtracao = ?";
+        String sql =  "SELECT e.idEvento, e.nome as enome, e.tipoEvento, e.ELocal, e.dataHora, e.vagas " +
+                "FROM evento e INNER JOIN evento_atracao ea ON e.idEvento = ea.idEvento " +
+                "WHERE ea.idAtracao = ?";
 
         PreparedStatement pst = c.prepareStatement(sql);
 
@@ -216,11 +228,12 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
         ArrayList <Evento> lista = new ArrayList<>();
         while (rs.next()){
             Evento evento = new Evento();
-            evento.setNome(rs.getString("evento.nome"));
-            evento.setId(rs.getInt("evento.idEvento"));
-            evento.setTipo(EtipoEvento.valueOf(rs.getString("evento.tipoEvento")));
-            evento.setLocal(ELocal.valueOf(rs.getString("evento.ELocal")));
-            evento.setDataHora(rs.getTimestamp("evento.dataHora").toLocalDateTime());
+            evento.setNome(rs.getString("enome"));
+            evento.setId(rs.getInt("idEvento"));
+            evento.setTipo(EtipoEvento.valueOf(rs.getString("tipoEvento")));
+            evento.setLocal(ELocal.valueOf(rs.getString("ELocal")));
+            evento.setDataHora(rs.getTimestamp("dataHora").toLocalDateTime());
+            evento.setVagas(rs.getInt("vagas"));
             lista.add(evento);
         }
             return lista;
@@ -232,7 +245,7 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
         String sql= "UPDATE atracao\n " +
                 "SET\n " +
                 "`senha` = md5(?) " +
-                "WHERE `id` = ?;";
+                "WHERE `idAtracao` = ?;";
 
         PreparedStatement pst = c.prepareStatement(sql);
         pst.setString(1, senha);

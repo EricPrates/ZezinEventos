@@ -29,7 +29,7 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
                 "(`idEvento`,\n" +
                 "`tipoEvento`,\n" +
                 "`nome`,\n" +
-                "`localEvento`,\n" +
+                "`ELocal`,\n" +
                 "`dataHora`,\n" +
                 "`vagas`,\n" +
                 "`idAdministrador`)\n" +
@@ -37,7 +37,7 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
                 "(?,?,?,?,?,?,?);";
 
         PreparedStatement pst = c.prepareStatement(sql);
-
+         pst.setInt(1, obj.getId());             
         pst.setString(2, obj.getTipo().toString());
         pst.setString(3, obj.getNome());
         pst.setString(4, obj.getLocal().toString());
@@ -91,11 +91,11 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
         Connection c = ConnectionFactory.getConnection();
 
         String sql = "DELETE FROM `zezineventos`.`evento`\n" +
-                "WHERE id = ? \n";
+                "WHERE idEvento = ? \n";
 
         PreparedStatement pst = c.prepareStatement(sql);
         pst.setInt(1,id);
-
+        pst.executeUpdate();
 
     }
 
@@ -111,7 +111,7 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
                 "`dataHora` = ?,\n" +
                 "`vagas` = ?,\n" +
                 "`idAdministrador` = ?\n" +
-                "WHERE `idEvento` = ?;";
+                "WHERE `idEvento` = ?";
 
         PreparedStatement pst = c.prepareStatement(sql);
 
@@ -121,9 +121,10 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
         pst.setObject(4, obj.getDataHora());
         pst.setInt(5, obj.getVagas());
         pst.setInt(6, obj.getAdm().getId());
+        pst.setInt(7,obj.getId());
         pst.execute();
 
-        String sqlDelAtracaoEvento = "delete evento_atracao where idEvento = ?";
+        String sqlDelAtracaoEvento = "delete from evento_atracao where idEvento = ?";
         ;
 
         PreparedStatement pstDEA = c.prepareStatement(sqlDelAtracaoEvento);
@@ -140,7 +141,7 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
             pstIA.executeUpdate();
         }
 
-        String sqlDelParticipanteEvento = "DELETE evento_participante where idEvento = ?";
+        String sqlDelParticipanteEvento = "DELETE from evento_participante where idEvento = ?";
         ;
 
         PreparedStatement pstDEP = c.prepareStatement(sqlDelParticipanteEvento);
@@ -213,9 +214,9 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
             pst.setInt(1,id);
 
             ResultSet rs = pst.executeQuery();
-            
+             Evento evento = null;
             if(rs.next()){
-                Evento evento = new Evento();
+                evento = new Evento();
                 evento.setNome(rs.getString("enome"));
                 evento.setId(rs.getInt("eidEvento"));
                 evento.setTipo(EtipoEvento.valueOf(rs.getString("etipoEvento")));
