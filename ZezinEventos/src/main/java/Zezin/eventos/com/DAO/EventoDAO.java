@@ -165,10 +165,10 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
 
         Connection c = ConnectionFactory.getConnection();
 
-        String sql = "select e.idEvento,e.tipoEvento, e.nome as enome, e.ELocal, e.dataHora, e.vagas, e.idAdministrador as eidAdministrador,\n" +
-                "a.idAdministrador as aidAdministrador, a.nome as anome, a.login as alogin, a.senha as asenha, a.idEvento as aidEvento a.administrador as aidAdministrador\n" +
-                "from evento e inner join administrador a on \n" +
-                "evento.idAdministrador = administrador.idAdministrador";
+       String sql = "SELECT e.idEvento, e.tipoEvento, e.nome as enome, e.localEvento, e.dataHora, e.vagas, e.idAdministrador, " +
+                    "a.idAdministrador as aidAdministrador, a.nome as anome, a.login as alogin, a.senha as asenha " +
+                    "FROM evento e INNER JOIN administrador a ON e.idAdministrador = a.idAdministrador";
+       
 
 
         PreparedStatement pst = c.prepareStatement(sql);

@@ -6,6 +6,8 @@ import Zezin.eventos.com.Model.Usuario.Atracao;
 import Zezin.eventos.com.Model.Usuario.Participante;
 import Zezin.eventos.com.Model.Usuario.Participante;
 import Zezin.eventos.com.Model.ZezinEventos.Evento;
+import Zezin.eventos.com.Model.enuns.ELocal;
+import Zezin.eventos.com.Model.enuns.ETipoAtracao;
 import Zezin.eventos.com.Model.enuns.EtipoEvento;
 import com.sun.source.tree.WhileLoopTree;
 
@@ -85,18 +87,17 @@ public class ParticipanteDAO implements IGenericsDAO <Participante, Integer>, IU
 
         String sql = "UPDATE `zezineventos`.`participante`\n" +
                 "SET\n" +
-                "`idParticpante` = ?,\n" +
                 "`nome` = ?,\n" +
                 "`login` = ?,\n" +
+                "`senha` = ?,\n" +
                 "WHERE `idParticipante` = ?";
 
         PreparedStatement pst = c.prepareStatement(sql);
 
-
-        ResultSet rs = pst.executeQuery();
-        pst.setInt(1, obj.getId());
-        pst.setString(2, obj.getNome());
-        pst.setString(3, obj.getLogin());
+        pst.setString(1, obj.getNome());
+        pst.setString(2, obj.getLogin());
+        pst.setString(3,obj.getSenha());
+        pst.executeUpdate();
 
         String sqlDelParticipanteEEvento = "delete evento_participante where idParticipante = ?";
         ;
@@ -133,11 +134,11 @@ public class ParticipanteDAO implements IGenericsDAO <Participante, Integer>, IU
         ResultSet rs = pst.executeQuery();
         while (rs.next()) {
             Participante p = new Participante();
-            p.setId(rs.getInt("particpante.id"));
-            p.setNome(rs.getString("participante.nome"));
-            p.setLogin(rs.getString("participante.login"));
-            p.setSenha(rs.getString("participante.senha"));
-            carregarEventos(p.getId());
+            p.setId(rs.getInt("idParticipante"));
+            p.setNome(rs.getString("nome"));
+            p.setLogin(rs.getString("login"));
+            p.setSenha(rs.getString("senha"));
+            p.setEventos(carregarEventos(p.getId()));
             lista.add(p);
         }
         return lista;
@@ -145,8 +146,8 @@ public class ParticipanteDAO implements IGenericsDAO <Participante, Integer>, IU
     public ArrayList <Evento> carregarEventos(int id) throws Exception {
         Connection c = ConnectionFactory.getConnection();
 
-        String sqlEvento = "SELECT e.* FROM evento e \n" +
-                "     INNER JOIN evento_participante ep ON e.idEvento = ep.idEvento \n" +
+        String sqlEvento = "SELECT e.idEvento as eidEvento, e.nome as enome, e.tipoEvento, e.ELocal, e.dataHora, e.vagas " +
+                "       FROM evento e INNER JOIN evento_participante ep ON e.idEvento = ep.idEvento \n" +
                 "     WHERE ep.idParticipante = ?";
         PreparedStatement pst = c.prepareStatement(sqlEvento);
         pst.setInt(1,id);
@@ -155,17 +156,18 @@ public class ParticipanteDAO implements IGenericsDAO <Participante, Integer>, IU
         ArrayList <Evento> lista = new ArrayList<>();
         while (rs.next()){
             Evento evento = new Evento();
-            evento.setId(rs.getInt("e.idEvento"));
-            evento.setNome(rs.getString("e.nome"));
-            evento.setTipo(EtipoEvento.valueOf(rs.getString("e.tipoEvento")));
-            evento.setDataHora(rs.getTimestamp("e.dataHora").toLocalDateTime());
+            evento.setId(rs.getInt("eidEvento"));
+            evento.setNome(rs.getString("enome"));
+            evento.setTipo(EtipoEvento.valueOf(rs.getString("tipoEvento")));
+            evento.setLocal(ELocal.valueOf(rs.getString("ELocal")));
+            evento.setDataHora(rs.getTimestamp("dataHora").toLocalDateTime());
             Administrador adm = new Administrador();
-            adm.setId(rs.getInt("e.idAdministrador"));
+            adm.setId(rs.getInt("idAdministrador"));
             adm = new AdministradorDAO().buscarPelaChave(adm.getId());
             evento.setAdm(adm);
             evento.setAtracoes(new EventoDAO().carregarAtracoes(evento.getId()));
             evento.setParticipantes(new EventoDAO().carregarParticipantes(evento.getId()));
-            evento.setVagas(rs.getInt("e.vagas"));
+            evento.setVagas(rs.getInt("vagas"));
             lista.add(evento);
         }
         return lista;
@@ -173,7 +175,31 @@ public class ParticipanteDAO implements IGenericsDAO <Participante, Integer>, IU
 
     @Override
     public Participante buscarPelaChave(Integer id) throws Exception {
-        return null;
+        Connection c = ConnectionFactory.getConnection();
+
+        String sql = "SELECT `participante`.`idParticipante`,\n" +
+                "    `participante`.`nome`,\n" +
+                "    `participante`.`login`,\n" +
+                "    `participante`.`senha`\n" +
+                "FROM `zezineventos`.`participante`\n" +
+                "WHERE idParticipante = ?";
+
+        PreparedStatement pst = c.prepareStatement(sql);
+        pst.setInt(1, id);
+
+        ResultSet rs = pst.executeQuery();
+
+        if(!rs.next()){
+            return null;
+        }
+        Participante participante = new Participante();
+
+        participante.setId(rs.getInt("idParticipante"));
+        participante.setNome(rs.getString("nome"));
+        participante.setLogin(rs.getString("login"));
+        participante.setSenha(rs.getString("senha"));
+        participante.setEventos(carregarEventos(id));
+        return participante;
     }
 
     @Override
@@ -184,13 +210,14 @@ public class ParticipanteDAO implements IGenericsDAO <Participante, Integer>, IU
 
         String sql = "SELECT `participante`.`idParticipante`,\n" +
                 "    `participante`.`nome`,\n" +
-                "    `participante`.`ETipoParticipante`,\n" +
-                "    `participante`.`preco`\n" +
+                "    `participante`.`login`,\n" +
+                "    `participante`.`senha`\n" +
                 "FROM `zezineventos`.`participante`\n" +
-                "WHERE login = ? and senha = ?;\n";
+                "WHERE login = ? and senha = md5(?)\n";
 
         PreparedStatement pst = c.prepareStatement(sql);
-
+        pst.setString(1,login);
+        pst.setString(2, senha);
         ResultSet rs = pst.executeQuery();
 
         if (!rs.next()){
@@ -198,10 +225,10 @@ public class ParticipanteDAO implements IGenericsDAO <Participante, Integer>, IU
         }
         Participante participante = new Participante();
 
-        participante.setId(rs.getInt(1));
-        participante.setNome(rs.getString(2));
-        //falta o restante
-
+        participante.setId(rs.getInt("idParticipante"));
+        participante.setNome(rs.getString("nome"));
+        participante.setLogin(rs.getString("login"));
+        participante.setSenha(rs.getString("senha"));
         return participante;
     }
 

@@ -78,14 +78,14 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
 
         pst.executeUpdate();
 
-        String sqlEve = "UPDATE administrador SET idEvento = ? WHERE idAdministrador = ?";
+        String sqlEve = "UPDATE evento SET idAdministrador = ? WHERE idEvento = ?";
 
         PreparedStatement pstEv = c.prepareStatement(sqlEve);
 
 
         for (Evento evento : administrador.getEventos()){
-            pstEv.setInt(1,evento.getId());
-            pstEv.setInt(2,administrador.getId());
+            pstEv.setInt(1,administrador.getId());
+            pstEv.setInt(2,evento.getId());
             pstEv.executeUpdate();
         }
 
@@ -108,6 +108,7 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
         while (rs.next()){
 
             Administrador administrador = new Administrador();
+            administrador.setId(rs.getInt(1));
             administrador.setNome(rs.getString(2));
             administrador.setLogin(rs.getString(3));
             administrador.setSenha(rs.getString(4));
@@ -138,7 +139,7 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
             return null;
         }
         Administrador adm = new Administrador();
-
+        adm.setId(rs.getInt("idAdministrador"));
         adm.setNome(rs.getString("nome"));
         adm.setLogin(rs.getString("login"));
         adm.setSenha(rs.getString("senha"));
@@ -157,6 +158,7 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
 
         String sql = "SELECT `administrador`.`idAdministrador`,\n" +
                 "    `administrador`.`nome`,\n" +
+                "    `administrador`.`senha`,\n" +
                 "    `administrador`.`login`\n" +
                 "FROM `zezineventos`.`administrador`\n" +
                 "WHERE login = ? and senha = md5(?);\n";
@@ -173,7 +175,7 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
         administrador.setId(rs.getInt(1));
         administrador.setNome(rs.getString(2));
         administrador.setLogin(rs.getString(3));
-
+        administrador.setSenha(rs.getString("senha"));
        ArrayList <Evento> eventos = carregarEventos(administrador);
 
        administrador.setEventos(eventos);

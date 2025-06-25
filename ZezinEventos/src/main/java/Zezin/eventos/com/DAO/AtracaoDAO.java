@@ -29,7 +29,7 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
                 "`ETipoAtracao`,\n" +
                 "`preco`)\n" +
                 "VALUES\n" +
-                "(?,?,md5(?),?,?,?)";
+                "(?,?,md5(?),?,?)";
 
         PreparedStatement pst = c.prepareStatement(sql);
 
@@ -57,22 +57,9 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
         }
 
     }
-    public boolean verificaValidadeId(Integer id){
-        int idMaior = 0;
-        for(Evento ev : zev.getEventos()){
-            for(Atracao atracao: ev.getAtracoes()){
-                if(atracao.getId() > idMaior ){
-                    idMaior = atracao.getId();
-                }
-            }
-        }
-        return id <= idMaior;
-    }
+
     @Override
     public void apagar(Integer id) throws Exception {
-        if(!verificaValidadeId(id)){
-            throw new Exception("Informe um id válido");
-        }
 
         Connection c = ConnectionFactory.getConnection();
 
@@ -81,7 +68,7 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
 
         PreparedStatement pst = c.prepareStatement(sql);
         pst.setInt(1,id);
-
+        pst.execute();
     }
 
     @Override
@@ -123,7 +110,9 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
         String sql = "SELECT `atracao`.`idAtracao`,\n" +
                 "    `atracao`.`nome`,\n" +
                 "    `atracao`.`login`,\n" +
-                "    `atracao`.`senha`\n" +
+                "    `atracao`.`senha`,\n" +
+                "    `atracao`.`ETipoAtracao`,\n" +
+                "    `atracao`.`preco`,\n" +
                 "FROM `zezineventos`.`atracao` ";
 
         ArrayList <Atracao> lista = new ArrayList<>();
@@ -132,9 +121,12 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
         ResultSet rs = pst.executeQuery();
         while (rs.next()){
             Atracao atracao = new Atracao();
-            atracao.setNome(rs.getString(2));
-            atracao.setLogin(rs.getString(3));
-            atracao.setSenha(rs.getString(4));
+            atracao.setId(rs.getInt("idAtracao"));
+            atracao.setNome(rs.getString("nome"));
+            atracao.setLogin(rs.getString("login"));
+            atracao.setSenha(rs.getString("senha"));
+            atracao.setETipoAtracao(ETipoAtracao.valueOf(rs.getString("ETipoAtracao")));
+            atracao.setPreco(rs.getDouble("preco"));
             atracao.setEventos(carregarEventos(atracao.getId()));
             lista.add(atracao);
         }
@@ -143,11 +135,8 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
 
     @Override
     public Atracao buscarPelaChave(Integer id) throws Exception {
-        if(!verificaValidadeId(id) || id <= 0){
-            throw new Exception("Digite um id Válido");
-        }
 
-            Connection c = ConnectionFactory.getConnection();
+           Connection c = ConnectionFactory.getConnection();
 
             String sql = "SELECT `atracao`.`idAtracao`,\n" +
                     "    `atracao`.`nome`,\n" +
