@@ -227,5 +227,16 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
 
         return buscarPelaChave(id);
     }
+    public static void main (String [] args){
+        Administrador adm = new Administrador();
+        adm.setNome("Eric");
+        adm.setSenha("99661858");
+        adm.setLogin("EricP");
+        try{
+            new AdministradorDAO().inserir(adm);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
 }
 

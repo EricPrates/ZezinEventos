@@ -14,6 +14,6 @@ public class ConnectionFactory {
         return DriverManager.getConnection(
                 "jdbc:mysql://localhost:3306/zezineventos"
                 , "root"
-                , "root123");
+                , "root");
     }
 }
