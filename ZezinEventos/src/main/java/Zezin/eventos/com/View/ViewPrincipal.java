@@ -322,18 +322,20 @@ public class ViewPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_relatorioEventosMouseClicked
 
     private void cadastroAtracaoMouseClicked(java.awt.event.MouseEvent evt) {
-        Usuario usuario = new Usuario();
-       new ViewCadastroUsuario(this, true,usuario).setVisible(true);
+        Usuario atracao = new Atracao();
+        ViewCadastroUsuario vcu = new ViewCadastroUsuario(this, true, atracao);
+        vcu.setVisible(true);
 
     }
 
     private void cadastroParticipanteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cadastroParticipanteActionPerformed
-        
+        Usuario usuario = new Usuario();
+       new ViewCadastroUsuario(this, true,usuario).setVisible(true);
     }//GEN-LAST:event_cadastroParticipanteActionPerformed
 
     private void cadastroAtracaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cadastroAtracaoActionPerformed
-        Usuario atracao = new Atracao();
-        new ViewCadastroUsuario(this, true,atracao).setVisible(true);
+        Usuario participante = new Participante();
+        new ViewCadastroUsuario(this, true,participante).setVisible(true);
     }//GEN-LAST:event_cadastroAtracaoActionPerformed
 
     /**

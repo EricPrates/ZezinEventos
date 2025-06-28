@@ -165,8 +165,8 @@ public class ViewLogin extends javax.swing.JDialog {
                 PrincipalController.user = user;
                 setVisible(false);
             }
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(null, ex.getMessage());
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, e.getMessage());
         }
 
     }

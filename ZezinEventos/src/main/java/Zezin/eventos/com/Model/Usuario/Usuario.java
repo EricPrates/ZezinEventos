@@ -37,7 +37,10 @@ public class Usuario {
         return nome;
     }
 
-    public void setNome(String nome) {
+    public void setNome(String nome) throws Exception {
+        if(nome == null){
+            throw new Exception("O nome não pode ser nulo");
+        }
         this.nome = nome;
     }
 

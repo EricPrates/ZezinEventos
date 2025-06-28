@@ -5,6 +5,8 @@
 package Zezin.eventos.com.View;
 
 import Zezin.eventos.com.Controller.CadastroUsuarioControler;
+import Zezin.eventos.com.Controller.LoginController;
+import Zezin.eventos.com.DAO.ParticipanteDAO;
 import Zezin.eventos.com.Model.Usuario.Administrador;
 import Zezin.eventos.com.Model.Usuario.Participante;
 import Zezin.eventos.com.Model.Usuario.Usuario;
@@ -13,6 +15,7 @@ import Zezin.eventos.com.Model.ZezinEventos.Evento;
 import javax.swing.*;
 
 import java.awt.event.ActionEvent;
+import java.util.Arrays;
 
 import static Zezin.eventos.com.Controller.PrincipalController.user;
 
@@ -73,7 +76,7 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
         jLabel6 = new javax.swing.JLabel();
         textoAtracao = new javax.swing.JLabel();
         entradaAtracao = new javax.swing.JComboBox<>();
-        TextoPrecoAtracao = new javax.swing.JLabel();
+        textoPrecoAtracao = new javax.swing.JLabel();
         entradaDePreco = new javax.swing.JTextField();
         textoLocal = new javax.swing.JLabel();
         BoxElocal = new javax.swing.JComboBox<>();
@@ -106,7 +109,7 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
 
         entradaDeBome.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                entradaDeNome(evt);
+                entradaDeBome(evt);
             }
         });
 
@@ -148,9 +151,9 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
             }
         });
 
-        TextoPrecoAtracao.setFont(new java.awt.Font("Haettenschweiler", 0, 18)); // NOI18N
-        TextoPrecoAtracao.setForeground(new java.awt.Color(255, 255, 255));
-        TextoPrecoAtracao.setText("Preço da Atração");
+        textoPrecoAtracao.setFont(new java.awt.Font("Haettenschweiler", 0, 18)); // NOI18N
+        textoPrecoAtracao.setForeground(new java.awt.Color(255, 255, 255));
+        textoPrecoAtracao.setText("Preço da Atração");
 
         entradaDePreco.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -240,7 +243,7 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
                                     .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)))
                             .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                                 .addComponent(entradaDePreco, javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(TextoPrecoAtracao, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 146, Short.MAX_VALUE)
+                                .addComponent(textoPrecoAtracao, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 146, Short.MAX_VALUE)
                                 .addComponent(entradaAtracao, javax.swing.GroupLayout.Alignment.LEADING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                         .addGap(65, 65, 65)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
@@ -310,7 +313,7 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
                     .addComponent(entradaHorário, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(TextoPrecoAtracao)
+                    .addComponent(textoPrecoAtracao)
                     .addComponent(TextoIdAdministrador))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -337,7 +340,10 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void entradaDeNome(ActionEvent evt) {
+    private void entradaDeBome(ActionEvent evt) {
+    }
+
+    private void entradaDeNome(ActionEvent evt) throws Exception {
 
     }
 
@@ -357,13 +363,13 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
 
     }//GEN-LAST:event_entradaAtracaoActionPerformed
 
-    private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
-        new CadastroUsuarioControler().habilitarTelaDeCadastro(textoAtracao, entradaAtracao);
+    private void formWindowOpened(java.awt.event.WindowEvent evt) {
+        new CadastroUsuarioControler().habilitarTelaDeCadastro(usuario, textoAtracao, entradaAtracao, textoPrecoAtracao, entradaDePreco, textoLocal, BoxElocal, textoTipoEvento, entradaTipoEvento, textoData, textoEntradadata, textoHorário, entradaHorário, TextoIdAdministrador, entradaIdAdministrador );
 
-    }//GEN-LAST:event_formWindowOpened
+    }                                 
 
     private void entradaDePrecoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_entradaDePrecoActionPerformed
-        // TODO add your handling code here:
+        
     }//GEN-LAST:event_entradaDePrecoActionPerformed
 
     private void BoxElocalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BoxElocalActionPerformed
@@ -374,8 +380,22 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
         // TODO add your handling code here:
     }//GEN-LAST:event_textoEntradadataActionPerformed
 
-    private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
-        // TODO add your handling code here:
+    private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) throws Exception {
+        String login = entradaLogin.getText();
+        String senha = Arrays.toString(entradaSenha.getPassword());
+        try {
+            new LoginController().verificaLogin(login, senha);
+        }catch (Exception e){
+            e.getMessage();
+
+        }
+        if(new ParticipanteDAO().buscarPeloLoginSenha(login, senha).getLogin() != null){
+            JOptionPane.showMessageDialog(null, "O login já existe");
+        }
+        if(new ParticipanteDAO().buscarPeloLoginSenha(login, senha).getSenha() != null){
+            JOptionPane.showMessageDialog(null, "A senha já existe");
+        }
+
     }//GEN-LAST:event_btnCadastrarActionPerformed
 
     private void btnSairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSairActionPerformed
@@ -427,7 +447,6 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JComboBox<String> BoxElocal;
     private javax.swing.JLabel TextoIdAdministrador;
-    private javax.swing.JLabel TextoPrecoAtracao;
     private javax.swing.JButton btnCadastrar;
     private javax.swing.JButton btnSair;
     private javax.swing.JComboBox<String> entradaAtracao;
@@ -450,6 +469,7 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
     private javax.swing.JLabel textoHorário;
     private javax.swing.JLabel textoLocal;
     private javax.swing.JLabel textoLogin;
+    private javax.swing.JLabel textoPrecoAtracao;
     private javax.swing.JLabel textoSenha;
     private javax.swing.JLabel textoTipoEvento;
     // End of variables declaration//GEN-END:variables
