@@ -10,6 +10,8 @@ import Zezin.eventos.com.Model.Usuario.Usuario;
 
 import javax.swing.*;
 
+import static Zezin.eventos.com.Controller.PrincipalController.user;
+
 /**
  *
  * @author ericp
@@ -176,9 +178,11 @@ public class ViewLogin extends javax.swing.JDialog {
 
     private void clickNovoUsuario(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_clickNovoUsuario
         this.setVisible(false);
-        Usuario user = new Usuario();
-        new ViewCadastroUsuario(this,true, user).setVisible(true);
-        
+        if(user == null) {
+            user = new Usuario();
+            new ViewCadastroUsuario(this, true).setVisible(true);
+        }
+
     }//GEN-LAST:event_clickNovoUsuario
 
     private void btnNovoUsuarioActionPerformed(java.awt.event.ActionEvent evt) {

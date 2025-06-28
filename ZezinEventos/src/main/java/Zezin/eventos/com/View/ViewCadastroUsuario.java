@@ -4,11 +4,15 @@
  */
 package Zezin.eventos.com.View;
 
+import Zezin.eventos.com.Controller.CadastroUsuarioControler;
 import Zezin.eventos.com.Model.Usuario.Administrador;
 import Zezin.eventos.com.Model.Usuario.Participante;
 import Zezin.eventos.com.Model.Usuario.Usuario;
+import Zezin.eventos.com.Model.ZezinEventos.Evento;
 
 import javax.swing.*;
+
+import java.awt.event.ActionEvent;
 
 import static Zezin.eventos.com.Controller.PrincipalController.user;
 
@@ -18,25 +22,33 @@ import static Zezin.eventos.com.Controller.PrincipalController.user;
  */
 public class ViewCadastroUsuario extends javax.swing.JDialog {
 
+    private  Evento evento;
     private  Usuario usuario;
 
     /**
      * Creates new form ViewCadastroUsuario
      */
-    public ViewCadastroUsuario(ViewPrincipal parent, boolean modal) {
-        super(parent, modal);
-        initComponents();
 
-    }
-    public ViewCadastroUsuario(ViewLogin parent, boolean modal, Usuario usuario) {
+
+    public ViewCadastroUsuario(ViewPrincipal parent, boolean modal, Usuario usuario ) {
         super(parent, modal);
         this.usuario = usuario;
         initComponents();
 
     }
+    public ViewCadastroUsuario(ViewLogin parent, boolean modal) {
+        super(parent, modal);
+        this.usuario = user;
+        initComponents();
 
-    public ViewCadastroUsuario(ViewLogin viewLogin, boolean modal) {
     }
+    public ViewCadastroUsuario(ViewPrincipal parent, boolean modal, Evento evento ) {
+        super(parent, modal);
+        this.evento = evento;
+        initComponents();
+
+    }
+
 
 
     /**
@@ -51,18 +63,30 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
         jLabel7 = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
-        entradaDeNome = new javax.swing.JTextField();
+        entradaDeBome = new javax.swing.JTextField();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
+        textoLogin = new javax.swing.JLabel();
         entradaLogin = new javax.swing.JTextField();
         entradaSenha = new javax.swing.JPasswordField();
-        jLabel5 = new javax.swing.JLabel();
+        textoSenha = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
         textoAtracao = new javax.swing.JLabel();
         entradaAtracao = new javax.swing.JComboBox<>();
-        jLabel8 = new javax.swing.JLabel();
+        TextoPrecoAtracao = new javax.swing.JLabel();
         entradaDePreco = new javax.swing.JTextField();
+        textoLocal = new javax.swing.JLabel();
+        BoxElocal = new javax.swing.JComboBox<>();
+        textoTipoEvento = new javax.swing.JLabel();
+        entradaTipoEvento = new javax.swing.JComboBox<>();
+        textoData = new javax.swing.JLabel();
+        textoEntradadata = new javax.swing.JTextField();
+        textoHorário = new javax.swing.JLabel();
+        entradaHorário = new javax.swing.JTextField();
+        TextoIdAdministrador = new javax.swing.JLabel();
+        entradaIdAdministrador = new javax.swing.JTextField();
+        btnCadastrar = new javax.swing.JButton();
+        btnSair = new javax.swing.JButton();
 
         jLabel7.setFont(new java.awt.Font("Haettenschweiler", 0, 18)); // NOI18N
         jLabel7.setText("Nome");
@@ -77,18 +101,20 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
         jPanel1.setBackground(new java.awt.Color(0, 153, 153));
 
         jLabel1.setFont(new java.awt.Font("Haettenschweiler", 0, 18)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("Nome");
 
-        entradaDeNome.addActionListener(new java.awt.event.ActionListener() {
+        entradaDeBome.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                entradaDeNomeActionPerformed(evt);
+                entradaDeNome(evt);
             }
         });
 
         jLabel2.setIcon(new javax.swing.ImageIcon("C:\\Users\\ericp\\OneDrive\\Área de Trabalho\\JAVA2\\TRABALHO 2\\trabalho2\\ZezinEventos\\src\\main\\java\\Zezin\\eventos\\com\\View\\resorce\\img\\event-planner_icon-icons.com_58034.png")); // NOI18N
 
-        jLabel4.setFont(new java.awt.Font("Haettenschweiler", 0, 18)); // NOI18N
-        jLabel4.setText("Login");
+        textoLogin.setFont(new java.awt.Font("Haettenschweiler", 0, 18)); // NOI18N
+        textoLogin.setForeground(new java.awt.Color(255, 255, 255));
+        textoLogin.setText("Login");
 
         entradaLogin.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -102,8 +128,9 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
             }
         });
 
-        jLabel5.setFont(new java.awt.Font("Haettenschweiler", 0, 18)); // NOI18N
-        jLabel5.setText("Senha");
+        textoSenha.setFont(new java.awt.Font("Haettenschweiler", 0, 18)); // NOI18N
+        textoSenha.setForeground(new java.awt.Color(255, 255, 255));
+        textoSenha.setText("Senha");
 
         jLabel6.setFont(new java.awt.Font("Haettenschweiler", 0, 36)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(255, 255, 255));
@@ -111,6 +138,7 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
         jLabel6.setText("ZeV");
 
         textoAtracao.setFont(new java.awt.Font("Haettenschweiler", 0, 18)); // NOI18N
+        textoAtracao.setForeground(new java.awt.Color(255, 255, 255));
         textoAtracao.setText("Tipo de Atração");
 
         entradaAtracao.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Palestrante", "Músico", "Grupo", "StundUP" }));
@@ -120,12 +148,64 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
             }
         });
 
-        jLabel8.setFont(new java.awt.Font("Haettenschweiler", 0, 18)); // NOI18N
-        jLabel8.setText("Preco da Atração");
+        TextoPrecoAtracao.setFont(new java.awt.Font("Haettenschweiler", 0, 18)); // NOI18N
+        TextoPrecoAtracao.setForeground(new java.awt.Color(255, 255, 255));
+        TextoPrecoAtracao.setText("Preço da Atração");
 
         entradaDePreco.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 entradaDePrecoActionPerformed(evt);
+            }
+        });
+
+        textoLocal.setFont(new java.awt.Font("Haettenschweiler", 0, 18)); // NOI18N
+        textoLocal.setForeground(new java.awt.Color(255, 255, 255));
+        textoLocal.setText("Local");
+
+        BoxElocal.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Palcom", "Praça Citica", "PEC", "Teatro Central", "Cultual", "Musaka", "Dance", " " }));
+        BoxElocal.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BoxElocalActionPerformed(evt);
+            }
+        });
+
+        textoTipoEvento.setFont(new java.awt.Font("Haettenschweiler", 0, 18)); // NOI18N
+        textoTipoEvento.setForeground(new java.awt.Color(255, 255, 255));
+        textoTipoEvento.setText("Tipo de Evento");
+
+        entradaTipoEvento.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Palestra", "Curso", "Oficina", "Feira", "Show" }));
+
+        textoData.setFont(new java.awt.Font("Haettenschweiler", 0, 18)); // NOI18N
+        textoData.setForeground(new java.awt.Color(255, 255, 255));
+        textoData.setText("Data");
+
+        textoEntradadata.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                textoEntradadataActionPerformed(evt);
+            }
+        });
+
+        textoHorário.setFont(new java.awt.Font("Haettenschweiler", 0, 18)); // NOI18N
+        textoHorário.setForeground(new java.awt.Color(255, 255, 255));
+        textoHorário.setText("Horário");
+
+        TextoIdAdministrador.setFont(new java.awt.Font("Haettenschweiler", 0, 18)); // NOI18N
+        TextoIdAdministrador.setForeground(new java.awt.Color(255, 255, 255));
+        TextoIdAdministrador.setText("Id Administrador");
+
+        btnCadastrar.setFont(new java.awt.Font("Haettenschweiler", 0, 18)); // NOI18N
+        btnCadastrar.setText("Cadastrar");
+        btnCadastrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCadastrarActionPerformed(evt);
+            }
+        });
+
+        btnSair.setFont(new java.awt.Font("Haettenschweiler", 0, 18)); // NOI18N
+        btnSair.setText("Sair");
+        btnSair.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSairActionPerformed(evt);
             }
         });
 
@@ -138,61 +218,109 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                    .addComponent(entradaLogin, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 146, Short.MAX_VALUE)
-                                    .addComponent(entradaDeNome, javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(entradaSenha, javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel5, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(11, 11, 11)
-                                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 98, Short.MAX_VALUE)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(154, 154, 154))
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(textoLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                                .addComponent(entradaDeBome, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addGap(11, 11, 11))
+                                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                                                .addComponent(entradaLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)))
+                                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(textoSenha, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(entradaSenha, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(textoAtracao, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(76, 76, 76)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 191, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                .addComponent(entradaDePreco, javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(TextoPrecoAtracao, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 146, Short.MAX_VALUE)
+                                .addComponent(entradaAtracao, javax.swing.GroupLayout.Alignment.LEADING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addGap(65, 65, 65)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(textoData, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(textoEntradadata)
+                            .addComponent(entradaTipoEvento, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(textoTipoEvento, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(BoxElocal, 0, 145, Short.MAX_VALUE)
+                            .addComponent(textoLocal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(textoHorário, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(entradaHorário)
+                            .addComponent(TextoIdAdministrador, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(entradaIdAdministrador)))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(entradaDePreco, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel8, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 146, Short.MAX_VALUE)
-                            .addComponent(entradaAtracao, javax.swing.GroupLayout.Alignment.LEADING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(textoAtracao, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                        .addGap(147, 147, 147)
+                        .addComponent(btnCadastrar, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(59, 59, 59)
+                        .addComponent(btnSair, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(30, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(44, 44, 44)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel6)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel1)
+                        .addGap(129, 129, 129)
+                        .addComponent(jLabel3))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(28, 28, 28)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel1)
+                            .addComponent(textoLocal))
                         .addGap(11, 11, 11)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(entradaDeBome, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(BoxElocal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(entradaDeNome, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(24, 24, 24)
-                                .addComponent(jLabel3)
-                                .addGap(7, 7, 7)
-                                .addComponent(jLabel4)
+                                .addComponent(textoTipoEvento)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(entradaTipoEvento, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(22, 22, 22)
+                                .addComponent(textoData)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(textoEntradadata, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(textoLogin)
+                                .addGap(10, 10, 10)
                                 .addComponent(entradaLogin, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(12, 12, 12)
-                                .addComponent(jLabel5)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(entradaSenha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addGap(30, 30, 30)
-                .addComponent(textoAtracao)
+                                .addGap(18, 18, 18)
+                                .addComponent(textoSenha)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(entradaSenha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(textoAtracao, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(textoHorário, javax.swing.GroupLayout.Alignment.TRAILING)))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(86, 86, 86)
+                        .addComponent(jLabel6)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(entradaAtracao, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(26, 26, 26)
-                .addComponent(jLabel8)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(entradaAtracao, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(entradaHorário, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(entradaDePreco, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(50, Short.MAX_VALUE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(TextoPrecoAtracao)
+                    .addComponent(TextoIdAdministrador))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(entradaDePreco, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(entradaIdAdministrador, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 37, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnCadastrar, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnSair, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(22, 22, 22))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -208,6 +336,10 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void entradaDeNome(ActionEvent evt) {
+
+    }
 
     private void entradaDeNomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_entradaDeNomeActionPerformed
         // TODO add your handling code here:
@@ -226,16 +358,29 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
     }//GEN-LAST:event_entradaAtracaoActionPerformed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
-        if(user instanceof Participante){
-            textoAtracao.setVisible(false);
-            entradaAtracao.setVisible(false);
-        }
+        new CadastroUsuarioControler().habilitarTelaDeCadastro(textoAtracao, entradaAtracao);
 
     }//GEN-LAST:event_formWindowOpened
 
     private void entradaDePrecoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_entradaDePrecoActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_entradaDePrecoActionPerformed
+
+    private void BoxElocalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BoxElocalActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BoxElocalActionPerformed
+
+    private void textoEntradadataActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_textoEntradadataActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_textoEntradadataActionPerformed
+
+    private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnCadastrarActionPerformed
+
+    private void btnSairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSairActionPerformed
+       this.setVisible(false);
+    }//GEN-LAST:event_btnSairActionPerformed
 
     /**
      * @param args the command line arguments
@@ -280,20 +425,32 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JComboBox<String> BoxElocal;
+    private javax.swing.JLabel TextoIdAdministrador;
+    private javax.swing.JLabel TextoPrecoAtracao;
+    private javax.swing.JButton btnCadastrar;
+    private javax.swing.JButton btnSair;
     private javax.swing.JComboBox<String> entradaAtracao;
-    private javax.swing.JTextField entradaDeNome;
+    private javax.swing.JTextField entradaDeBome;
     private javax.swing.JTextField entradaDePreco;
+    private javax.swing.JTextField entradaHorário;
+    private javax.swing.JTextField entradaIdAdministrador;
     private javax.swing.JTextField entradaLogin;
     private javax.swing.JPasswordField entradaSenha;
+    private javax.swing.JComboBox<String> entradaTipoEvento;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel textoAtracao;
+    private javax.swing.JLabel textoData;
+    private javax.swing.JTextField textoEntradadata;
+    private javax.swing.JLabel textoHorário;
+    private javax.swing.JLabel textoLocal;
+    private javax.swing.JLabel textoLogin;
+    private javax.swing.JLabel textoSenha;
+    private javax.swing.JLabel textoTipoEvento;
     // End of variables declaration//GEN-END:variables
 }

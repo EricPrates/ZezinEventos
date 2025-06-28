@@ -9,6 +9,9 @@ public class PrincipalController {
     public static Usuario user;
 
     public void exibirNomeLogado(JLabel saudacaoUsuario){
+        if(user == null){
+            saudacaoUsuario.setText("Olá");
+        }
         saudacaoUsuario.setText("Olá, " + user.getNome());
     }
 

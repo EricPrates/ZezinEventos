@@ -38,6 +38,15 @@ public class Evento {
         atracoes = new ArrayList<>();
     }
 
+    public Evento(String nome, EtipoEvento tipo, ELocal local, LocalDateTime dataHora, Administrador adm, int vagas) {
+        this.nome = nome;
+        this.tipo = tipo;
+        this.local = local;
+        this.dataHora = dataHora;
+        this.adm = adm;
+        this.vagas = vagas;
+    }
+
     public int getId() {
         return id;
     }

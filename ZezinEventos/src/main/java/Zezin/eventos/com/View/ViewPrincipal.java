@@ -5,7 +5,10 @@
 package Zezin.eventos.com.View;
 
 import Zezin.eventos.com.Controller.PrincipalController;
+import Zezin.eventos.com.Model.Usuario.Atracao;
 import Zezin.eventos.com.Model.Usuario.Participante;
+import Zezin.eventos.com.Model.Usuario.Usuario;
+import Zezin.eventos.com.Model.ZezinEventos.Evento;
 
 import javax.swing.*;
 
@@ -289,8 +292,9 @@ public class ViewPrincipal extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void cadastroEventoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cadastroEventoActionPerformed
-        // TODO add your handling code here:
+    private void cadastroEventoActionPerformed(java.awt.event.ActionEvent evt) {
+        Evento evento = new Evento();//GEN-FIRST:event_cadastroEventoActionPerformed
+        new ViewCadastroUsuario(this,true, evento).setVisible(true);
     }//GEN-LAST:event_cadastroEventoActionPerformed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
@@ -317,8 +321,9 @@ public class ViewPrincipal extends javax.swing.JFrame {
         new ViewRelatorio(this,true).setVisible(true);
     }//GEN-LAST:event_relatorioEventosMouseClicked
 
-    private void cadastroAtracaoMouseClicked(java.awt.event.MouseEvent evt) {                                             
-       new ViewCadastroUsuario(this, true).setVisible(true);
+    private void cadastroAtracaoMouseClicked(java.awt.event.MouseEvent evt) {
+        Usuario usuario = new Usuario();
+       new ViewCadastroUsuario(this, true,usuario).setVisible(true);
 
     }
 
@@ -327,7 +332,8 @@ public class ViewPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_cadastroParticipanteActionPerformed
 
     private void cadastroAtracaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cadastroAtracaoActionPerformed
-        new ViewCadastroUsuario(this, true).setVisible(true);
+        Usuario atracao = new Atracao();
+        new ViewCadastroUsuario(this, true,atracao).setVisible(true);
     }//GEN-LAST:event_cadastroAtracaoActionPerformed
 
     /**
