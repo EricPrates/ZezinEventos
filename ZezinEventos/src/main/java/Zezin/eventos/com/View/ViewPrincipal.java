@@ -5,6 +5,11 @@
 package Zezin.eventos.com.View;
 
 import Zezin.eventos.com.Controller.PrincipalController;
+import Zezin.eventos.com.Model.Usuario.Participante;
+
+import javax.swing.*;
+
+import static Zezin.eventos.com.Controller.PrincipalController.user;
 
 /**
  *
@@ -29,31 +34,34 @@ public class ViewPrincipal extends javax.swing.JFrame {
     private void initComponents() {
 
         jMenuItem2 = new javax.swing.JMenuItem();
-        jPanel1 = new javax.swing.JPanel();
+        jMenuItem1 = new javax.swing.JMenuItem();
+        jMenuItem10 = new javax.swing.JMenuItem();
+        jMenuItem11 = new javax.swing.JMenuItem();
+        jMenu1 = new javax.swing.JMenu();
+        painelPrincipal = new javax.swing.JPanel();
         bemVindo = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
+        imgPrincipal = new javax.swing.JLabel();
         saudacaoNome = new javax.swing.JLabel();
         jMenuBar1 = new javax.swing.JMenuBar();
-        cadastros = new javax.swing.JMenu();
+        menuCadastro = new javax.swing.JMenu();
         cadastroEvento = new javax.swing.JMenuItem();
         cadastroUsuario = new javax.swing.JMenu();
-        jMenuItem3 = new javax.swing.JMenuItem();
-        jMenuItem4 = new javax.swing.JMenuItem();
-        jMenuItem5 = new javax.swing.JMenuItem();
-        eventos = new javax.swing.JMenu();
+        cadastroParticipante = new javax.swing.JMenuItem();
+        cadastroAdministrador = new javax.swing.JMenuItem();
+        cadastroAtracao = new javax.swing.JMenuItem();
+        menuEvento = new javax.swing.JMenu();
         meusEventos = new javax.swing.JMenuItem();
         eventosDisponiveis = new javax.swing.JMenuItem();
         buscarEventos = new javax.swing.JMenuItem();
         eventosPorId = new javax.swing.JMenuItem();
         atualizarEventos = new javax.swing.JMenuItem();
         jMenuItem6 = new javax.swing.JMenuItem();
-        atração = new javax.swing.JMenu();
+        menuAtracao = new javax.swing.JMenu();
         buscarAtracoes = new javax.swing.JMenuItem();
         buscarAtracaoId = new javax.swing.JMenuItem();
-        atualizarAtracao = new javax.swing.JMenuItem();
         eventoPorAtracao = new javax.swing.JMenuItem();
         jMenuItem7 = new javax.swing.JMenuItem();
-        jMenu4 = new javax.swing.JMenu();
+        menuParticipante = new javax.swing.JMenu();
         jMenuItem8 = new javax.swing.JMenuItem();
         participantePorId = new javax.swing.JMenuItem();
         atualizarParticipante = new javax.swing.JMenuItem();
@@ -66,8 +74,17 @@ public class ViewPrincipal extends javax.swing.JFrame {
         eventosPorTipoEvento = new javax.swing.JMenu();
         eventoPorLocal = new javax.swing.JMenu();
         relatorioAtracao = new javax.swing.JMenu();
+        menuAtualizarCancelar = new javax.swing.JMenu();
 
         jMenuItem2.setText("jMenuItem2");
+
+        jMenuItem1.setText("jMenuItem1");
+
+        jMenuItem10.setText("jMenuItem10");
+
+        jMenuItem11.setText("jMenuItem11");
+
+        jMenu1.setText("jMenu1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(0, 153, 153));
@@ -78,34 +95,48 @@ public class ViewPrincipal extends javax.swing.JFrame {
             }
         });
 
-        jPanel1.setBackground(new java.awt.Color(0, 153, 153));
-
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 72, Short.MAX_VALUE)
-        );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 451, Short.MAX_VALUE)
-        );
+        painelPrincipal.setBackground(new java.awt.Color(0, 153, 153));
 
         bemVindo.setFont(new java.awt.Font("Haettenschweiler", 0, 36)); // NOI18N
+        bemVindo.setForeground(new java.awt.Color(255, 255, 255));
         bemVindo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        bemVindo.setText("Bem vindo á ZezinEventos");
+        bemVindo.setText("Bem vindo á ZeV");
 
-        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel2.setIcon(new javax.swing.ImageIcon("C:\\Users\\ericp\\OneDrive\\Área de Trabalho\\JAVA2\\TRABALHO 2\\trabalho2\\ZezinEventos\\src\\main\\java\\Zezin\\eventos\\com\\View\\resorce\\img\\event-planner_icon-icons.com_58034.png")); // NOI18N
+        imgPrincipal.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        imgPrincipal.setIcon(new javax.swing.ImageIcon("C:\\Users\\ericp\\OneDrive\\Área de Trabalho\\JAVA2\\TRABALHO 2\\trabalho2\\ZezinEventos\\src\\main\\java\\Zezin\\eventos\\com\\View\\resorce\\img\\event-planner_icon-icons.com_58034.png")); // NOI18N
 
+        saudacaoNome.setBackground(new java.awt.Color(204, 255, 204));
         saudacaoNome.setFont(new java.awt.Font("Haettenschweiler", 0, 36)); // NOI18N
+        saudacaoNome.setForeground(new java.awt.Color(255, 255, 255));
         saudacaoNome.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         saudacaoNome.setText("Olá");
 
-        jMenuBar1.setBackground(new java.awt.Color(0, 204, 204));
+        javax.swing.GroupLayout painelPrincipalLayout = new javax.swing.GroupLayout(painelPrincipal);
+        painelPrincipal.setLayout(painelPrincipalLayout);
+        painelPrincipalLayout.setHorizontalGroup(
+            painelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(saudacaoNome, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(bemVindo, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 589, Short.MAX_VALUE)
+            .addComponent(imgPrincipal, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+        painelPrincipalLayout.setVerticalGroup(
+            painelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, painelPrincipalLayout.createSequentialGroup()
+                .addGap(28, 28, 28)
+                .addComponent(saudacaoNome, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(imgPrincipal, javax.swing.GroupLayout.DEFAULT_SIZE, 165, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(bemVindo)
+                .addGap(86, 86, 86))
+        );
 
-        cadastros.setBackground(new java.awt.Color(0, 153, 153));
-        cadastros.setText("Cadastros");
+        jMenuBar1.setBackground(new java.awt.Color(0, 204, 204));
+        jMenuBar1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        jMenuBar1.setForeground(new java.awt.Color(51, 51, 51));
+
+        menuCadastro.setBackground(new java.awt.Color(0, 153, 153));
+        menuCadastro.setText("Cadastros");
 
         cadastroEvento.setText("Evento");
         cadastroEvento.addActionListener(new java.awt.event.ActionListener() {
@@ -113,46 +144,61 @@ public class ViewPrincipal extends javax.swing.JFrame {
                 cadastroEventoActionPerformed(evt);
             }
         });
-        cadastros.add(cadastroEvento);
+        menuCadastro.add(cadastroEvento);
 
         cadastroUsuario.setText("Usuário");
 
-        jMenuItem3.setText("Participante");
-        cadastroUsuario.add(jMenuItem3);
+        cadastroParticipante.setText("Participante");
+        cadastroParticipante.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cadastroParticipanteActionPerformed(evt);
+            }
+        });
+        cadastroUsuario.add(cadastroParticipante);
 
-        jMenuItem4.setText("Administrador");
-        cadastroUsuario.add(jMenuItem4);
+        cadastroAdministrador.setText("Administrador");
+        cadastroUsuario.add(cadastroAdministrador);
 
-        jMenuItem5.setText("Atração");
-        cadastroUsuario.add(jMenuItem5);
+        cadastroAtracao.setText("Atração");
+        cadastroAtracao.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                cadastroAtracaoMouseClicked(evt);
+            }
+        });
+        cadastroAtracao.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cadastroAtracaoActionPerformed(evt);
+            }
+        });
+        cadastroUsuario.add(cadastroAtracao);
 
-        cadastros.add(cadastroUsuario);
+        menuCadastro.add(cadastroUsuario);
 
-        jMenuBar1.add(cadastros);
+        jMenuBar1.add(menuCadastro);
 
-        eventos.setText("Eventos");
+        menuEvento.setText("Eventos");
 
         meusEventos.setText("Meus Eventos");
-        eventos.add(meusEventos);
+        menuEvento.add(meusEventos);
 
         eventosDisponiveis.setText("Eventos disponíveis");
-        eventos.add(eventosDisponiveis);
+        menuEvento.add(eventosDisponiveis);
 
         buscarEventos.setText("Buscar eventos");
-        eventos.add(buscarEventos);
+        menuEvento.add(buscarEventos);
 
         eventosPorId.setText("Buscar eventos por id");
-        eventos.add(eventosPorId);
+        menuEvento.add(eventosPorId);
 
         atualizarEventos.setText("Atualizar Evento");
-        eventos.add(atualizarEventos);
+        menuEvento.add(atualizarEventos);
 
         jMenuItem6.setText("Deletar Evento");
-        eventos.add(jMenuItem6);
+        menuEvento.add(jMenuItem6);
 
-        jMenuBar1.add(eventos);
+        jMenuBar1.add(menuEvento);
 
-        atração.setText("Atrações");
+        menuAtracao.setText("Atrações");
 
         buscarAtracoes.setText("Todas as atrações");
         buscarAtracoes.addActionListener(new java.awt.event.ActionListener() {
@@ -160,37 +206,34 @@ public class ViewPrincipal extends javax.swing.JFrame {
                 buscarAtracoesActionPerformed(evt);
             }
         });
-        atração.add(buscarAtracoes);
+        menuAtracao.add(buscarAtracoes);
 
         buscarAtracaoId.setText("Buscar atração por Id");
-        atração.add(buscarAtracaoId);
-
-        atualizarAtracao.setText("Atualizar atração");
-        atração.add(atualizarAtracao);
+        menuAtracao.add(buscarAtracaoId);
 
         eventoPorAtracao.setText("Buscar evento por atração");
-        atração.add(eventoPorAtracao);
+        menuAtracao.add(eventoPorAtracao);
 
         jMenuItem7.setText("Deletar atração");
-        atração.add(jMenuItem7);
+        menuAtracao.add(jMenuItem7);
 
-        jMenuBar1.add(atração);
+        jMenuBar1.add(menuAtracao);
 
-        jMenu4.setText("Participantes");
+        menuParticipante.setText("Participantes");
 
         jMenuItem8.setText("Buscar todos participantes");
-        jMenu4.add(jMenuItem8);
+        menuParticipante.add(jMenuItem8);
 
         participantePorId.setText("Buscar participante por Id");
-        jMenu4.add(participantePorId);
+        menuParticipante.add(participantePorId);
 
         atualizarParticipante.setText("Atualizar participante");
-        jMenu4.add(atualizarParticipante);
+        menuParticipante.add(atualizarParticipante);
 
         jMenuItem9.setText("Buscar participantes por evento");
-        jMenu4.add(jMenuItem9);
+        menuParticipante.add(jMenuItem9);
 
-        jMenuBar1.add(jMenu4);
+        jMenuBar1.add(menuParticipante);
 
         menuRelatorios.setText("Relatórios");
 
@@ -227,35 +270,20 @@ public class ViewPrincipal extends javax.swing.JFrame {
 
         jMenuBar1.add(menuRelatorios);
 
+        menuAtualizarCancelar.setText("Atualizar / Cancelar");
+        jMenuBar1.add(menuAtualizarCancelar);
+
         setJMenuBar(jMenuBar1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(saudacaoNome, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(bemVindo, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 503, Short.MAX_VALUE)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(39, 39, 39)
-                        .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, 425, Short.MAX_VALUE)
-                        .addGap(39, 39, 39)))
-                .addContainerGap())
+            .addComponent(painelPrincipal, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(52, 52, 52)
-                .addComponent(saudacaoNome, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(bemVindo)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addComponent(jPanel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(painelPrincipal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
@@ -269,6 +297,12 @@ public class ViewPrincipal extends javax.swing.JFrame {
         ViewLogin vl = new ViewLogin(this, true);
         vl.setVisible(true);
         new PrincipalController().exibirNomeLogado(saudacaoNome);
+        new PrincipalController().habilitarMenu(menuCadastro, menuParticipante, menuRelatorios, menuAtualizarCancelar);
+        if(user instanceof Participante){
+            menuCadastro.setVisible(false);
+            menuCadastro.setVisible(false);
+            
+        }
     }//GEN-LAST:event_formWindowOpened
 
     private void buscarAtracoesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buscarAtracoesActionPerformed
@@ -282,6 +316,19 @@ public class ViewPrincipal extends javax.swing.JFrame {
     private void relatorioEventosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_relatorioEventosMouseClicked
         new ViewRelatorio(this,true).setVisible(true);
     }//GEN-LAST:event_relatorioEventosMouseClicked
+
+    private void cadastroAtracaoMouseClicked(java.awt.event.MouseEvent evt) {                                             
+       new ViewCadastroUsuario(this, true).setVisible(true);
+
+    }
+
+    private void cadastroParticipanteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cadastroParticipanteActionPerformed
+        
+    }//GEN-LAST:event_cadastroParticipanteActionPerformed
+
+    private void cadastroAtracaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cadastroAtracaoActionPerformed
+        new ViewCadastroUsuario(this, true).setVisible(true);
+    }//GEN-LAST:event_cadastroAtracaoActionPerformed
 
     /**
      * @param args the command line arguments
@@ -319,40 +366,44 @@ public class ViewPrincipal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JMenu atração;
-    private javax.swing.JMenuItem atualizarAtracao;
     private javax.swing.JMenuItem atualizarEventos;
     private javax.swing.JMenuItem atualizarParticipante;
     private javax.swing.JLabel bemVindo;
     private javax.swing.JMenuItem buscarAtracaoId;
     private javax.swing.JMenuItem buscarAtracoes;
     private javax.swing.JMenuItem buscarEventos;
+    private javax.swing.JMenuItem cadastroAdministrador;
+    private javax.swing.JMenuItem cadastroAtracao;
     private javax.swing.JMenuItem cadastroEvento;
+    private javax.swing.JMenuItem cadastroParticipante;
     private javax.swing.JMenu cadastroUsuario;
-    private javax.swing.JMenu cadastros;
     private javax.swing.JMenuItem eventoPorAtracao;
     private javax.swing.JMenu eventoPorLocal;
-    private javax.swing.JMenu eventos;
     private javax.swing.JMenuItem eventosDisponiveis;
     private javax.swing.JMenu eventosPorAdministrador;
     private javax.swing.JMenuItem eventosPorId;
     private javax.swing.JMenuItem eventosPorNome;
     private javax.swing.JMenu eventosPorTipoAtracao;
     private javax.swing.JMenu eventosPorTipoEvento;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JMenu jMenu4;
+    private javax.swing.JLabel imgPrincipal;
+    private javax.swing.JMenu jMenu1;
     private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JMenuItem jMenuItem1;
+    private javax.swing.JMenuItem jMenuItem10;
+    private javax.swing.JMenuItem jMenuItem11;
     private javax.swing.JMenuItem jMenuItem2;
-    private javax.swing.JMenuItem jMenuItem3;
-    private javax.swing.JMenuItem jMenuItem4;
-    private javax.swing.JMenuItem jMenuItem5;
     private javax.swing.JMenuItem jMenuItem6;
     private javax.swing.JMenuItem jMenuItem7;
     private javax.swing.JMenuItem jMenuItem8;
     private javax.swing.JMenuItem jMenuItem9;
-    private javax.swing.JPanel jPanel1;
+    private javax.swing.JMenu menuAtracao;
+    private javax.swing.JMenu menuAtualizarCancelar;
+    private javax.swing.JMenu menuCadastro;
+    private javax.swing.JMenu menuEvento;
+    private javax.swing.JMenu menuParticipante;
     private javax.swing.JMenu menuRelatorios;
     private javax.swing.JMenuItem meusEventos;
+    private javax.swing.JPanel painelPrincipal;
     private javax.swing.JMenuItem participantePorId;
     private javax.swing.JMenu relatorioAtracao;
     private javax.swing.JMenu relatorioEventos;
