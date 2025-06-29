@@ -35,6 +35,7 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
         if (rs.next()) {
             obj.setId(rs.getInt(1));
         }
+
         String sqlEve = "UPDATE evento SET idAdministrador = ? WHERE idEvento = ?";
 
         PreparedStatement pstEv = c.prepareStatement(sqlEve);

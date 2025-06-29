@@ -30,7 +30,7 @@ public class Atracao extends Usuario{
         switch (tipoAtracao.toUpperCase()){
             case "PALESTRANTE" : this.tipoAtracao = ETipoAtracao.PALESTRANTE;
             break;
-            case "MUSICO" : this.tipoAtracao = ETipoAtracao.MUSICO;
+            case "MÚSICO" : this.tipoAtracao = ETipoAtracao.MUSICO;
             break;
             case "GRUPO" : this.tipoAtracao = ETipoAtracao.GRUPO;
             break;

@@ -31,7 +31,7 @@ public class CadastroUsuarioControler {
 
         }
 
-        if(usuario instanceof Participante){
+        if(usuario instanceof Participante || usuario instanceof Administrador){
             textoAtracao.setVisible(false);
             entradaAtracao.setVisible(false);
             textoPrecoAtracao.setVisible(false);
@@ -48,6 +48,7 @@ public class CadastroUsuarioControler {
             entradaIdAdministrador.setVisible(false);
 
         }
+
     }
 
 

@@ -6,6 +6,8 @@ package Zezin.eventos.com.View;
 
 import Zezin.eventos.com.Controller.CadastroUsuarioControler;
 import Zezin.eventos.com.Controller.LoginController;
+import Zezin.eventos.com.DAO.AdministradorDAO;
+import Zezin.eventos.com.DAO.AtracaoDAO;
 import Zezin.eventos.com.DAO.ParticipanteDAO;
 import Zezin.eventos.com.Model.Usuario.Administrador;
 import Zezin.eventos.com.Model.Usuario.Atracao;
@@ -379,7 +381,9 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
         if(usuario != null) {
             new CadastroUsuarioControler().habilitarTelaDeCadastro(usuario, textoAtracao, entradaAtracao, textoPrecoAtracao, entradaDePreco, textoLocal, BoxElocal, textoTipoEvento, entradaTipoEvento, textoData, textoEntradadata, textoHorário, entradaHorário, TextoIdAdministrador, entradaIdAdministrador);
         }
-        new CadastroUsuarioControler().habilitarTelaDeCadastro(evento,textoSenha,entradaSenha, textoLogin,entradaLogin,textoAtracao, entradaAtracao, textoPrecoAtracao, entradaDePreco );
+        else {
+            new CadastroUsuarioControler().habilitarTelaDeCadastro(evento,textoSenha,entradaSenha, textoLogin,entradaLogin,textoAtracao, entradaAtracao, textoPrecoAtracao, entradaDePreco );
+        }
 
     }                                 
 
@@ -396,28 +400,52 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
     }//GEN-LAST:event_textoEntradadataActionPerformed
 
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) throws Exception {
-        String login = entradaLogin.getText();
-        String senha = Arrays.toString(entradaSenha.getPassword());
+        if(usuario != null){
+            String login = entradaLogin.getText();
+            String senha = Arrays.toString(entradaSenha.getPassword());
         try {
             new LoginController().verificaLogin(login, senha);
         }catch (Exception e){
             e.getMessage();
 
         }
-        if(new ParticipanteDAO().buscarPeloLoginSenha(login, senha).getLogin() != null){
-            JOptionPane.showMessageDialog(null, "O login já existe");
+        if(new ParticipanteDAO().buscarPeloLoginSenha(login, senha) != null || new AdministradorDAO().buscarPeloLoginSenha(login, senha) != null ||new AtracaoDAO().buscarPeloLoginSenha(login, senha) != null){
+            JOptionPane.showMessageDialog(null, "Login ou senha já existe");
         }
-        if(new ParticipanteDAO().buscarPeloLoginSenha(login, senha).getSenha() != null){
-            JOptionPane.showMessageDialog(null, "A senha já existe");
-        }
+
         else {
             usuario.setNome(entradaDeBome.getText());
-            usuario.setLogin(entradaLogin.getText());
-            usuario.setSenha(Arrays.toString(entradaSenha.getPassword()));
+            usuario.setLogin(login);
+            usuario.setSenha(senha);
             if(usuario instanceof Atracao){
-                ( (Atracao)usuario).setETipoAtracao(entradaAtracao.toString());
+                ( (Atracao)usuario).setETipoAtracao(entradaAtracao.getSelectedItem().toString());
+                try {
+                    double v = Double.parseDouble(entradaDePreco.getText());
+                    ( (Atracao)usuario).setPreco(v);
+                }catch (Exception e){
+                    JOptionPane.showMessageDialog(null, "O preco precisa ser um número");
+                }
+                    new AtracaoDAO().inserir((Atracao) (usuario));
+                    JOptionPane.showMessageDialog(null, "Atração cadastrada");
+                    this.setVisible(false);
+
+            }
+            if(usuario instanceof Participante){
+                try {
+                    new ParticipanteDAO().inserir((Participante) (usuario));
+                }catch (Exception e){
+                    JOptionPane.showMessageDialog(null, e.getMessage());
+                }
+            }
+            if(usuario instanceof Administrador){
+                try {
+                    new AdministradorDAO().inserir((Administrador)(usuario));
+                }catch (Exception e){
+                    JOptionPane.showMessageDialog(null, e.getMessage());
+                }
             }
         }
+    }
 
     }                                            
 

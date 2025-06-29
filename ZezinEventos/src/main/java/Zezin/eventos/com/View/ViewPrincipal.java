@@ -5,6 +5,7 @@
 package Zezin.eventos.com.View;
 
 import Zezin.eventos.com.Controller.PrincipalController;
+import Zezin.eventos.com.Model.Usuario.Administrador;
 import Zezin.eventos.com.Model.Usuario.Atracao;
 import Zezin.eventos.com.Model.Usuario.Participante;
 import Zezin.eventos.com.Model.Usuario.Usuario;
@@ -160,6 +161,11 @@ public class ViewPrincipal extends javax.swing.JFrame {
         cadastroUsuario.add(cadastroParticipante);
 
         cadastroAdministrador.setText("Administrador");
+        cadastroAdministrador.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cadastroAdministradorActionPerformed(evt);
+            }
+        });
         cadastroUsuario.add(cadastroAdministrador);
 
         cadastroAtracao.setText("Atração");
@@ -338,6 +344,11 @@ public class ViewPrincipal extends javax.swing.JFrame {
         Usuario atracao = new Atracao();
         new ViewCadastroUsuario(this, true,atracao).setVisible(true);
     }//GEN-LAST:event_cadastroAtracaoActionPerformed
+
+    private void cadastroAdministradorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cadastroAdministradorActionPerformed
+        Usuario administrador = new Administrador();
+        new ViewCadastroUsuario(this, true, administrador).setVisible(true);
+    }//GEN-LAST:event_cadastroAdministradorActionPerformed
 
     /**
      * @param args the command line arguments

@@ -17,8 +17,20 @@ import static Zezin.eventos.com.Main.zev;
 public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <Atracao>{
 
     public void inserir(Atracao obj) throws Exception {
-        if(obj.getNome().isEmpty()){
-            throw new Exception("O nome do Atracao não pode ser nulo");
+        if (obj == null) {
+            throw new IllegalArgumentException("Objeto Atracao não pode ser nulo");
+        }
+        if (obj.getNome() == null || obj.getNome().trim().isEmpty()) {
+            throw new IllegalArgumentException("Nome da atração não pode ser vazio");
+        }
+        if (obj.getLogin() == null || obj.getLogin().trim().isEmpty()) {
+            throw new IllegalArgumentException("Login não pode ser vazio");
+        }
+        if (obj.getSenha() == null || obj.getSenha().trim().isEmpty()) {
+            throw new IllegalArgumentException("Senha não pode ser vazia");
+        }
+        if (obj.getAtracao() == null) {
+            throw new IllegalArgumentException("Tipo de atração não pode ser nulo");
         }
         Connection c = ConnectionFactory.getConnection();
 
@@ -40,8 +52,9 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
         pst.setDouble(5, obj.getPreco());
         pst.execute();
 
-        inserirEventos(obj,c);
-
+        if(obj.getEventos() != null) {
+            inserirEventos(obj, c);
+        }
     }
     public void inserirEventos(Atracao atracao, Connection c) throws Exception {
 
