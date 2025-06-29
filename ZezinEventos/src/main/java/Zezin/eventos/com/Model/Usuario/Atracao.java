@@ -25,8 +25,19 @@ public class Atracao extends Usuario{
         return tipoAtracao;
     }
 
-    public void setETipoAtracao(ETipoAtracao tipoAtracao) {
-        this.tipoAtracao = Atracao.this.tipoAtracao;
+    public void setETipoAtracao(String tipoAtracao) {
+
+        switch (tipoAtracao.toUpperCase()){
+            case "PALESTRANTE" : this.tipoAtracao = ETipoAtracao.PALESTRANTE;
+            break;
+            case "MUSICO" : this.tipoAtracao = ETipoAtracao.MUSICO;
+            break;
+            case "GRUPO" : this.tipoAtracao = ETipoAtracao.GRUPO;
+            break;
+            case "STUNDUP" : this.tipoAtracao = ETipoAtracao.STUNDUP;
+            break;
+
+        }
     }
 
     public double getPreco() {

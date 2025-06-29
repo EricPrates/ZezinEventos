@@ -17,12 +17,12 @@ import static Zezin.eventos.com.Main.zev;
 public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, IUserDAO <Administrador> {
 
     public void inserir(Administrador obj) throws Exception {
-        if(obj.getNome().isEmpty()){
+        if (obj.getNome().isEmpty()) {
             throw new Exception("O nome do Administrador não pode ser nulo");
         }
         Connection c = ConnectionFactory.getConnection();
 
-        String sql =  "INSERT INTO administrador (nome, login, senha) VALUES (?,?,md5(?))";
+        String sql = "INSERT INTO administrador (nome, login, senha) VALUES (?,?,md5(?))";
 
         PreparedStatement pst = c.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS);
 
@@ -32,15 +32,15 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
         pst.executeUpdate();
 
         ResultSet rs = pst.getGeneratedKeys();
-        if(rs.next()){
+        if (rs.next()) {
             obj.setId(rs.getInt(1));
         }
         String sqlEve = "UPDATE evento SET idAdministrador = ? WHERE idEvento = ?";
 
         PreparedStatement pstEv = c.prepareStatement(sqlEve);
-        for (Evento eventos : obj.getEventos()){
-            pstEv.setInt(1,obj.getId());
-            pstEv.setInt(2,eventos.getId());
+        for (Evento eventos : obj.getEventos()) {
+            pstEv.setInt(1, obj.getId());
+            pstEv.setInt(2, eventos.getId());
             pstEv.executeUpdate();
         }
     }
@@ -55,7 +55,7 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
                 "WHERE id= ? \n";
 
         PreparedStatement pst = c.prepareStatement(sql);
-        pst.setInt(1,id);
+        pst.setInt(1, id);
         pst.execute();
     }
 
@@ -72,8 +72,8 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
 
         PreparedStatement pst = c.prepareStatement(sql);
 
-        pst.setString(1,administrador.getNome());
-        pst.setString(2,administrador.getLogin());
+        pst.setString(1, administrador.getNome());
+        pst.setString(2, administrador.getLogin());
         pst.setInt(3, administrador.getId());
 
         pst.executeUpdate();
@@ -83,9 +83,9 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
         PreparedStatement pstEv = c.prepareStatement(sqlEve);
 
 
-        for (Evento evento : administrador.getEventos()){
-            pstEv.setInt(1,administrador.getId());
-            pstEv.setInt(2,evento.getId());
+        for (Evento evento : administrador.getEventos()) {
+            pstEv.setInt(1, administrador.getId());
+            pstEv.setInt(2, evento.getId());
             pstEv.executeUpdate();
         }
 
@@ -101,11 +101,11 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
                 "    `administrador`.`senha`\n" +
                 "FROM `zezineventos`.`administrador` ";
 
-        ArrayList <Administrador> lista = new ArrayList<>();
+        ArrayList<Administrador> lista = new ArrayList<>();
         PreparedStatement pst = c.prepareStatement(sql);
 
         ResultSet rs = pst.executeQuery();
-        while (rs.next()){
+        while (rs.next()) {
 
             Administrador administrador = new Administrador();
             administrador.setId(rs.getInt(1));
@@ -113,7 +113,7 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
             administrador.setLogin(rs.getString(3));
             administrador.setSenha(rs.getString(4));
             lista.add(administrador);
-            ArrayList <Evento> eventos = carregarEventos(administrador);
+            ArrayList<Evento> eventos = carregarEventos(administrador);
 
             administrador.setEventos(eventos);
 
@@ -135,7 +135,7 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
 
         ResultSet rs = pst.executeQuery();
 
-        if(!rs.next()){
+        if (!rs.next()) {
             return null;
         }
         Administrador adm = new Administrador();
@@ -144,7 +144,7 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
         adm.setLogin(rs.getString("login"));
         adm.setSenha(rs.getString("senha"));
 
-        ArrayList <Evento> eventos = carregarEventos(adm);
+        ArrayList<Evento> eventos = carregarEventos(adm);
         adm.setEventos(eventos);
 
         return adm;
@@ -152,7 +152,7 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
     }
 
     @Override
-    public Administrador buscarPeloLoginSenha(String login, String senha)throws Exception {
+    public Administrador buscarPeloLoginSenha(String login, String senha) throws Exception {
         Connection c = ConnectionFactory.getConnection();
 
 
@@ -168,7 +168,7 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
         pst.setString(2, senha);
         ResultSet rs = pst.executeQuery();
 
-        if (!rs.next()){
+        if (!rs.next()) {
             return null;
         }
         Administrador administrador = new Administrador();
@@ -176,14 +176,14 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
         administrador.setNome(rs.getString(2));
         administrador.setLogin(rs.getString(3));
         administrador.setSenha(rs.getString("senha"));
-       ArrayList <Evento> eventos = carregarEventos(administrador);
+        ArrayList<Evento> eventos = carregarEventos(administrador);
 
-       administrador.setEventos(eventos);
+        administrador.setEventos(eventos);
 
-       return administrador;
+        return administrador;
     }
 
-    public ArrayList <Evento> carregarEventos(Administrador adm) throws Exception {
+    public ArrayList<Evento> carregarEventos(Administrador adm) throws Exception {
 
         Connection c = ConnectionFactory.getConnection();
 
@@ -196,7 +196,7 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
 
         ResultSet rse = pstEv.executeQuery();
 
-        ArrayList <Evento> listaEventos = new ArrayList<>();
+        ArrayList<Evento> listaEventos = new ArrayList<>();
 
         while (rse.next()) {
             Evento evento = new Evento();
@@ -211,10 +211,10 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
     }
 
     @Override
-    public Administrador alteraSenha(int id, String senha)throws Exception {
+    public Administrador alteraSenha(int id, String senha) throws Exception {
         Connection c = ConnectionFactory.getConnection();
 
-        String sql= "UPDATE Administrador\n " +
+        String sql = "UPDATE Administrador\n " +
                 "SET\n " +
                 "`senha` = md5(?) " +
                 "WHERE `idAdministrador` = ?;";
@@ -226,17 +226,6 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
         pst.execute();
 
         return buscarPelaChave(id);
-    }
-    public static void main (String [] args){
-        Administrador adm = new Administrador();
-        adm.setNome("Eric");
-        adm.setSenha("99661858");
-        adm.setLogin("EricP");
-        try{
-            new AdministradorDAO().inserir(adm);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
     }
 }
 

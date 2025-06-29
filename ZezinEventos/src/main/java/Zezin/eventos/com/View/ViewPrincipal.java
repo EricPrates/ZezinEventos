@@ -119,8 +119,8 @@ public class ViewPrincipal extends javax.swing.JFrame {
         painelPrincipalLayout.setHorizontalGroup(
             painelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(saudacaoNome, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(bemVindo, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 589, Short.MAX_VALUE)
-            .addComponent(imgPrincipal, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(bemVindo, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 687, Short.MAX_VALUE)
+            .addComponent(imgPrincipal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         painelPrincipalLayout.setVerticalGroup(
             painelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -128,7 +128,7 @@ public class ViewPrincipal extends javax.swing.JFrame {
                 .addGap(28, 28, 28)
                 .addComponent(saudacaoNome, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(imgPrincipal, javax.swing.GroupLayout.DEFAULT_SIZE, 165, Short.MAX_VALUE)
+                .addComponent(imgPrincipal, javax.swing.GroupLayout.DEFAULT_SIZE, 212, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(bemVindo)
                 .addGap(86, 86, 86))
@@ -286,10 +286,11 @@ public class ViewPrincipal extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(painelPrincipal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(painelPrincipal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     private void cadastroEventoActionPerformed(java.awt.event.ActionEvent evt) {
@@ -329,13 +330,13 @@ public class ViewPrincipal extends javax.swing.JFrame {
     }
 
     private void cadastroParticipanteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cadastroParticipanteActionPerformed
-        Usuario usuario = new Usuario();
+        Usuario usuario = new Participante();
        new ViewCadastroUsuario(this, true,usuario).setVisible(true);
     }//GEN-LAST:event_cadastroParticipanteActionPerformed
 
     private void cadastroAtracaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cadastroAtracaoActionPerformed
-        Usuario participante = new Participante();
-        new ViewCadastroUsuario(this, true,participante).setVisible(true);
+        Usuario atracao = new Atracao();
+        new ViewCadastroUsuario(this, true,atracao).setVisible(true);
     }//GEN-LAST:event_cadastroAtracaoActionPerformed
 
     /**

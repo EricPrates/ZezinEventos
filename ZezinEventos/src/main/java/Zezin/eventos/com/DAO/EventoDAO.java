@@ -237,7 +237,7 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
             }
         return evento;
     }
-    public ArrayList <Participante> carregarParticipantes(int id) throws SQLException, ClassNotFoundException {
+    public ArrayList <Participante> carregarParticipantes(int id) throws Exception {
 
         Connection c = ConnectionFactory.getConnection();
 
@@ -261,7 +261,7 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
         }
         return lista;
     }
-    public ArrayList <Atracao> carregarAtracoes(int id) throws SQLException, ClassNotFoundException {
+    public ArrayList <Atracao> carregarAtracoes(int id) throws Exception {
 
         Connection c = ConnectionFactory.getConnection();
 
@@ -278,7 +278,7 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
         while (rs.next()){
             Atracao atracao = new Atracao();
             atracao.setId(rs.getInt("idAtracao"));
-            atracao.setETipoAtracao(ETipoAtracao.valueOf(rs.getString("ETipoAtracao")));
+            atracao.setETipoAtracao(rs.getString("ETipoAtracao"));
             atracao.setPreco(rs.getDouble("preco"));
             atracao.setNome(rs.getString("nome"));
             atracao.setLogin(rs.getString("login"));
