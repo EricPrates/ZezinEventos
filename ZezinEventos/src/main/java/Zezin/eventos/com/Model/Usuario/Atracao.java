@@ -25,7 +25,9 @@ public class Atracao extends Usuario{
         return tipoAtracao;
     }
 
-    public void setETipoAtracao(String tipoAtracao) {
+
+
+    public void setETipoAtracaoString(String tipoAtracao) {
 
         switch (tipoAtracao.toUpperCase()){
             case "PALESTRANTE" : this.tipoAtracao = ETipoAtracao.PALESTRANTE;
@@ -46,5 +48,8 @@ public class Atracao extends Usuario{
 
     public void setPreco(double preco) {
         this.preco = preco;
+    }
+
+    public void setETipoAtracao(ETipoAtracao eTipoAtracao) {
     }
 }

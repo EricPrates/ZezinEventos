@@ -18,9 +18,11 @@ import Zezin.eventos.com.Model.ZezinEventos.Evento;
 import javax.swing.*;
 
 import java.awt.event.ActionEvent;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
-
-import static Zezin.eventos.com.Controller.PrincipalController.user;
+import java.util.Objects;
 
 /**
  *
@@ -86,13 +88,13 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
         textoTipoEvento = new javax.swing.JLabel();
         entradaTipoEvento = new javax.swing.JComboBox<>();
         textoData = new javax.swing.JLabel();
-        textoEntradadata = new javax.swing.JTextField();
         textoHorário = new javax.swing.JLabel();
         entradaHorário = new javax.swing.JTextField();
         TextoIdAdministrador = new javax.swing.JLabel();
         entradaIdAdministrador = new javax.swing.JTextField();
         btnCadastrar = new javax.swing.JButton();
         btnSair = new javax.swing.JButton();
+        textoEntradadata = new javax.swing.JFormattedTextField();
 
         jLabel7.setFont(new java.awt.Font("Haettenschweiler", 0, 18)); // NOI18N
         jLabel7.setText("Nome");
@@ -189,12 +191,6 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
         textoData.setForeground(new java.awt.Color(255, 255, 255));
         textoData.setText("Data");
 
-        textoEntradadata.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                textoEntradadataActionPerformed(evt);
-            }
-        });
-
         textoHorário.setFont(new java.awt.Font("Haettenschweiler", 0, 18)); // NOI18N
         textoHorário.setForeground(new java.awt.Color(255, 255, 255));
         textoHorário.setText("Horário");
@@ -220,6 +216,13 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
         btnSair.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnSairActionPerformed(evt);
+            }
+        });
+
+        textoEntradadata.setText("  /  /    ");
+        textoEntradadata.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                textoEntradadataActionPerformed(evt);
             }
         });
 
@@ -259,7 +262,6 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
                         .addGap(65, 65, 65)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(textoData, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(textoEntradadata)
                             .addComponent(entradaTipoEvento, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(textoTipoEvento, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(BoxElocal, 0, 145, Short.MAX_VALUE)
@@ -267,7 +269,8 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
                             .addComponent(textoHorário, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(entradaHorário)
                             .addComponent(TextoIdAdministrador, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(entradaIdAdministrador)))
+                            .addComponent(entradaIdAdministrador)
+                            .addComponent(textoEntradadata)))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(147, 147, 147)
                         .addComponent(btnCadastrar, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -299,7 +302,7 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
                                 .addComponent(entradaTipoEvento, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(22, 22, 22)
                                 .addComponent(textoData)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(textoEntradadata, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addComponent(textoLogin)
@@ -395,10 +398,6 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
         // TODO add your handling code here:
     }//GEN-LAST:event_BoxElocalActionPerformed
 
-    private void textoEntradadataActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_textoEntradadataActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_textoEntradadataActionPerformed
-
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) throws Exception {
         if(usuario != null){
             String login = entradaLogin.getText();
@@ -418,7 +417,7 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
             usuario.setLogin(login);
             usuario.setSenha(senha);
             if(usuario instanceof Atracao){
-                ( (Atracao)usuario).setETipoAtracao(entradaAtracao.getSelectedItem().toString());
+                ( (Atracao)usuario).setETipoAtracaoString(Objects.requireNonNull(entradaAtracao.getSelectedItem()).toString());
                 try {
                     double v = Double.parseDouble(entradaDePreco.getText());
                     ( (Atracao)usuario).setPreco(v);
@@ -433,25 +432,41 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
             if(usuario instanceof Participante){
                 try {
                     new ParticipanteDAO().inserir((Participante) (usuario));
+                    JOptionPane.showMessageDialog(null, "Usuário cadastrado com sucesso");
                 }catch (Exception e){
                     JOptionPane.showMessageDialog(null, e.getMessage());
+
                 }
             }
             if(usuario instanceof Administrador){
                 try {
                     new AdministradorDAO().inserir((Administrador)(usuario));
+                    JOptionPane.showMessageDialog(null, "Usuário cadastrado com sucesso");
                 }catch (Exception e){
                     JOptionPane.showMessageDialog(null, e.getMessage());
                 }
             }
         }
-    }
+
+    }else {
+
+            evento.setNome(entradaDeBome.getText());
+            evento.setLocalString(Objects.requireNonNull(BoxElocal.getSelectedItem()).toString());
+            evento.setTipoString(Objects.requireNonNull(entradaTipoEvento.getSelectedItem()).toString());
+            evento.setVagas(evento.getLocal().getCapacidade());
+
+
+        }
 
     }                                            
 
     private void btnSairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSairActionPerformed
        this.setVisible(false);
     }//GEN-LAST:event_btnSairActionPerformed
+
+    private void textoEntradadataActionPerformed(ActionEvent evt) {//GEN-FIRST:event_textoEntradadataActionPerformed
+
+    }//GEN-LAST:event_textoEntradadataActionPerformed
 
     /**
      * @param args the command line arguments
@@ -515,7 +530,7 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel textoAtracao;
     private javax.swing.JLabel textoData;
-    private javax.swing.JTextField textoEntradadata;
+    private javax.swing.JFormattedTextField textoEntradadata;
     private javax.swing.JLabel textoHorário;
     private javax.swing.JLabel textoLocal;
     private javax.swing.JLabel textoLogin;

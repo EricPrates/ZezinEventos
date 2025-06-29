@@ -105,6 +105,9 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Meus Eventos"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="meusEventosActionPerformed"/>
+              </Events>
             </MenuItem>
             <MenuItem class="javax.swing.JMenuItem" name="eventosDisponiveis">
               <Properties>
@@ -115,6 +118,9 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Buscar eventos"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="buscarEventosActionPerformed"/>
+              </Events>
             </MenuItem>
             <MenuItem class="javax.swing.JMenuItem" name="eventosPorId">
               <Properties>

@@ -138,7 +138,7 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
             atracao.setNome(rs.getString("nome"));
             atracao.setLogin(rs.getString("login"));
             atracao.setSenha(rs.getString("senha"));
-            atracao.setETipoAtracao(rs.getString("ETipoAtracao"));
+            atracao.setETipoAtracao(ETipoAtracao.valueOf(rs.getString("ETipoAtracao")));
             atracao.setPreco(rs.getDouble("preco"));
             atracao.setEventos(carregarEventos(atracao.getId()));
             lista.add(atracao);
@@ -174,7 +174,7 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
             atracao.setNome(rs.getString("nome"));
             atracao.setLogin(rs.getString("login"));
             atracao.setSenha(rs.getString("senha"));
-            atracao.setETipoAtracao(rs.getString("ETipoAtracao"));
+            atracao.setETipoAtracao(ETipoAtracao.valueOf(rs.getString("ETipoAtracao")));
             atracao.setEventos(carregarEventos(id));
         return atracao;
 
@@ -206,7 +206,7 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
 
         atracao.setId(rs.getInt("idAtracao"));
         atracao.setNome(rs.getString("nome"));
-        atracao.setETipoAtracao(rs.getString("ETipoAtracao"));
+        atracao.setETipoAtracao(ETipoAtracao.valueOf(rs.getString("ETipoAtracao")));
         atracao.setPreco(rs.getDouble("preco"));
         atracao.setLogin(rs.getString("login"));
         atracao.setSenha(rs.getString("senha"));

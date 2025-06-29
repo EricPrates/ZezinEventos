@@ -75,6 +75,33 @@ public class Evento {
         return local;
     }
 
+    public void setLocalString(String local) {
+        switch (local.toUpperCase()) {
+            case "PALCOM":
+                this.local = ELocal.PALCOM;
+                break;
+            case "PRAÇA CITICA":
+                this.local = ELocal.PRACACITICA;
+                break;
+            case "PEC":
+                this.local = ELocal.PEC;
+                break;
+            case "TEATRO CENTRAL":
+                this.local = ELocal.TEATROCENTRAL;
+                break;
+            case "CULTUAL":
+                this.local = ELocal.CULTUAL;
+                break;
+            case "MUSAKA":
+                this.local = ELocal.MUSAKA;
+                break;
+            case "DANCE":
+                this.local = ELocal.DANCE;
+                break;
+        }
+
+    }
+
     public void setLocal(ELocal local) {
         this.local = local;
     }
@@ -108,11 +135,11 @@ public class Evento {
     }
 
     public void setVagas(int vagas) {
-        this.vagas = vagas;
+        this.vagas = local.getCapacidade();
     }
 
-    public void  confirmarPresenca(int lugares) {
-        vagas-= lugares;
+    public void confirmarPresenca(int lugares) {
+        vagas -= lugares;
     }
 
     public void setAtracoes(ArrayList<Atracao> atracoes) {
@@ -130,11 +157,33 @@ public class Evento {
     public void setAdm(Administrador adm) {
         this.adm = adm;
     }
-    public double valorTotalDoEvento(double tempoEvento){
+
+    public double valorTotalDoEvento(double tempoEvento) {
         double precoAtracoes = 0;
-        for(Atracao atr : atracoes){
+        for (Atracao atr : atracoes) {
             precoAtracoes += atr.getPreco();
         }
-        return  local.getPrecoLocacaoPorHora() * tempoEvento + precoAtracoes;
+        return local.getPrecoLocacaoPorHora() * tempoEvento + precoAtracoes;
+    }
+
+    public void setTipoString(String tipoEvento) {
+        switch (tipoEvento.toUpperCase()) {
+            case "PALESTRA":
+                this.tipo = EtipoEvento.PALESTRA;
+                break;
+            case "CURSO":
+                this.tipo = EtipoEvento.CURSO;
+                break;
+            case "OFICINA":
+                this.tipo = EtipoEvento.OFICINA;
+                break;
+            case "FEIRA":
+                this.tipo = EtipoEvento.FEIRA;
+                break;
+            case "SHOW":
+                this.tipo = EtipoEvento.SHOW;
+                break;
+
+        }
     }
 }

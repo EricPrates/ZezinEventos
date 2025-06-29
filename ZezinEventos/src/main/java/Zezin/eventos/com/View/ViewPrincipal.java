@@ -188,12 +188,22 @@ public class ViewPrincipal extends javax.swing.JFrame {
         menuEvento.setText("Eventos");
 
         meusEventos.setText("Meus Eventos");
+        meusEventos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                meusEventosActionPerformed(evt);
+            }
+        });
         menuEvento.add(meusEventos);
 
         eventosDisponiveis.setText("Eventos disponíveis");
         menuEvento.add(eventosDisponiveis);
 
         buscarEventos.setText("Buscar eventos");
+        buscarEventos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                buscarEventosActionPerformed(evt);
+            }
+        });
         menuEvento.add(buscarEventos);
 
         eventosPorId.setText("Buscar eventos por id");
@@ -349,6 +359,14 @@ public class ViewPrincipal extends javax.swing.JFrame {
         Usuario administrador = new Administrador();
         new ViewCadastroUsuario(this, true, administrador).setVisible(true);
     }//GEN-LAST:event_cadastroAdministradorActionPerformed
+
+    private void buscarEventosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buscarEventosActionPerformed
+        new ViewEventos(this, true).setVisible(true);
+    }//GEN-LAST:event_buscarEventosActionPerformed
+
+    private void meusEventosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_meusEventosActionPerformed
+        new ViewEventos(this, true, user).setVisible(true);
+    }//GEN-LAST:event_meusEventosActionPerformed
 
     /**
      * @param args the command line arguments

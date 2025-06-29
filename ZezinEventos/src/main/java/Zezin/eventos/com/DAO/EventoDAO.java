@@ -278,7 +278,7 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
         while (rs.next()){
             Atracao atracao = new Atracao();
             atracao.setId(rs.getInt("idAtracao"));
-            atracao.setETipoAtracao(rs.getString("ETipoAtracao"));
+            atracao.setETipoAtracao(ETipoAtracao.valueOf(rs.getString("ETipoAtracao")));
             atracao.setPreco(rs.getDouble("preco"));
             atracao.setNome(rs.getString("nome"));
             atracao.setLogin(rs.getString("login"));
