@@ -30,20 +30,19 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
                 "`tipoEvento`,\n" +
                 "`nome`,\n" +
                 "`ELocal`,\n" +
-                "`dataHora`,\n" +
                 "`vagas`,\n" +
                 "`idAdministrador`)\n" +
                 "VALUES\n" +
-                "(?,?,?,?,?,?,?);";
+                "(?,?,?,?,?,?)";
 
         PreparedStatement pst = c.prepareStatement(sql);
          pst.setInt(1, obj.getId());             
         pst.setString(2, obj.getTipo().toString());
         pst.setString(3, obj.getNome());
         pst.setString(4, obj.getLocal().toString());
-        pst.setObject(5, obj.getDataHora().toString());
-        pst.setInt(6, obj.getVagas());
-        pst.setInt(7, obj.getAdm().getId());
+
+        pst.setInt(5, obj.getVagas());
+        pst.setInt(6, obj.getAdm().getId());
         pst.execute();
 
         String sqlAtracaoEvento = "INSERT INTO evento_atracao (idEvento, idAtracao) VALUES (?, ?)";
@@ -70,16 +69,19 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
         }
 
     }
-    public boolean verificaValidadeId(Integer id){
-        int idMaior = 0;
-        for(Evento ev : zev.getEventos()){
-            for(Atracao atracao: ev.getAtracoes()){
-                if(atracao.getId() > idMaior ){
-                    idMaior = atracao.getId();
+    public boolean verificaValidadeId(Integer id) throws SQLException, ClassNotFoundException {
+        Connection c = ConnectionFactory.getConnection();
+        String sql = "SELECT COUNT(*) FROM evento WHERE idEvento = ?";
+
+        try (PreparedStatement pst = c.prepareStatement(sql)) {
+            pst.setInt(1, id);
+            try (ResultSet rs = pst.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1) > 0;
                 }
             }
         }
-        return id <= idMaior;
+        return false;
     }
 
     @Override
@@ -165,7 +167,7 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
 
         Connection c = ConnectionFactory.getConnection();
 
-       String sql = "SELECT e.idEvento, e.tipoEvento, e.nome as enome, e.localEvento, e.dataHora, e.vagas, e.idAdministrador, " +
+       String sql = "SELECT e.idEvento, e.tipoEvento, e.nome as enome, e.ELocal, e.dataHora, e.vagas, e.idAdministrador, " +
                     "a.idAdministrador as aidAdministrador, a.nome as anome, a.login as alogin, a.senha as asenha " +
                     "FROM evento e INNER JOIN administrador a ON e.idAdministrador = a.idAdministrador";
        
@@ -205,10 +207,10 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
         }
             Connection c = ConnectionFactory.getConnection();
 
-            String sql = "select e.idEvento,e.tipoEvento, e.nome as enome, e.ELocal, e.dataHora, e.vagas, e.idAdministrador as eidAdministrador,\n" +
-                    "a.idAdministrador as aidAdministrador, a.nome as anome, a.login as alogin, a.senha as asenha, a.idEvento as aidEvento, a.administrador as aidAdministrador\n" +
-                    "from evento e inner join administrador a on \n" +
-                    "where e.idEvento = ?";
+            String sql = "SELECT e.idEvento, e.tipoEvento, e.nome as enome, e.ELocal, e.dataHora, e.vagas, e.idAdministrador, " +
+                    "a.idAdministrador as aidAdministrador, a.nome as anome, a.login as alogin, a.senha as asenha " +
+                    "FROM evento e INNER JOIN administrador a ON e.idAdministrador = a.idAdministrador " +
+                    "WHERE e.idEvento = ?";
 
             PreparedStatement pst = c.prepareStatement(sql);
             pst.setInt(1,id);
@@ -218,10 +220,10 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
             if(rs.next()){
                 evento = new Evento();
                 evento.setNome(rs.getString("enome"));
-                evento.setId(rs.getInt("eidEvento"));
-                evento.setTipo(EtipoEvento.valueOf(rs.getString("etipoEvento")));
-                evento.setLocal(ELocal.valueOf(rs.getString("eELocal")));
-                evento.setDataHora(rs.getTimestamp("edataHora").toLocalDateTime());
+                evento.setId(rs.getInt("idEvento"));
+                evento.setTipo(EtipoEvento.valueOf(rs.getString("tipoEvento")));
+                evento.setLocal(ELocal.valueOf(rs.getString("ELocal")));
+                evento.setDataHora(rs.getTimestamp("dataHora").toLocalDateTime());
 
                 Administrador adm = new Administrador();
 

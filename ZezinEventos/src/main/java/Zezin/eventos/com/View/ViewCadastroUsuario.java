@@ -8,6 +8,7 @@ import Zezin.eventos.com.Controller.CadastroUsuarioControler;
 import Zezin.eventos.com.Controller.LoginController;
 import Zezin.eventos.com.DAO.AdministradorDAO;
 import Zezin.eventos.com.DAO.AtracaoDAO;
+import Zezin.eventos.com.DAO.EventoDAO;
 import Zezin.eventos.com.DAO.ParticipanteDAO;
 import Zezin.eventos.com.Model.Usuario.Administrador;
 import Zezin.eventos.com.Model.Usuario.Atracao;
@@ -442,6 +443,7 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
                 try {
                     new AdministradorDAO().inserir((Administrador)(usuario));
                     JOptionPane.showMessageDialog(null, "Usuário cadastrado com sucesso");
+                    this.setVisible(false);
                 }catch (Exception e){
                     JOptionPane.showMessageDialog(null, e.getMessage());
                 }
@@ -454,6 +456,11 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
             evento.setLocalString(Objects.requireNonNull(BoxElocal.getSelectedItem()).toString());
             evento.setTipoString(Objects.requireNonNull(entradaTipoEvento.getSelectedItem()).toString());
             evento.setVagas(evento.getLocal().getCapacidade());
+            evento.setAdm(new AdministradorDAO().buscarPelaChave(Integer.valueOf(entradaIdAdministrador.getText())));
+            //FALTA COLOCAR DATA
+            new EventoDAO().inserir(evento);
+            JOptionPane.showMessageDialog(null, "Evento cadastrado");
+            this.setVisible(false);
 
 
         }
