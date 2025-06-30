@@ -107,9 +107,8 @@ public class ViewPrincipal extends javax.swing.JFrame {
         bemVindo.setText("Bem vindo á ZeV");
 
         imgPrincipal.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        imgPrincipal.setIcon(new javax.swing.ImageIcon("C:\\Users\\ericp\\OneDrive\\Área de Trabalho\\JAVA2\\TRABALHO 2\\trabalho2\\ZezinEventos\\src\\main\\java\\Zezin\\eventos\\com\\View\\resorce\\img\\event-planner_icon-icons.com_58034.png")); // NOI18N
 
-        saudacaoNome.setBackground(new java.awt.Color(204, 255, 204));
+        saudacaoNome.setBackground(new java.awt.Color(0, 153, 153));
         saudacaoNome.setFont(new java.awt.Font("Haettenschweiler", 0, 36)); // NOI18N
         saudacaoNome.setForeground(new java.awt.Color(255, 255, 255));
         saudacaoNome.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -136,7 +135,6 @@ public class ViewPrincipal extends javax.swing.JFrame {
         );
 
         jMenuBar1.setBackground(new java.awt.Color(0, 204, 204));
-        jMenuBar1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
         jMenuBar1.setForeground(new java.awt.Color(51, 51, 51));
 
         menuCadastro.setBackground(new java.awt.Color(0, 153, 153));

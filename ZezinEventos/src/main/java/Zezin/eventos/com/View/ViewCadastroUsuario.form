@@ -213,16 +213,16 @@
           </Properties>
         </Component>
         <Component class="javax.swing.JTextField" name="entradaDeBome">
+          <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Haettenschweiler" size="12" style="0"/>
+            </Property>
+          </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="entradaDeNome"/>
           </Events>
         </Component>
         <Component class="javax.swing.JLabel" name="jLabel2">
-          <Properties>
-            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="2" name="C:\Users\ericp\OneDrive\&#xc1;rea de Trabalho\JAVA2\TRABALHO 2\trabalho2\ZezinEventos\src\main\java\Zezin\eventos\com\View\resorce\img\event-planner_icon-icons.com_58034.png"/>
-            </Property>
-          </Properties>
         </Component>
         <Component class="javax.swing.JLabel" name="jLabel3">
         </Component>
@@ -238,11 +238,21 @@
           </Properties>
         </Component>
         <Component class="javax.swing.JTextField" name="entradaLogin">
+          <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Haettenschweiler" size="12" style="0"/>
+            </Property>
+          </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="entradaLoginActionPerformed"/>
           </Events>
         </Component>
         <Component class="javax.swing.JPasswordField" name="entradaSenha">
+          <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Haettenschweiler" size="12" style="0"/>
+            </Property>
+          </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="entradaSenhaActionPerformed"/>
           </Events>
@@ -283,6 +293,9 @@
         </Component>
         <Component class="javax.swing.JComboBox" name="entradaAtracao">
           <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Haettenschweiler" size="12" style="0"/>
+            </Property>
             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
               <StringArray count="4">
                 <StringItem index="0" value="Palestrante"/>
@@ -311,6 +324,11 @@
           </Properties>
         </Component>
         <Component class="javax.swing.JTextField" name="entradaDePreco">
+          <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Haettenschweiler" size="12" style="0"/>
+            </Property>
+          </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="entradaDePrecoActionPerformed"/>
           </Events>
@@ -331,6 +349,9 @@
         </Component>
         <Component class="javax.swing.JComboBox" name="BoxElocal">
           <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Haettenschweiler" size="12" style="0"/>
+            </Property>
             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
               <StringArray count="8">
                 <StringItem index="0" value="Palcom"/>
@@ -364,6 +385,9 @@
         </Component>
         <Component class="javax.swing.JComboBox" name="entradaTipoEvento">
           <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Haettenschweiler" size="12" style="0"/>
+            </Property>
             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
               <StringArray count="5">
                 <StringItem index="0" value="Palestra"/>
@@ -401,6 +425,11 @@
           </Properties>
         </Component>
         <Component class="javax.swing.JTextField" name="entradaHor&#xe1;rio">
+          <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Haettenschweiler" size="12" style="0"/>
+            </Property>
+          </Properties>
         </Component>
         <Component class="javax.swing.JLabel" name="TextoIdAdministrador">
           <Properties>
@@ -414,6 +443,11 @@
           </Properties>
         </Component>
         <Component class="javax.swing.JTextField" name="entradaIdAdministrador">
+          <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Haettenschweiler" size="12" style="0"/>
+            </Property>
+          </Properties>
         </Component>
         <Component class="javax.swing.JButton" name="btnCadastrar">
           <Properties>

@@ -337,15 +337,12 @@
         <Component class="javax.swing.JLabel" name="imgPrincipal">
           <Properties>
             <Property name="horizontalAlignment" type="int" value="0"/>
-            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="2" name="C:\Users\ericp\OneDrive\&#xc1;rea de Trabalho\JAVA2\TRABALHO 2\trabalho2\ZezinEventos\src\main\java\Zezin\eventos\com\View\resorce\img\event-planner_icon-icons.com_58034.png"/>
-            </Property>
           </Properties>
         </Component>
         <Component class="javax.swing.JLabel" name="saudacaoNome">
           <Properties>
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="cc" green="ff" red="cc" type="rgb"/>
+              <Color blue="99" green="99" red="0" type="rgb"/>
             </Property>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Haettenschweiler" size="36" style="0"/>

@@ -113,28 +113,25 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
         textoNome.setForeground(new java.awt.Color(255, 255, 255));
         textoNome.setText("Nome");
 
+        entradaDeBome.setFont(new java.awt.Font("Haettenschweiler", 0, 12)); // NOI18N
         entradaDeBome.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                try {
-                    entradaDeNome(evt);
-                } catch (Exception e) {
-                    throw new RuntimeException(e);
-                }
+                entradaDeNome(evt);
             }
         });
-
-        jLabel2.setIcon(new javax.swing.ImageIcon("C:\\Users\\ericp\\OneDrive\\Área de Trabalho\\JAVA2\\TRABALHO 2\\trabalho2\\ZezinEventos\\src\\main\\java\\Zezin\\eventos\\com\\View\\resorce\\img\\event-planner_icon-icons.com_58034.png")); // NOI18N
 
         textoLogin.setFont(new java.awt.Font("Haettenschweiler", 0, 18)); // NOI18N
         textoLogin.setForeground(new java.awt.Color(255, 255, 255));
         textoLogin.setText("Login");
 
+        entradaLogin.setFont(new java.awt.Font("Haettenschweiler", 0, 12)); // NOI18N
         entradaLogin.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 entradaLoginActionPerformed(evt);
             }
         });
 
+        entradaSenha.setFont(new java.awt.Font("Haettenschweiler", 0, 12)); // NOI18N
         entradaSenha.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 entradaSenhaActionPerformed(evt);
@@ -154,6 +151,7 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
         textoAtracao.setForeground(new java.awt.Color(255, 255, 255));
         textoAtracao.setText("Tipo de Atração");
 
+        entradaAtracao.setFont(new java.awt.Font("Haettenschweiler", 0, 12)); // NOI18N
         entradaAtracao.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Palestrante", "Músico", "Grupo", "StundUP" }));
         entradaAtracao.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -165,6 +163,7 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
         textoPrecoAtracao.setForeground(new java.awt.Color(255, 255, 255));
         textoPrecoAtracao.setText("Preço da Atração");
 
+        entradaDePreco.setFont(new java.awt.Font("Haettenschweiler", 0, 12)); // NOI18N
         entradaDePreco.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 entradaDePrecoActionPerformed(evt);
@@ -175,6 +174,7 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
         textoLocal.setForeground(new java.awt.Color(255, 255, 255));
         textoLocal.setText("Local");
 
+        BoxElocal.setFont(new java.awt.Font("Haettenschweiler", 0, 12)); // NOI18N
         BoxElocal.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Palcom", "Praça Citica", "PEC", "Teatro Central", "Cultual", "Musaka", "Dance", " " }));
         BoxElocal.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -186,6 +186,7 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
         textoTipoEvento.setForeground(new java.awt.Color(255, 255, 255));
         textoTipoEvento.setText("Tipo de Evento");
 
+        entradaTipoEvento.setFont(new java.awt.Font("Haettenschweiler", 0, 12)); // NOI18N
         entradaTipoEvento.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Palestra", "Curso", "Oficina", "Feira", "Show" }));
 
         textoData.setFont(new java.awt.Font("Haettenschweiler", 0, 18)); // NOI18N
@@ -196,19 +197,19 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
         textoHorário.setForeground(new java.awt.Color(255, 255, 255));
         textoHorário.setText("Horário");
 
+        entradaHorário.setFont(new java.awt.Font("Haettenschweiler", 0, 12)); // NOI18N
+
         TextoIdAdministrador.setFont(new java.awt.Font("Haettenschweiler", 0, 18)); // NOI18N
         TextoIdAdministrador.setForeground(new java.awt.Color(255, 255, 255));
         TextoIdAdministrador.setText("Id Administrador");
+
+        entradaIdAdministrador.setFont(new java.awt.Font("Haettenschweiler", 0, 12)); // NOI18N
 
         btnCadastrar.setFont(new java.awt.Font("Haettenschweiler", 0, 18)); // NOI18N
         btnCadastrar.setText("Cadastrar");
         btnCadastrar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                try {
-                    btnCadastrarActionPerformed(evt);
-                } catch (Exception e) {
-                    throw new RuntimeException(e);
-                }
+                btnCadastrarActionPerformed(evt);
             }
         });
 
