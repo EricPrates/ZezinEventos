@@ -35,17 +35,18 @@
                   <Group type="102" attributes="0">
                       <Group type="103" groupAlignment="0" max="-2" attributes="0">
                           <Component id="Login" min="-2" pref="76" max="-2" attributes="0"/>
-                          <Component id="campoLogin" max="32767" attributes="0"/>
                           <Component id="senha" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="campoSenha" alignment="0" pref="190" max="32767" attributes="0"/>
+                          <Component id="campoSenha" alignment="0" pref="218" max="32767" attributes="0"/>
+                          <Component id="campoLogin" alignment="0" max="32767" attributes="0"/>
                       </Group>
-                      <EmptySpace max="32767" attributes="0"/>
+                      <EmptySpace pref="165" max="32767" attributes="0"/>
                   </Group>
                   <Group type="102" alignment="0" attributes="0">
-                      <Component id="btnEntrar" min="-2" pref="84" max="-2" attributes="0"/>
-                      <EmptySpace pref="128" max="32767" attributes="0"/>
-                      <Component id="btnNovoUsuario" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="-2" pref="63" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+                      <Component id="btnEntrar" min="-2" pref="97" max="-2" attributes="0"/>
+                      <EmptySpace max="32767" attributes="0"/>
+                      <Component id="btnNovoUsuario" min="-2" pref="110" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="55" max="-2" attributes="0"/>
                   </Group>
               </Group>
           </Group>
@@ -59,14 +60,14 @@
               <Component id="Login" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Component id="campoLogin" min="-2" max="-2" attributes="0"/>
-              <EmptySpace min="-2" pref="41" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="35" max="-2" attributes="0"/>
               <Component id="senha" min="-2" max="-2" attributes="0"/>
-              <EmptySpace max="-2" attributes="0"/>
+              <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Component id="campoSenha" min="-2" max="-2" attributes="0"/>
-              <EmptySpace pref="68" max="32767" attributes="0"/>
+              <EmptySpace pref="87" max="32767" attributes="0"/>
               <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                  <Component id="btnNovoUsuario" max="32767" attributes="0"/>
-                  <Component id="btnEntrar" pref="35" max="32767" attributes="0"/>
+                  <Component id="btnNovoUsuario" pref="35" max="32767" attributes="0"/>
+                  <Component id="btnEntrar" max="32767" attributes="0"/>
               </Group>
               <EmptySpace max="-2" attributes="0"/>
           </Group>
@@ -99,12 +100,6 @@
       </Layout>
       <SubComponents>
         <Component class="javax.swing.JLabel" name="jLabel1">
-          <Properties>
-            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="2" name="C:\Users\ericp\OneDrive\&#xc1;rea de Trabalho\JAVA2\TRABALHO 2\trabalho2\ZezinEventos\src\main\java\Zezin\eventos\com\View\resorce\img\login.png"/>
-            </Property>
-            <Property name="text" type="java.lang.String" value="jLabel1"/>
-          </Properties>
         </Component>
       </SubComponents>
     </Container>
@@ -139,6 +134,9 @@
     </Component>
     <Component class="javax.swing.JButton" name="btnEntrar">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Haettenschweiler" size="14" style="0"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Entrar"/>
       </Properties>
       <Events>
@@ -147,6 +145,9 @@
     </Component>
     <Component class="javax.swing.JButton" name="btnNovoUsuario">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Haettenschweiler" size="14" style="0"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Novo Usu&#xe1;rio"/>
       </Properties>
       <Events>

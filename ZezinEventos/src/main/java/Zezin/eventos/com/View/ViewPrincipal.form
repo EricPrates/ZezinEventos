@@ -303,7 +303,7 @@
         <DimensionLayout dim="0">
           <Group type="103" groupAlignment="0" attributes="0">
               <Component id="saudacaoNome" alignment="1" max="32767" attributes="0"/>
-              <Component id="bemVindo" alignment="1" pref="687" max="32767" attributes="0"/>
+              <Component id="bemVindo" alignment="1" pref="512" max="32767" attributes="0"/>
               <Component id="imgPrincipal" alignment="0" max="32767" attributes="0"/>
           </Group>
         </DimensionLayout>
@@ -313,7 +313,7 @@
                   <EmptySpace min="-2" pref="28" max="-2" attributes="0"/>
                   <Component id="saudacaoNome" min="-2" pref="33" max="-2" attributes="0"/>
                   <EmptySpace min="-2" max="-2" attributes="0"/>
-                  <Component id="imgPrincipal" pref="212" max="32767" attributes="0"/>
+                  <Component id="imgPrincipal" pref="214" max="32767" attributes="0"/>
                   <EmptySpace min="-2" max="-2" attributes="0"/>
                   <Component id="bemVindo" min="-2" max="-2" attributes="0"/>
                   <EmptySpace min="-2" pref="86" max="-2" attributes="0"/>
