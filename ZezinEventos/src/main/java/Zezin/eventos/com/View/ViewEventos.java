@@ -18,13 +18,12 @@ import Zezin.eventos.com.Model.ZezinEventos.Evento;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
+import java.awt.event.*;
 import java.util.ArrayList;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+
+import static Zezin.eventos.com.Controller.PrincipalController.user;
 
 /**
  *
@@ -59,13 +58,22 @@ public class ViewEventos extends JDialog {
         btnPesquisar = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         tabelaEventos = new javax.swing.JTable();
-        jTextField1 = new javax.swing.JTextField();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        entradaDePesquisa = new javax.swing.JTextField();
+        entradaComboBox = new javax.swing.JComboBox<>();
+        listarEventos = new javax.swing.JButton();
+        listarTodos = new javax.swing.JButton();
+        btnConfirma = new javax.swing.JButton();
+        textDigiteID = new javax.swing.JLabel();
+        entradaIdConfirmacao = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowOpened(java.awt.event.WindowEvent evt) {
-                formWindowOpened(evt);
+                try {
+                    formWindowOpened(evt);
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
             }
         });
 
@@ -73,12 +81,16 @@ public class ViewEventos extends JDialog {
 
         textoId.setFont(new java.awt.Font("Haettenschweiler", 0, 14)); // NOI18N
         textoId.setForeground(new java.awt.Color(255, 255, 255));
-        textoId.setText("Pesquisar Evento por ");
+        textoId.setText("Buscar Evento por ");
 
         btnPesquisar.setText("Pesquisar");
         btnPesquisar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnPesquisarActionPerformed(evt);
+                try {
+                    btnPesquisarActionPerformed(evt);
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
             }
         });
 
@@ -90,15 +102,20 @@ public class ViewEventos extends JDialog {
                 {null, null, null, null, null}
             },
             new String [] {
-                "Nome do Evento", "Local do Evento", "Tipo do evento", "Vagas", "Id do Administrador"
+                "Nome do Evento", "Local do Evento", "Tipo do evento", "Vagas", "Administrador"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Integer.class, java.lang.Integer.class
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Integer.class, java.lang.String.class
             };
 
             public Class getColumnClass(int columnIndex) {
                 return types [columnIndex];
+            }
+        });
+        tabelaEventos.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tabelaEventosMouseClicked(evt);
             }
         });
         jScrollPane1.setViewportView(tabelaEventos);
@@ -110,46 +127,104 @@ public class ViewEventos extends JDialog {
             tabelaEventos.getColumnModel().getColumn(4).setHeaderValue("Id do Administrador");
         }
 
-        jTextField1.addActionListener(new java.awt.event.ActionListener() {
+        entradaDePesquisa.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 entradaNome(evt);
             }
         });
 
-        jComboBox1.setFont(new java.awt.Font("Haettenschweiler", 0, 14)); // NOI18N
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Nome", "Id", "Vagas", "Local", " " }));
+        entradaComboBox.setFont(new java.awt.Font("Haettenschweiler", 0, 14)); // NOI18N
+        entradaComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Nome", "Id", " ", " " }));
+
+        listarEventos.setText("Listar eventos com vagas");
+        listarEventos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                try {
+                    listarEventosActionPerformed(evt);
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        });
+
+        listarTodos.setText("Listar todos");
+        listarTodos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                try {
+                    listarTodosActionPerformed(evt);
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        });
+
+        btnConfirma.setText("Confirma inscrição");
+        btnConfirma.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                try {
+                    btnConfirmaActionPerformed(evt);
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        });
+
+        textDigiteID.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        textDigiteID.setForeground(new java.awt.Color(255, 255, 255));
+        textDigiteID.setText("Digite o Id do Evento que deseja participar");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(textoId, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(34, 34, 34)
-                        .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(10, 10, 10)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(entradaComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(28, 28, 28)
+                                .addComponent(entradaDePesquisa, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnPesquisar))
+                            .addComponent(textoId, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(btnPesquisar))
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(listarEventos, javax.swing.GroupLayout.DEFAULT_SIZE, 189, Short.MAX_VALUE)
+                            .addComponent(listarTodos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(0, 19, Short.MAX_VALUE)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 745, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(19, 19, 19))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 745, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(118, 118, 118)
+                        .addComponent(textDigiteID, javax.swing.GroupLayout.PREFERRED_SIZE, 323, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(54, 54, 54)
+                        .addComponent(entradaIdConfirmacao, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnConfirma)))
+                .addGap(186, 186, 186))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(28, 28, 28)
+                .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(textoId, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(listarTodos))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(entradaDePesquisa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnPesquisar)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(textoId, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
+                    .addComponent(listarEventos)
+                    .addComponent(entradaComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 468, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnConfirma)
+                    .addComponent(textDigiteID, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(entradaIdConfirmacao, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(15, Short.MAX_VALUE))
         );
 
@@ -157,67 +232,101 @@ public class ViewEventos extends JDialog {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(27, Short.MAX_VALUE)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 780, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnConfirmaActionPerformed(ActionEvent evt) throws Exception {
+        if(user instanceof Participante) {
+            Evento evento = new EventoDAO().buscarPelaChave(Integer.valueOf(entradaIdConfirmacao.getText()));
+            new ParticipanteDAO().associarEventoAParticipante((Participante) usuario, evento);
+        }
+    }
+
+    private void tabelaEventosMouseClicked(MouseEvent evt) {
+    }
+
     private void formWindowOpened(WindowEvent evt) throws Exception {
 //GEN-FIRST:event_formWindowOpened
         ArrayList <Evento> eventos = new ArrayList<>();
-        if(usuario == null) {
 
-        }
-        else{
-            entradaId.setVisible(false);
-            textoId.setVisible(false);
-            btnPesquisar.setVisible(false);
             if(usuario instanceof Administrador){
-               eventos.add(new EventoDAO().buscarPelaChave(1));
+                textDigiteID.setVisible(false);
+                btnConfirma.setVisible(false);
+                textDigiteID.setVisible(false);
+                eventos = new  AdministradorDAO().carregarEventos((Administrador)(usuario));
                 preencherTabela(eventos);
             }
             if(usuario instanceof Participante){
+
                 eventos = new ParticipanteDAO().carregarEventos((usuario).getId());
                 preencherTabela(eventos);
             }
             if(usuario instanceof Atracao){
+                textDigiteID.setVisible(false);
+                btnConfirma.setVisible(false);
+                textDigiteID.setVisible(false);
                 eventos = new AtracaoDAO().carregarEventos((usuario).getId());
                 preencherTabela(eventos);
             }
-        }
 
     }//GEN-LAST:event_formWindowOpened
 
     private void btnPesquisarActionPerformed(ActionEvent evt) throws Exception {//GEN-FIRST:event_btnPesquisarActionPerformed
-      try{
-          Evento evento = new EventoDAO().buscarPelaChave(Integer.valueOf(entradaId.getText()));
+        if (entradaComboBox.getSelectedItem().toString().equalsIgnoreCase("id")) {
+        try {
+              Evento evento = new EventoDAO().buscarPelaChave(Integer.valueOf(entradaDePesquisa.getText()));
 
-          DefaultTableModel listaEventos = (DefaultTableModel) tabelaEventos.getModel();
-          while (listaEventos.getRowCount() > 0){
-              listaEventos.removeRow(0);
+              DefaultTableModel listaEventos = (DefaultTableModel) tabelaEventos.getModel();
+              while (listaEventos.getRowCount() > 0) {
+                  listaEventos.removeRow(0);
+              }
+              String[] linha = {evento.getNome(), evento.getLocal().toString(), evento.getVagas() + "", new AdministradorDAO().buscarPelaChave(evento.getAdm().getId()).getNome()};
+              listaEventos.addRow(linha);
+          }catch(Exception e){
+              JOptionPane.showMessageDialog(null, "O campo de pesquisa não pode ser nulo");
           }
-          String [] linha = {evento.getNome(), evento.getLocal().toString(), evento.getVagas()+"", new AdministradorDAO().buscarPelaChave(evento.getAdm().getId()).getNome()};
-          listaEventos.addRow(linha);
-      }catch (Exception e){
-          JOptionPane.showMessageDialog(null, e.getMessage());
       }
+      if(entradaComboBox.getSelectedItem().toString().equalsIgnoreCase("Nome")) {
+          try {
+              Evento evento = new EventoDAO().buscarPeloNome(entradaDePesquisa.getText());
 
+              DefaultTableModel listaEventos = (DefaultTableModel) tabelaEventos.getModel();
+              while (listaEventos.getRowCount() > 0) {
+                  listaEventos.removeRow(0);
+              }
+              String[] linha = {evento.getNome(), evento.getLocal().toString(), evento.getVagas() + "", new AdministradorDAO().buscarPelaChave(evento.getAdm().getId()).getNome()};
+              listaEventos.addRow(linha);
+          }catch(Exception e){
+              JOptionPane.showMessageDialog(null, e.getMessage());
+          }
+      }
     }//GEN-LAST:event_btnPesquisarActionPerformed
 
     private void entradaNome(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_entradaNome
         // TODO add your handling code here:
     }//GEN-LAST:event_entradaNome
+
+    private void listarEventosActionPerformed(java.awt.event.ActionEvent evt) throws Exception {//GEN-FIRST:event_listarEventosActionPerformed
+        preencherTabela(new ViewEventosController().listarEventosComVagas());
+    }//GEN-LAST:event_listarEventosActionPerformed
+
+    private void listarTodosActionPerformed(java.awt.event.ActionEvent evt) throws Exception {//GEN-FIRST:event_listarTodosActionPerformed
+        preencherTabela(new EventoDAO().buscarTodos());
+    }//GEN-LAST:event_listarTodosActionPerformed
+
+    private void btConfirmaActionPerformed(java.awt.event.ActionEvent evt) throws Exception {
+//GEN-FIRST:event_btConfirmaActionPerformed
+
+    }//GEN-LAST:event_btConfirmaActionPerformed
+
 
     private void preencherTabela(ArrayList<Evento> eventos) {
         DefaultTableModel listaEventos = (DefaultTableModel) tabelaEventos.getModel();
@@ -225,7 +334,7 @@ public class ViewEventos extends JDialog {
             listaEventos.removeRow(0);
         }
         for(Evento evento: eventos) {
-            String [] linha = {evento.getNome(), evento.getLocal().toString(), evento.getTipo()+"", evento.getAdm().getNome(), String.valueOf(evento.getAdm().getId())};
+            String [] linha = {evento.getNome(), evento.getLocal().toString(), evento.getTipo()+"",evento.getVagas() +"",evento.getAdm().getNome(), String.valueOf(evento.getAdm().getId())};
             listaEventos.addRow(linha);
         }
     }
@@ -273,12 +382,17 @@ public class ViewEventos extends JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnConfirma;
     private javax.swing.JButton btnPesquisar;
-    private javax.swing.JComboBox<String> jComboBox1;
+    private javax.swing.JComboBox<String> entradaComboBox;
+    private javax.swing.JTextField entradaDePesquisa;
+    private javax.swing.JTextField entradaIdConfirmacao;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextField jTextField1;
+    private javax.swing.JButton listarEventos;
+    private javax.swing.JButton listarTodos;
     private javax.swing.JTable tabelaEventos;
+    private javax.swing.JLabel textDigiteID;
     private javax.swing.JLabel textoId;
     // End of variables declaration//GEN-END:variables
 }

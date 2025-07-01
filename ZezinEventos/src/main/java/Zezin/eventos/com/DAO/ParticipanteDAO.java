@@ -18,6 +18,22 @@ import java.util.ArrayList;
 import static Zezin.eventos.com.Main.zev;
 
 public class ParticipanteDAO implements IGenericsDAO <Participante, Integer>, IUserDAO <Participante> {
+    public void associarEventoAParticipante(Participante participante, Evento evento) throws Exception {
+        if (participante.getId() == 0) {
+            throw new Exception("O participante precisa estar cadastrado no banco");
+        }
+
+        Connection c = ConnectionFactory.getConnection();
+
+        String sql = "INSERT INTO evento_participante (idEvento, idParticipante) VALUES (?, ?)";
+
+        try (PreparedStatement pst = c.prepareStatement(sql)) {
+            pst.setInt(1, evento.getId());
+            pst.setInt(2, participante.getId());
+
+            pst.executeUpdate();
+        }
+    }
     @Override
     public void inserir(Participante obj) throws Exception {
         if (obj.getNome().isEmpty()) {
@@ -50,10 +66,10 @@ public class ParticipanteDAO implements IGenericsDAO <Participante, Integer>, IU
             }
         }
 
-        String sqlAtracaoEvento =  "INSERT INTO evento_participante (idEvento, idParticipante" +
+        String sqlParticipanteEvento =  "INSERT INTO evento_participante (idEvento, idParticipante" +
                 ") VALUES (?, ?)";;
 
-        PreparedStatement pstEA = c.prepareStatement(sqlAtracaoEvento);
+        PreparedStatement pstEA = c.prepareStatement(sqlParticipanteEvento);
 
         for(Evento evento : obj.getEventos()){
             pstEA.setInt(1, evento.getId());

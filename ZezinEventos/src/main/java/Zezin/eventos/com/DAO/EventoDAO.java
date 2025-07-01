@@ -289,4 +289,41 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
         }
         return lista;
     }
+
+    public Evento buscarPeloNome(String nome) throws Exception {
+        Connection c = ConnectionFactory.getConnection();
+
+        String sql = "SELECT e.idEvento, e.tipoEvento, e.nome as enome, e.ELocal, e.dataHora, e.vagas, e.idAdministrador, " +
+                "a.idAdministrador as aidAdministrador, a.nome as anome, a.login as alogin, a.senha as asenha " +
+                "FROM evento e INNER JOIN administrador a ON e.idAdministrador = a.idAdministrador " +
+                "WHERE e.nome = ?";
+
+        PreparedStatement pst = c.prepareStatement(sql);
+        pst.setString(1,nome);
+
+        ResultSet rs = pst.executeQuery();
+        Evento evento = null;
+        if(rs.next()){
+            evento = new Evento();
+            evento.setNome(rs.getString("enome"));
+            evento.setId(rs.getInt("idEvento"));
+            evento.setTipo(EtipoEvento.valueOf(rs.getString("tipoEvento")));
+            evento.setLocal(ELocal.valueOf(rs.getString("ELocal")));
+            evento.setDataHora(rs.getTimestamp("dataHora").toLocalDateTime());
+
+            Administrador adm = new Administrador();
+
+            adm.setId(rs.getInt("aidAdministrador"));
+            adm.setLogin(rs.getString("alogin"));
+            adm.setSenha(rs.getString("asenha"));
+            adm.setNome(rs.getString("anome"));
+
+            evento.setAdm(adm);
+
+            evento.setAtracoes(carregarAtracoes(evento.getId()));
+            evento.setParticipantes(carregarParticipantes(evento.getId()));
+        }
+        return evento;
+    }
 }
+

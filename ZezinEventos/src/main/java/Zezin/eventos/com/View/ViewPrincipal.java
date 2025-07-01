@@ -13,6 +13,8 @@ import Zezin.eventos.com.Model.ZezinEventos.Evento;
 
 import javax.swing.*;
 
+import java.util.Objects;
+
 import static Zezin.eventos.com.Controller.PrincipalController.user;
 
 /**
@@ -94,6 +96,9 @@ public class ViewPrincipal extends javax.swing.JFrame {
         setBackground(new java.awt.Color(0, 153, 153));
         setResizable(false);
         addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowClosed(java.awt.event.WindowEvent evt) {
+                formWindowClosed(evt);
+            }
             public void windowOpened(java.awt.event.WindowEvent evt) {
                 formWindowOpened(evt);
             }
@@ -107,6 +112,7 @@ public class ViewPrincipal extends javax.swing.JFrame {
         bemVindo.setText("Bem vindo á ZeV");
 
         imgPrincipal.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        imgPrincipal.setIcon(new javax.swing.ImageIcon("C:\\Users\\ericp\\OneDrive\\Área de Trabalho\\JAVA2\\TRABALHO 2\\trabalho2\\ZezinEventos\\src\\main\\java\\Zezin\\eventos\\com\\View\\resorce\\img\\event-planner_icon-icons.com_58034.png")); // NOI18N
 
         saudacaoNome.setBackground(new java.awt.Color(0, 153, 153));
         saudacaoNome.setFont(new java.awt.Font("Haettenschweiler", 0, 36)); // NOI18N
@@ -119,7 +125,7 @@ public class ViewPrincipal extends javax.swing.JFrame {
         painelPrincipalLayout.setHorizontalGroup(
             painelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(saudacaoNome, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(bemVindo, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 512, Short.MAX_VALUE)
+            .addComponent(bemVindo, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 486, Short.MAX_VALUE)
             .addComponent(imgPrincipal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         painelPrincipalLayout.setVerticalGroup(
@@ -128,13 +134,14 @@ public class ViewPrincipal extends javax.swing.JFrame {
                 .addGap(28, 28, 28)
                 .addComponent(saudacaoNome, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(imgPrincipal, javax.swing.GroupLayout.DEFAULT_SIZE, 214, Short.MAX_VALUE)
+                .addComponent(imgPrincipal, javax.swing.GroupLayout.DEFAULT_SIZE, 202, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(bemVindo)
                 .addGap(86, 86, 86))
         );
 
         jMenuBar1.setBackground(new java.awt.Color(0, 204, 204));
+        jMenuBar1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
         jMenuBar1.setForeground(new java.awt.Color(51, 51, 51));
 
         menuCadastro.setBackground(new java.awt.Color(0, 153, 153));
@@ -296,7 +303,9 @@ public class ViewPrincipal extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(painelPrincipal, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(painelPrincipal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 27, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -365,6 +374,10 @@ public class ViewPrincipal extends javax.swing.JFrame {
     private void meusEventosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_meusEventosActionPerformed
         new ViewEventos(this, true, user).setVisible(true);
     }//GEN-LAST:event_meusEventosActionPerformed
+
+    private void formWindowClosed(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosed
+        user = null;
+    }//GEN-LAST:event_formWindowClosed
 
     /**
      * @param args the command line arguments

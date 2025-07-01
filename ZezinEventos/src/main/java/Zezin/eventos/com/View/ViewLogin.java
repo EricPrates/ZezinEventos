@@ -6,9 +6,12 @@ package Zezin.eventos.com.View;
 
 import Zezin.eventos.com.Controller.LoginController;
 import Zezin.eventos.com.Controller.PrincipalController;
+import Zezin.eventos.com.Model.Usuario.Participante;
 import Zezin.eventos.com.Model.Usuario.Usuario;
 
 import javax.swing.*;
+
+import java.util.Arrays;
 
 import static Zezin.eventos.com.Controller.PrincipalController.user;
 
@@ -48,6 +51,11 @@ public class ViewLogin extends javax.swing.JDialog {
         setAlwaysOnTop(true);
         setLocation(new java.awt.Point(400, 200));
         setModal(true);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowOpened(java.awt.event.WindowEvent evt) {
+                formWindowOpened(evt);
+            }
+        });
 
         jPanel1.setBackground(new java.awt.Color(0, 153, 153));
 
@@ -157,7 +165,9 @@ public class ViewLogin extends javax.swing.JDialog {
     private void btnEntrarActionPerformed(java.awt.event.ActionEvent evt) {
 //GEN-FIRST:event_btnEntrarActionPerformed
         try {
-            Usuario user = new LoginController().verificaLogin( campoLogin.getText(), campoSenha.getText());
+            Usuario user = new LoginController().verificaLogin(
+                    campoLogin.getText(),
+                    new String(campoSenha.getPassword()));
             if (user == null){
                 campoLogin.setText("");
                 campoSenha.setText("");
@@ -180,12 +190,16 @@ public class ViewLogin extends javax.swing.JDialog {
 
     private void clickNovoUsuario(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_clickNovoUsuario
         this.setVisible(false);
-        if(user == null) {
-            user = new Usuario();
-            new ViewCadastroUsuario(this, true).setVisible(true);
-        }
+            Usuario participante = new Participante();
+            new ViewCadastroUsuario(this, true, participante).setVisible(true);
+
 
     }//GEN-LAST:event_clickNovoUsuario
+
+    private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
+        user = null;
+        // TODO add your handling code here:
+    }//GEN-LAST:event_formWindowOpened
 
     private void btnNovoUsuarioActionPerformed(java.awt.event.ActionEvent evt) {
         

@@ -47,7 +47,7 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
     }
     public ViewCadastroUsuario(ViewLogin parent, boolean modal) {
         super(parent, modal);
-        this.usuario = new Usuario();
+        this.usuario = new Participante();
         initComponents();
 
     }
@@ -58,7 +58,11 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
 
     }
 
-
+    public ViewCadastroUsuario(ViewLogin parent, boolean modal, Usuario usuario) {
+        super(parent, modal);
+        this.usuario = usuario;
+        initComponents();
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -116,7 +120,11 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
         entradaDeBome.setFont(new java.awt.Font("Haettenschweiler", 0, 12)); // NOI18N
         entradaDeBome.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                entradaDeNome(evt);
+                try {
+                    entradaDeNome(evt);
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
             }
         });
 
@@ -209,7 +217,11 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
         btnCadastrar.setText("Cadastrar");
         btnCadastrar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnCadastrarActionPerformed(evt);
+                try {
+                    btnCadastrarActionPerformed(evt);
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
             }
         });
 
@@ -403,9 +415,12 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) throws Exception {
         if(usuario != null){
             String login = entradaLogin.getText();
-            String senha = Arrays.toString(entradaSenha.getPassword());
+            String senha = new String(entradaSenha.getPassword());
         try {
-            new LoginController().verificaLogin(login, senha);
+            if(new LoginController().verificarExistenciaDeLoginSenha(login, senha)){
+                new LoginController().verificaLogin(login, senha);
+            }
+
         }catch (Exception e){
             e.getMessage();
 
@@ -435,7 +450,10 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
                 try {
                     new ParticipanteDAO().inserir((Participante) (usuario));
                     JOptionPane.showMessageDialog(null, "Usuário cadastrado com sucesso");
-                }catch (Exception e){
+                    this.setVisible(false);
+
+
+                ;}catch (Exception e){
                     JOptionPane.showMessageDialog(null, e.getMessage());
 
                 }
