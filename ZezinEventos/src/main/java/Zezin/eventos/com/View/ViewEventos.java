@@ -17,11 +17,13 @@ import Zezin.eventos.com.Model.ZezinEventos.Evento;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableModel;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.ArrayList;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.stream.Collectors;
 
 import static Zezin.eventos.com.Controller.PrincipalController.user;
 
@@ -31,6 +33,7 @@ import static Zezin.eventos.com.Controller.PrincipalController.user;
  */
 public class ViewEventos extends JDialog {
     private Usuario usuario;
+    
     /**
      * Creates new form ViewEventos
      */
@@ -96,21 +99,28 @@ public class ViewEventos extends JDialog {
 
         tabelaEventos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null}
             },
             new String [] {
-                "Nome do Evento", "Local do Evento", "Tipo do evento", "Vagas", "Administrador"
+                "Nome do Evento", "Local do Evento", "Tipo do evento", "Vagas", "Id Evento", "Data", "Atrações"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Integer.class, java.lang.String.class
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Integer.class, java.lang.Integer.class, java.lang.Object.class, java.lang.Object.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {
                 return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
             }
         });
         tabelaEventos.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -119,13 +129,6 @@ public class ViewEventos extends JDialog {
             }
         });
         jScrollPane1.setViewportView(tabelaEventos);
-        if (tabelaEventos.getColumnModel().getColumnCount() > 0) {
-            tabelaEventos.getColumnModel().getColumn(0).setHeaderValue("Nome do Evento");
-            tabelaEventos.getColumnModel().getColumn(1).setHeaderValue("Local do Evento");
-            tabelaEventos.getColumnModel().getColumn(2).setHeaderValue("Tipo do evento");
-            tabelaEventos.getColumnModel().getColumn(3).setHeaderValue("Vagas");
-            tabelaEventos.getColumnModel().getColumn(4).setHeaderValue("Id do Administrador");
-        }
 
         entradaDePesquisa.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -172,6 +175,12 @@ public class ViewEventos extends JDialog {
         textDigiteID.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         textDigiteID.setForeground(new java.awt.Color(255, 255, 255));
         textDigiteID.setText("Digite o Id do Evento que deseja participar");
+
+        entradaIdConfirmacao.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                entradaIdConfirmacaoActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -244,13 +253,22 @@ public class ViewEventos extends JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnConfirmaActionPerformed(ActionEvent evt) throws Exception {
+
         if(user instanceof Participante) {
-            Evento evento = new EventoDAO().buscarPelaChave(Integer.valueOf(entradaIdConfirmacao.getText()));
-            new ParticipanteDAO().associarEventoAParticipante((Participante) usuario, evento);
+            int idEVento = Integer.parseInt(entradaIdConfirmacao.getText());
+
+            Evento evento = new EventoDAO().buscarPelaChave(idEVento);
+            new ParticipanteDAO().associarEventoAParticipante((Participante) user, evento);
+            JOptionPane.showMessageDialog(null, "Inscrição confirmada");
+        }
+        else{
+            JOptionPane.showMessageDialog(null, "Inscrição não confirmada");
         }
     }
 
     private void tabelaEventosMouseClicked(MouseEvent evt) {
+
+
     }
 
     private void formWindowOpened(WindowEvent evt) throws Exception {
@@ -260,23 +278,18 @@ public class ViewEventos extends JDialog {
             if(usuario instanceof Administrador){
                 textDigiteID.setVisible(false);
                 btnConfirma.setVisible(false);
-                textDigiteID.setVisible(false);
-                eventos = new  AdministradorDAO().carregarEventos((Administrador)(usuario));
-                preencherTabela(eventos);
-            }
-            if(usuario instanceof Participante){
+                entradaIdConfirmacao.setVisible(false);
 
-                eventos = new ParticipanteDAO().carregarEventos((usuario).getId());
-                preencherTabela(eventos);
             }
+
             if(usuario instanceof Atracao){
                 textDigiteID.setVisible(false);
                 btnConfirma.setVisible(false);
                 textDigiteID.setVisible(false);
-                eventos = new AtracaoDAO().carregarEventos((usuario).getId());
-                preencherTabela(eventos);
-            }
 
+            }
+        eventos = new EventoDAO().buscarTodos();
+        preencherTabela(eventos);
     }//GEN-LAST:event_formWindowOpened
 
     private void btnPesquisarActionPerformed(ActionEvent evt) throws Exception {//GEN-FIRST:event_btnPesquisarActionPerformed
@@ -327,6 +340,10 @@ public class ViewEventos extends JDialog {
 
     }//GEN-LAST:event_btConfirmaActionPerformed
 
+    private void entradaIdConfirmacaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_entradaIdConfirmacaoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_entradaIdConfirmacaoActionPerformed
+
 
     private void preencherTabela(ArrayList<Evento> eventos) {
         DefaultTableModel listaEventos = (DefaultTableModel) tabelaEventos.getModel();
@@ -334,8 +351,12 @@ public class ViewEventos extends JDialog {
             listaEventos.removeRow(0);
         }
         for(Evento evento: eventos) {
-            String [] linha = {evento.getNome(), evento.getLocal().toString(), evento.getTipo()+"",evento.getVagas() +"",evento.getAdm().getNome(), String.valueOf(evento.getAdm().getId())};
-            listaEventos.addRow(linha);
+            String atracoes = evento.getAtracoes().stream()
+                    .map(Atracao::getNome)
+                    .collect(Collectors.joining(", "));
+                String[] linha = {evento.getNome(), evento.getLocal().toString(), evento.getTipo() + "", evento.getVagas() + "", String.valueOf(evento.getId()), String.valueOf(evento.getDataHora()), atracoes};
+                listaEventos.addRow(linha);
+
         }
     }
 

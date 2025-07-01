@@ -141,38 +141,40 @@
             <Component class="javax.swing.JTable" name="tabelaEventos">
               <Properties>
                 <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
-                  <Table columnCount="5" rowCount="4">
-                    <Column editable="true" title="Nome do Evento" type="java.lang.String"/>
-                    <Column editable="true" title="Local do Evento" type="java.lang.String"/>
-                    <Column editable="true" title="Tipo do evento" type="java.lang.String"/>
-                    <Column editable="true" title="Vagas" type="java.lang.Integer"/>
-                    <Column editable="true" title="Administrador" type="java.lang.String"/>
+                  <Table columnCount="7" rowCount="4">
+                    <Column editable="false" title="Nome do Evento" type="java.lang.String"/>
+                    <Column editable="false" title="Local do Evento" type="java.lang.String"/>
+                    <Column editable="false" title="Tipo do evento" type="java.lang.String"/>
+                    <Column editable="false" title="Vagas" type="java.lang.Integer"/>
+                    <Column editable="false" title="Id Evento" type="java.lang.Integer"/>
+                    <Column editable="false" title="Data" type="java.lang.Object"/>
+                    <Column editable="false" title="Atra&#xe7;&#xf5;es" type="java.lang.Object"/>
                   </Table>
                 </Property>
                 <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
                   <TableColumnModel selectionModel="0">
                     <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
-                      <Title value="Nome do Evento"/>
+                      <Title/>
                       <Editor/>
                       <Renderer/>
                     </Column>
                     <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
-                      <Title value="Local do Evento"/>
+                      <Title/>
                       <Editor/>
                       <Renderer/>
                     </Column>
                     <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
-                      <Title value="Tipo do evento"/>
+                      <Title/>
                       <Editor/>
                       <Renderer/>
                     </Column>
                     <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
-                      <Title value="Vagas"/>
+                      <Title/>
                       <Editor/>
                       <Renderer/>
                     </Column>
                     <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
-                      <Title value="Id do Administrador"/>
+                      <Title/>
                       <Editor/>
                       <Renderer/>
                     </Column>
@@ -247,6 +249,9 @@
           </Properties>
         </Component>
         <Component class="javax.swing.JTextField" name="entradaIdConfirmacao">
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="entradaIdConfirmacaoActionPerformed"/>
+          </Events>
         </Component>
       </SubComponents>
     </Container>

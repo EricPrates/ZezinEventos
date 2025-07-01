@@ -180,6 +180,7 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
         ArrayList <Evento> lista = new ArrayList<>();
         while (rs.next()){
             Evento evento = new Evento();
+            evento.setId(rs.getInt("idEvento"));
             evento.setTipo(EtipoEvento.valueOf(rs.getString("tipoEvento")));
             evento.setNome(rs.getString("enome"));
             evento.setLocal(ELocal.valueOf(rs.getString("ELocal")));
