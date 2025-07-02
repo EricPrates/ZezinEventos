@@ -14,10 +14,44 @@ import com.sun.source.tree.WhileLoopTree;
 
 import java.sql.*;
 import java.util.ArrayList;
+import java.util.Map;
 
 import static Zezin.eventos.com.Main.zev;
 
 public class ParticipanteDAO implements IGenericsDAO <Participante, Integer>, IUserDAO <Participante> {
+    public void salvarAvaliacoes(Participante participante) throws Exception {
+        Connection c = ConnectionFactory.getConnection();
+
+
+        String sqlDelete = "DELETE FROM avaliacoes WHERE idParticipante = ?";
+        PreparedStatement pstDelete = c.prepareStatement(sqlDelete);
+        pstDelete.setInt(1, participante.getId());
+        pstDelete.executeUpdate();
+
+        String sql = "INSERT INTO avaliacoes (idParticipante, idEvento, nota) VALUES (?, ?, ?)";
+        PreparedStatement pst = c.prepareStatement(sql);
+
+        for (Map.Entry<Integer, Integer> entry : participante.getAvaliacoes().entrySet()) {
+            pst.setInt(1, participante.getId());
+            pst.setInt(2, entry.getKey());
+            pst.setInt(3, entry.getValue());
+            pst.executeUpdate();
+        }
+
+    }
+    private void carregarAvaliacoes(Participante participante) throws Exception {
+        Connection c = ConnectionFactory.getConnection();
+        String sql = "SELECT idEvento, nota FROM avaliacoes WHERE idParticipante = ?";
+
+        try (PreparedStatement pst = c.prepareStatement(sql)) {
+            pst.setInt(1, participante.getId());
+            ResultSet rs = pst.executeQuery();
+
+            while (rs.next()) {
+                participante.avaliarEvento(rs.getInt("idEvento"), rs.getInt("nota"));
+            }
+        }
+    }
     public void associarEventoAParticipante(Participante participante, Evento evento) throws Exception {
         if (participante.getId() == 0) {
             throw new Exception("O participante precisa estar cadastrado no banco");
@@ -214,6 +248,7 @@ public class ParticipanteDAO implements IGenericsDAO <Participante, Integer>, IU
         participante.setNome(rs.getString("nome"));
         participante.setLogin(rs.getString("login"));
         participante.setSenha(rs.getString("senha"));
+        carregarAvaliacoes(participante);
         participante.setEventos(carregarEventos(id));
         return participante;
     }
