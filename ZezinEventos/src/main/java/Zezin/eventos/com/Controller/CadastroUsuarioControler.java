@@ -16,7 +16,7 @@ import static Zezin.eventos.com.Controller.PrincipalController.user;
 
 public class CadastroUsuarioControler {
 
-    public void habilitarTelaDeCadastro(Usuario usuario,JLabel textoAtracao, JComboBox entradaAtracao, JLabel textoPrecoAtracao, JTextField entradaDePreco, JLabel textoLocal, JComboBox BoxElocal, JLabel textoTipoEvento, JComboBox entradaTipoEvento, JLabel textoData, JTextField textoEntradadata, JLabel textoHorário, JTextField entradaHorário, JLabel TextoIdAdministrador, JTextField entradaIdAdministrador ){
+    public void habilitarTelaDeCadastro( Usuario usuario,JLabel textoAtracao, JComboBox entradaAtracao, JLabel textoPrecoAtracao, JTextField entradaDePreco, JLabel textoLocal, JComboBox BoxElocal, JLabel textoTipoEvento, JComboBox entradaTipoEvento, JLabel textoData, JTextField textoEntradadata, JLabel textoHorário, JTextField entradaHorário, JLabel TextoIdAdministrador, JTextField entradaIdAdministrador ){
         if(usuario instanceof Atracao){
             textoLocal.setVisible(false);
             BoxElocal.setVisible(false);
@@ -52,7 +52,7 @@ public class CadastroUsuarioControler {
     }
 
 
-    public void habilitarTelaDeCadastro(Evento evento, JLabel textoSenha, JPasswordField entradaSenha, JLabel textoLogin, JTextField entradaLogin, JLabel textoAtracao, JComboBox<String> entradaAtracao, JLabel textoPrecoAtracao, JTextField entradaDePreco) {
+    public void habilitarTelaDeCadastro(JLabel textoEventoID, JTextField entradaEventoId, Evento evento, JLabel textoSenha, JPasswordField entradaSenha, JLabel textoLogin, JTextField entradaLogin, JLabel textoAtracao, JComboBox<String> entradaAtracao, JLabel textoPrecoAtracao, JTextField entradaDePreco) {
         textoLogin.setVisible(false);
         entradaLogin.setVisible(false);
         textoAtracao.setVisible(false);
@@ -61,5 +61,7 @@ public class CadastroUsuarioControler {
         entradaDePreco.setVisible(false);
         textoSenha.setVisible(false);
         entradaSenha.setVisible(false);
+        entradaEventoId.setVisible(false);
+        textoEventoID.setVisible(false);
     }
 }

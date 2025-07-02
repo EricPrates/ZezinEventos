@@ -33,7 +33,7 @@ import static Zezin.eventos.com.Controller.PrincipalController.user;
  */
 public class ViewEventos extends JDialog {
     private Usuario usuario;
-    
+
     /**
      * Creates new form ViewEventos
      */

@@ -117,7 +117,7 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
     }
 
     @Override
-    public ArrayList buscarTodos() throws Exception {
+    public ArrayList<Atracao> buscarTodos() throws Exception {
 
         Connection c = ConnectionFactory.getConnection();
         String sql = "SELECT `atracao`.`idAtracao`,\n" +
@@ -125,12 +125,13 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
                 "    `atracao`.`login`,\n" +
                 "    `atracao`.`senha`,\n" +
                 "    `atracao`.`ETipoAtracao`,\n" +
-                "    `atracao`.`preco`,\n" +
+                "    `atracao`.`preco`\n" +
                 "FROM `zezineventos`.`atracao` ";
 
-        ArrayList <Atracao> lista = new ArrayList<>();
-        PreparedStatement pst = c.prepareStatement(sql);
 
+
+        PreparedStatement pst = c.prepareStatement(sql);
+        ArrayList <Atracao> lista = new ArrayList<>();
         ResultSet rs = pst.executeQuery();
         while (rs.next()){
             Atracao atracao = new Atracao();
@@ -138,7 +139,7 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
             atracao.setNome(rs.getString("nome"));
             atracao.setLogin(rs.getString("login"));
             atracao.setSenha(rs.getString("senha"));
-            atracao.setETipoAtracao(ETipoAtracao.valueOf(rs.getString("ETipoAtracao")));
+            atracao.setETipoAtracao(String.valueOf(ETipoAtracao.valueOf(rs.getString("ETipoAtracao"))));
             atracao.setPreco(rs.getDouble("preco"));
             atracao.setEventos(carregarEventos(atracao.getId()));
             lista.add(atracao);
@@ -174,7 +175,7 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
             atracao.setNome(rs.getString("nome"));
             atracao.setLogin(rs.getString("login"));
             atracao.setSenha(rs.getString("senha"));
-            atracao.setETipoAtracao(ETipoAtracao.valueOf(rs.getString("ETipoAtracao")));
+            atracao.setETipoAtracao(String.valueOf(ETipoAtracao.valueOf(rs.getString("ETipoAtracao"))));
             atracao.setEventos(carregarEventos(id));
         return atracao;
 
@@ -206,7 +207,7 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
 
         atracao.setId(rs.getInt("idAtracao"));
         atracao.setNome(rs.getString("nome"));
-        atracao.setETipoAtracao(ETipoAtracao.valueOf(rs.getString("ETipoAtracao")));
+        atracao.setETipoAtracao(String.valueOf(ETipoAtracao.valueOf(rs.getString("ETipoAtracao"))));
         atracao.setPreco(rs.getDouble("preco"));
         atracao.setLogin(rs.getString("login"));
         atracao.setSenha(rs.getString("senha"));

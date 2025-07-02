@@ -26,22 +26,6 @@ public class Atracao extends Usuario{
     }
 
 
-
-    public void setETipoAtracaoString(String tipoAtracao) {
-
-        switch (tipoAtracao.toUpperCase()){
-            case "PALESTRANTE" : this.tipoAtracao = ETipoAtracao.PALESTRANTE;
-            break;
-            case "MÚSICO" : this.tipoAtracao = ETipoAtracao.MUSICO;
-            break;
-            case "GRUPO" : this.tipoAtracao = ETipoAtracao.GRUPO;
-            break;
-            case "STUNDUP" : this.tipoAtracao = ETipoAtracao.STUNDUP;
-            break;
-
-        }
-    }
-
     public double getPreco() {
         return preco;
     }
@@ -50,6 +34,18 @@ public class Atracao extends Usuario{
         this.preco = preco;
     }
 
-    public void setETipoAtracao(ETipoAtracao eTipoAtracao) {
+    public void setETipoAtracao(String tipoAtracao) {
+        switch (tipoAtracao.toUpperCase()){
+            case "PALESTRANTE" : this.tipoAtracao = ETipoAtracao.PALESTRANTE;
+                break;
+            case "MUSICO" : this.tipoAtracao = ETipoAtracao.MUSICO;
+                break;
+            case "GRUPO" : this.tipoAtracao = ETipoAtracao.GRUPO;
+                break;
+            case "STUNDUP" : this.tipoAtracao = ETipoAtracao.STUNDUP;
+                break;
+
+        }
     }
+
 }
