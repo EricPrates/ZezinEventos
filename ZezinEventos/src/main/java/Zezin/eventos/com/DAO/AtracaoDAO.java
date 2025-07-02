@@ -53,11 +53,12 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
         pst.execute();
 
         if(obj.getEventos() != null) {
-            inserirEventos(obj, c);
+            inserirEventos(obj);
         }
     }
-    public void inserirEventos(Atracao atracao, Connection c) throws Exception {
+    public void inserirEventos(Atracao atracao) throws Exception {
 
+        Connection c = ConnectionFactory.getConnection();
 
         String sqlAtracaoEvento =  "INSERT INTO evento_atracao (idEvento, idAtracao) VALUES (?, ?)";
 
@@ -112,7 +113,7 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
         pstAE.setInt(1, obj.getId());
         pstAE.executeUpdate();
 
-        inserirEventos(obj,c);
+        inserirEventos(obj);
 
     }
 

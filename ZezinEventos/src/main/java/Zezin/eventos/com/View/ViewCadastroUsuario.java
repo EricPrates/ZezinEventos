@@ -472,13 +472,13 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
                 if(entradaEventoId.getText() != null){
                     Evento ev = new EventoDAO().buscarPelaChave(Integer.valueOf(entradaEventoId.getText()));
                     if(ev != null){
-                        usuario.addEventos(evento);
+                        new AtracaoDAO().inserirEventos((Atracao) (usuario));
+                        JOptionPane.showMessageDialog(null, "Atração cadastrada");
+                        this.setVisible(false);
                     }
                 }
 
-                    new AtracaoDAO().inserir((Atracao) (usuario));
-                    JOptionPane.showMessageDialog(null, "Atração cadastrada");
-                    this.setVisible(false);
+
 
             }
             if(usuario instanceof Participante){

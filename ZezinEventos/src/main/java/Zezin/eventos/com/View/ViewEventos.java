@@ -258,6 +258,8 @@ public class ViewEventos extends JDialog {
             int idEVento = Integer.parseInt(entradaIdConfirmacao.getText());
 
             Evento evento = new EventoDAO().buscarPelaChave(idEVento);
+            evento.confirmarPresenca(1);
+            new EventoDAO().alterar(evento);
             new ParticipanteDAO().associarEventoAParticipante((Participante) user, evento);
             JOptionPane.showMessageDialog(null, "Inscrição confirmada");
         }
