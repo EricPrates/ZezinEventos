@@ -18,6 +18,20 @@ import java.util.ArrayList;
 import static Zezin.eventos.com.Main.zev;
 
 public class EventoDAO implements IGenericsDAO<Evento, Integer> {
+    public double calcularMediaAvaliacoes(int idEvento) throws SQLException, ClassNotFoundException {
+        Connection c = ConnectionFactory.getConnection();
+        String sql = "SELECT AVG(nota) as media FROM avaliacoes WHERE idEvento = ?";
+
+        try (PreparedStatement pst = c.prepareStatement(sql)) {
+            pst.setInt(1, idEvento);
+            ResultSet rs = pst.executeQuery();
+
+            if (rs.next()) {
+                return rs.getDouble("media");
+            }
+            return 0;
+        }
+    }
     @Override
     public void inserir(Evento obj) throws Exception {
         if (obj.getNome().isEmpty()) {
@@ -36,7 +50,7 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
                 "(?,?,?,?,?,?)";
 
         PreparedStatement pst = c.prepareStatement(sql);
-         pst.setInt(1, obj.getId());             
+
         pst.setString(2, obj.getTipo().toString());
         pst.setString(3, obj.getNome());
         pst.setString(4, obj.getLocal().toString());

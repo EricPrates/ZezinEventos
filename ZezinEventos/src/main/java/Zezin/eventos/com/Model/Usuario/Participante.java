@@ -23,9 +23,7 @@ public class Participante extends Usuario{
         }
         avaliacoes.put(idEvento, nota);
     }
-    public Integer getNotaEvento(int idEvento){
-        return avaliacoes.get(idEvento);
-    }
+
 
     public Map<Integer, Integer> getAvaliacoes() {
         return avaliacoes;

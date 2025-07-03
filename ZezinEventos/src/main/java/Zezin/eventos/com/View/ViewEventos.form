@@ -71,10 +71,16 @@
                           <Component id="jScrollPane1" min="-2" pref="745" max="-2" attributes="0"/>
                       </Group>
                       <Group type="102" alignment="1" attributes="0">
-                          <EmptySpace min="-2" pref="118" max="-2" attributes="0"/>
-                          <Component id="textDigiteID" min="-2" pref="323" max="-2" attributes="0"/>
-                          <EmptySpace min="-2" pref="54" max="-2" attributes="0"/>
+                          <EmptySpace max="-2" attributes="0"/>
+                          <Component id="textDigiteID" min="-2" pref="157" max="-2" attributes="0"/>
+                          <EmptySpace max="-2" attributes="0"/>
                           <Component id="entradaIdConfirmacao" min="-2" pref="71" max="-2" attributes="0"/>
+                          <EmptySpace type="separate" max="-2" attributes="0"/>
+                          <Component id="textoNota" min="-2" pref="100" max="-2" attributes="0"/>
+                          <EmptySpace max="-2" attributes="0"/>
+                          <Component id="entradaNota" min="-2" pref="71" max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
+                          <Component id="btnAvaliar" min="-2" pref="129" max="-2" attributes="0"/>
                           <EmptySpace max="32767" attributes="0"/>
                           <Component id="btnConfirma" min="-2" max="-2" attributes="0"/>
                       </Group>
@@ -105,6 +111,9 @@
                       <Component id="btnConfirma" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="textDigiteID" alignment="3" max="32767" attributes="0"/>
                       <Component id="entradaIdConfirmacao" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="btnAvaliar" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="entradaNota" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="textoNota" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace pref="15" max="32767" attributes="0"/>
               </Group>
@@ -141,7 +150,7 @@
             <Component class="javax.swing.JTable" name="tabelaEventos">
               <Properties>
                 <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
-                  <Table columnCount="7" rowCount="4">
+                  <Table columnCount="8" rowCount="4">
                     <Column editable="false" title="Nome do Evento" type="java.lang.String"/>
                     <Column editable="false" title="Local do Evento" type="java.lang.String"/>
                     <Column editable="false" title="Tipo do evento" type="java.lang.String"/>
@@ -149,6 +158,7 @@
                     <Column editable="false" title="Id Evento" type="java.lang.Integer"/>
                     <Column editable="false" title="Data" type="java.lang.Object"/>
                     <Column editable="false" title="Atra&#xe7;&#xf5;es" type="java.lang.Object"/>
+                    <Column editable="false" title="Avalia&#xe7;&#xf5;es" type="java.lang.Object"/>
                   </Table>
                 </Property>
                 <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
@@ -245,13 +255,34 @@
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="ff" green="ff" red="ff" type="rgb"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="Digite o Id do Evento que deseja participar"/>
+            <Property name="text" type="java.lang.String" value="Digite o Id do Evento"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JTextField" name="entradaIdConfirmacao">
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="entradaIdConfirmacaoActionPerformed"/>
           </Events>
+        </Component>
+        <Component class="javax.swing.JButton" name="btnAvaliar">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Avaliar"/>
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAvaliarActionPerformed"/>
+          </Events>
+        </Component>
+        <Component class="javax.swing.JTextField" name="entradaNota">
+        </Component>
+        <Component class="javax.swing.JLabel" name="textoNota">
+          <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="14" style="0"/>
+            </Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="ff" green="ff" red="ff" type="rgb"/>
+            </Property>
+            <Property name="text" type="java.lang.String" value="Nota de 0 - 5"/>
+          </Properties>
         </Component>
       </SubComponents>
     </Container>

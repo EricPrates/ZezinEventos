@@ -78,7 +78,7 @@ public class AtracaoDAO implements IGenericsDAO <Atracao, Integer>, IUserDAO <At
         Connection c = ConnectionFactory.getConnection();
 
         String sql = "DELETE FROM `zezineventos`.`atracao`\n" +
-                "WHERE id = ? \n";
+                "WHERE idAtracao = ? \n";
 
         PreparedStatement pst = c.prepareStatement(sql);
         pst.setInt(1,id);

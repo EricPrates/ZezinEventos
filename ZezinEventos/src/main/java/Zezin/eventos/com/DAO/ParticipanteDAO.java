@@ -127,7 +127,7 @@ public class ParticipanteDAO implements IGenericsDAO <Participante, Integer>, IU
 
         PreparedStatement pst = c.prepareStatement(sql);
         pst.setInt(1, id);
-
+        pst.execute();
     }
 
     @Override
@@ -139,7 +139,7 @@ public class ParticipanteDAO implements IGenericsDAO <Participante, Integer>, IU
                 "SET\n" +
                 "`nome` = ?,\n" +
                 "`login` = ?,\n" +
-                "`senha` = ?,\n" +
+                "`senha` = ?\n" +
                 "WHERE `idParticipante` = ?";
 
         PreparedStatement pst = c.prepareStatement(sql);
@@ -290,7 +290,7 @@ public class ParticipanteDAO implements IGenericsDAO <Participante, Integer>, IU
         String sql= "UPDATE participante\n " +
                 "SET\n " +
                 "`senha` = md5(?) " +
-                "WHERE `id` = ?;";
+                "WHERE `idParticipante` = ?;";
 
         PreparedStatement pst = c.prepareStatement(sql);
         pst.setString(1, senha);

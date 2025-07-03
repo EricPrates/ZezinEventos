@@ -335,9 +335,6 @@ public class ViewPrincipal extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void meusEventosActionPerformed(ActionEvent evt) {
-        new ViewEventos(this, true,user).setVisible(true);
-    }
 
     private void cadastroEventoActionPerformed(java.awt.event.ActionEvent evt) {
         Evento evento = new Evento();//GEN-FIRST:event_cadastroEventoActionPerformed
@@ -410,6 +407,10 @@ public class ViewPrincipal extends javax.swing.JFrame {
     private void deletarAtracaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deletarAtracaoActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_deletarAtracaoActionPerformed
+
+    private void meusEventosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_meusEventosActionPerformed
+        new ViewEventos(this, true, user.getEventos()).setVisible(true);
+    }//GEN-LAST:event_meusEventosActionPerformed
 
     /**
      * @param args the command line arguments

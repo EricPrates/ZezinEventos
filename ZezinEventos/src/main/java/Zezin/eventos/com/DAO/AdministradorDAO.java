@@ -36,14 +36,6 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
             obj.setId(rs.getInt(1));
         }
 
-        String sqlEve = "UPDATE evento SET idAdministrador = ? WHERE idEvento = ?";
-
-        PreparedStatement pstEv = c.prepareStatement(sqlEve);
-        for (Evento eventos : obj.getEventos()) {
-            pstEv.setInt(1, obj.getId());
-            pstEv.setInt(2, eventos.getId());
-            pstEv.executeUpdate();
-        }
     }
 
     @Override
@@ -53,7 +45,7 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
         Connection c = ConnectionFactory.getConnection();
 
         String sql = "DELETE FROM `zezineventos`.`administrador`\n" +
-                "WHERE id= ? \n";
+                "WHERE idAdministrador= ? \n";
 
         PreparedStatement pst = c.prepareStatement(sql);
         pst.setInt(1, id);
@@ -185,29 +177,35 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
     }
 
     public ArrayList<Evento> carregarEventos(Administrador adm) throws Exception {
-
         Connection c = ConnectionFactory.getConnection();
 
-        String sqlEventos = "select evento.idEvento as eidEvento from evento\n" +
-                "inner join administrador on administrador.idEvento = evento.idEvento\n" +
-                "where administrador.idAdministrador = ?";
+        String sqlEventos = "SELECT idEvento, nome, tipoEvento, ELocal, dataHora, vagas " +
+                "FROM evento " +
+                "WHERE idAdministrador = ?";
 
         PreparedStatement pstEv = c.prepareStatement(sqlEventos);
         pstEv.setInt(1, adm.getId());
 
         ResultSet rse = pstEv.executeQuery();
-
         ArrayList<Evento> listaEventos = new ArrayList<>();
 
         while (rse.next()) {
             Evento evento = new Evento();
-            evento.setId(rse.getInt("eidEvento"));
-            evento = new EventoDAO().buscarPelaChave(evento.getId());
-            if (evento != null) {
-                listaEventos.add(evento);
-                evento.setAdm(adm);
-            }
+            evento.setId(rse.getInt("idEvento"));
+            evento.setNome(rse.getString("nome"));
+            evento.setTipo(EtipoEvento.valueOf(rse.getString("tipoEvento")));
+            evento.setLocal(ELocal.valueOf(rse.getString("ELocal")));
+            evento.setDataHora(rse.getTimestamp("dataHora").toLocalDateTime());
+            evento.setVagas(rse.getInt("vagas"));
+            EventoDAO eventoDAO = new EventoDAO();
+            evento.setAtracoes(eventoDAO.carregarAtracoes(evento.getId()));
+            evento.setParticipantes(eventoDAO.carregarParticipantes(evento.getId()));
+
+            evento.setAdm(adm);
+
+            listaEventos.add(evento);
         }
+
         return listaEventos;
     }
 

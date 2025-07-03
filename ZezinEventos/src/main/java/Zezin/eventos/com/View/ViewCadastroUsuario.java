@@ -122,7 +122,11 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
         entradaDeBome.setFont(new java.awt.Font("Haettenschweiler", 0, 12)); // NOI18N
         entradaDeBome.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                entradaDeNome(evt);
+                try {
+                    entradaDeNome(evt);
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
             }
         });
 
@@ -218,7 +222,11 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
         btnCadastrar.setText("Cadastrar");
         btnCadastrar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnCadastrarActionPerformed(evt);
+                try {
+                    btnCadastrarActionPerformed(evt);
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
             }
         });
 
