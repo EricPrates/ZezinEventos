@@ -40,23 +40,21 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
         Connection c = ConnectionFactory.getConnection();
 
         String sql = "INSERT INTO `zezineventos`.`evento`\n" +
-                "(`idEvento`,\n" +
-                "`tipoEvento`,\n" +
+                "(`tipoEvento`,\n" +
                 "`nome`,\n" +
                 "`ELocal`,\n" +
                 "`vagas`,\n" +
                 "`idAdministrador`)\n" +
                 "VALUES\n" +
-                "(?,?,?,?,?,?)";
+                "(?,?,?,?,?)";
 
         PreparedStatement pst = c.prepareStatement(sql);
 
-        pst.setString(2, obj.getTipo().toString());
-        pst.setString(3, obj.getNome());
-        pst.setString(4, obj.getLocal().toString());
-
-        pst.setInt(5, obj.getVagas());
-        pst.setInt(6, obj.getAdm().getId());
+        pst.setString(1, obj.getTipo().toString());
+        pst.setString(2, obj.getNome());
+        pst.setString(3, obj.getLocal().toString());
+        pst.setInt(4, obj.getVagas());
+        pst.setInt(5, obj.getAdm().getId());
         pst.execute();
 
         String sqlAtracaoEvento = "INSERT INTO evento_atracao (idEvento, idAtracao) VALUES (?, ?)";
@@ -246,7 +244,8 @@ public class EventoDAO implements IGenericsDAO<Evento, Integer> {
                 adm.setLogin(rs.getString("alogin"));
                 adm.setSenha(rs.getString("asenha"));
                 adm.setNome(rs.getString("anome"));
-
+                double media = calcularMediaAvaliacoes(id);
+                evento.setMediaAvaliacoes(media);
                 evento.setAdm(adm);
 
                 evento.setAtracoes(carregarAtracoes(id));

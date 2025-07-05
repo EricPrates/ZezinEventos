@@ -56,21 +56,23 @@
               <Group type="102" alignment="1" attributes="0">
                   <Group type="103" groupAlignment="1" attributes="0">
                       <Group type="102" attributes="0">
-                          <EmptySpace min="-2" pref="64" max="-2" attributes="0"/>
+                          <EmptySpace max="-2" attributes="0"/>
                           <Component id="textoidAtracao" min="-2" pref="70" max="-2" attributes="0"/>
-                          <EmptySpace type="separate" max="-2" attributes="0"/>
+                          <EmptySpace max="-2" attributes="0"/>
                           <Component id="entradaIdAtracao" min="-2" pref="71" max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="26" max="-2" attributes="0"/>
+                          <Component id="alterarAtracao" min="-2" max="-2" attributes="0"/>
                           <EmptySpace max="32767" attributes="0"/>
                           <Component id="textoIdEvento" min="-2" pref="67" max="-2" attributes="0"/>
-                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                          <EmptySpace type="separate" max="-2" attributes="0"/>
                           <Component id="entradaidEvento" min="-2" pref="71" max="-2" attributes="0"/>
-                          <EmptySpace min="-2" pref="130" max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="100" max="-2" attributes="0"/>
                           <Component id="btncadastrarAtracao" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <Group type="102" attributes="0">
                           <EmptySpace min="-2" pref="17" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="1" attributes="0">
-                              <Component id="jScrollPane1" pref="728" max="32767" attributes="0"/>
+                              <Component id="jScrollPane1" pref="740" max="32767" attributes="0"/>
                               <Group type="102" alignment="1" attributes="0">
                                   <Component id="jLabel1" min="-2" pref="122" max="-2" attributes="0"/>
                                   <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
@@ -112,6 +114,7 @@
                       <Component id="btncadastrarAtracao" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="textoidAtracao" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="entradaIdAtracao" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="alterarAtracao" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
               </Group>
@@ -214,6 +217,14 @@
           </Properties>
         </Component>
         <Component class="javax.swing.JTextField" name="entradaIdAtracao">
+        </Component>
+        <Component class="javax.swing.JButton" name="alterarAtracao">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Alterar atra&#xe7;&#xe3;o"/>
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="alterarAtracaoActionPerformed"/>
+          </Events>
         </Component>
       </SubComponents>
     </Container>

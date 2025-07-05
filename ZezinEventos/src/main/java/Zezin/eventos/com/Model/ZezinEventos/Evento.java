@@ -19,6 +19,7 @@ public class Evento {
     private ArrayList<Atracao> atracoes;
     private ArrayList<Participante> participantes;
     private int vagas;
+    private double media;
 
     public Evento(int id, String nome, EtipoEvento tipo, ELocal local, LocalDateTime dataHora, Administrador adm, ArrayList<Atracao> atracoes, ArrayList<Participante> participantes) {
         this.id = id;
@@ -93,7 +94,7 @@ public class Evento {
                 this.local = ELocal.CULTUAL;
                 break;
             case "MUSAKA":
-                this.local = ELocal.MUSAKA;
+                this.local = ELocal.MUSIKA;
                 break;
             case "DANCE":
                 this.local = ELocal.DANCE;
@@ -185,5 +186,9 @@ public class Evento {
                 break;
 
         }
+    }
+
+    public void setMediaAvaliacoes(double media) {
+        this.media = media;
     }
 }

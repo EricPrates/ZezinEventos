@@ -20,6 +20,7 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableModel;
 import java.awt.*;
 import java.awt.event.*;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -32,7 +33,7 @@ import static Zezin.eventos.com.Controller.PrincipalController.user;
  * @author ericp
  */
 public class ViewEventos extends JDialog {
-    private  ArrayList<Evento> eventos;
+    private  ArrayList<Evento> eventos = null;
     private Usuario usuario;
 
     /**
@@ -78,6 +79,7 @@ public class ViewEventos extends JDialog {
         btnAvaliar = new javax.swing.JButton();
         entradaNota = new javax.swing.JTextField();
         textoNota = new javax.swing.JLabel();
+        atualizarEvento = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         addWindowListener(new java.awt.event.WindowAdapter() {
@@ -199,9 +201,20 @@ public class ViewEventos extends JDialog {
             }
         });
 
-        textoNota.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        textoNota.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         textoNota.setForeground(new java.awt.Color(255, 255, 255));
-        textoNota.setText("Nota de 0 - 5");
+        textoNota.setText("Nota de 1 - 5");
+
+        atualizarEvento.setText("Atualizar Evento");
+        atualizarEvento.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                try {
+                    atualizarEventoActionPerformed(evt);
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -226,19 +239,27 @@ public class ViewEventos extends JDialog {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 745, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(textDigiteID, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(textDigiteID, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(6, 6, 6)
+                                .addComponent(textoNota, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(entradaIdConfirmacao, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(textoNota, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(entradaNota, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(24, 24, 24)
-                        .addComponent(btnAvaliar, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(btnConfirma)))
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(entradaNota, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnAvaliar, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(entradaIdConfirmacao, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnConfirma)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(atualizarEvento)
+                                .addGap(0, 0, Short.MAX_VALUE)))))
                 .addGap(186, 186, 186))
         );
         jPanel1Layout.setVerticalGroup(
@@ -257,14 +278,22 @@ public class ViewEventos extends JDialog {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 468, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnConfirma)
-                    .addComponent(textDigiteID, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(entradaIdConfirmacao, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnAvaliar)
-                    .addComponent(entradaNota, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(textoNota))
-                .addContainerGap(15, Short.MAX_VALUE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(btnConfirma)
+                            .addComponent(textDigiteID, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(entradaIdConfirmacao, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(atualizarEvento))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(textoNota)
+                            .addComponent(entradaNota, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(btnAvaliar)))
+                .addContainerGap())
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -305,13 +334,15 @@ public class ViewEventos extends JDialog {
 
     private void formWindowOpened(WindowEvent evt) throws Exception {
 //GEN-FIRST:event_formWindowOpened
-        ArrayList <Evento> eventos = new ArrayList<>();
+
 
             if(usuario instanceof Administrador){
                 textDigiteID.setVisible(false);
                 btnConfirma.setVisible(false);
                 entradaIdConfirmacao.setVisible(false);
-
+                btnAvaliar.setVisible(false);
+                entradaNota.setVisible(false);
+                textoNota.setVisible(false);
             }
 
             if(usuario instanceof Atracao){
@@ -320,16 +351,13 @@ public class ViewEventos extends JDialog {
                 textDigiteID.setVisible(false);
 
             }
-            if(user.getEventos() != null){
-                btnConfirma.setVisible(false);
-                listarTodos.setVisible(false);
-                listarEventos.setVisible(false);
-            }
-            if(user.getEventos() == null){
-                JOptionPane.showMessageDialog(null, "VocÊ não possui eventos confirmados");
-            }
-        eventos = new EventoDAO().buscarTodos();
-        preencherTabela(eventos);
+
+
+        if (eventos != null) {
+            eventos = new EventoDAO().buscarTodos();
+            preencherTabela(eventos);
+        }
+
     }//GEN-LAST:event_formWindowOpened
 
     private void btnPesquisarActionPerformed(ActionEvent evt) throws Exception {//GEN-FIRST:event_btnPesquisarActionPerformed
@@ -393,13 +421,17 @@ public class ViewEventos extends JDialog {
                 ((Participante)user).avaliarEvento(idEvento, nota);
                 new ParticipanteDAO().salvarAvaliacoes(((Participante)user));
 
-                preencherTabela(new ParticipanteDAO().carregarEventos(user.getId()));
+                preencherTabela(new EventoDAO().buscarTodos());
 
             }
     } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }//GEN-LAST:event_btnAvaliarActionPerformed
+
+    private void atualizarEventoActionPerformed(java.awt.event.ActionEvent evt) throws Exception {//GEN-FIRST:event_atualizarEventoActionPerformed
+        new ViewCadastroUsuario(this, true, new EventoDAO().buscarPelaChave(Integer.valueOf(entradaIdConfirmacao.getText())), "alterarEvento");
+    }//GEN-LAST:event_atualizarEventoActionPerformed
 
 
     private void preencherTabela(ArrayList<Evento> eventos) {
@@ -411,7 +443,17 @@ public class ViewEventos extends JDialog {
             String atracoes = evento.getAtracoes().stream()
                     .map(Atracao::getNome)
                     .collect(Collectors.joining(", "));
-                String[] linha = {evento.getNome(), evento.getLocal().toString(), evento.getTipo() + "", evento.getVagas() + "", String.valueOf(evento.getId()), String.valueOf(evento.getDataHora()), atracoes, };
+
+            double mediaAvaliacoes = 0;
+            try {
+                mediaAvaliacoes = new EventoDAO().calcularMediaAvaliacoes(evento.getId());
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            } catch (ClassNotFoundException e) {
+                throw new RuntimeException(e);
+            }
+
+            String[] linha = {evento.getNome(), evento.getLocal().toString(), evento.getTipo() + "", evento.getVagas() + "", String.valueOf(evento.getId()), String.valueOf(evento.getDataHora()), atracoes, mediaAvaliacoes + " *" };
                 listaEventos.addRow(linha);
 
         }
@@ -460,6 +502,7 @@ public class ViewEventos extends JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton atualizarEvento;
     private javax.swing.JButton btnAvaliar;
     private javax.swing.JButton btnConfirma;
     private javax.swing.JButton btnPesquisar;

@@ -7,10 +7,12 @@ package Zezin.eventos.com.View;
 import Zezin.eventos.com.DAO.AtracaoDAO;
 import Zezin.eventos.com.DAO.EventoDAO;
 import Zezin.eventos.com.Model.Usuario.Atracao;
+import Zezin.eventos.com.Model.Usuario.Usuario;
 import Zezin.eventos.com.Model.ZezinEventos.Evento;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+import java.awt.*;
 import java.util.ArrayList;
 import java.util.stream.Collectors;
 
@@ -19,12 +21,13 @@ import java.util.stream.Collectors;
  * @author ericp
  */
 public class ViewAtracao extends javax.swing.JDialog {
-
+    private String origem;
     /**
      * Creates new form ViewAtracao
      */
-    public ViewAtracao(java.awt.Frame parent, boolean modal) {
+    public ViewAtracao(Frame parent, boolean modal, String origem) {
         super(parent, modal);
+        this.origem = origem;
         initComponents();
     }
 
@@ -50,6 +53,7 @@ public class ViewAtracao extends javax.swing.JDialog {
         btncadastrarAtracao = new javax.swing.JButton();
         textoidAtracao = new javax.swing.JLabel();
         entradaIdAtracao = new javax.swing.JTextField();
+        alterarAtracao = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         addWindowListener(new java.awt.event.WindowAdapter() {
@@ -153,6 +157,17 @@ public class ViewAtracao extends javax.swing.JDialog {
         textoidAtracao.setForeground(new java.awt.Color(255, 255, 255));
         textoidAtracao.setText("Id Atração");
 
+        alterarAtracao.setText("Alterar atração");
+        alterarAtracao.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                try {
+                    alterarAtracaoActionPerformed(evt);
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -160,20 +175,22 @@ public class ViewAtracao extends javax.swing.JDialog {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(64, 64, 64)
+                        .addContainerGap()
                         .addComponent(textoidAtracao, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(entradaIdAtracao, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(26, 26, 26)
+                        .addComponent(alterarAtracao)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(textoIdEvento, javax.swing.GroupLayout.PREFERRED_SIZE, 67, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGap(18, 18, 18)
                         .addComponent(entradaidEvento, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(130, 130, 130)
+                        .addGap(100, 100, 100)
                         .addComponent(btncadastrarAtracao))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(17, 17, 17)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 728, Short.MAX_VALUE)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 740, Short.MAX_VALUE)
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(0, 0, Short.MAX_VALUE))
@@ -206,7 +223,8 @@ public class ViewAtracao extends javax.swing.JDialog {
                     .addComponent(entradaidEvento, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btncadastrarAtracao)
                     .addComponent(textoidAtracao)
-                    .addComponent(entradaIdAtracao, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(entradaIdAtracao, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(alterarAtracao))
                 .addContainerGap())
         );
 
@@ -242,9 +260,15 @@ public class ViewAtracao extends javax.swing.JDialog {
     }//GEN-LAST:event_btnListarTodosActionPerformed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) throws Exception {//GEN-FIRST:event_formWindowOpened
+        if(origem.equalsIgnoreCase("alterar")){
+            textoIdEvento.setVisible(false);
+            entradaidEvento.setVisible(false);
+            btncadastrarAtracao.setVisible(false);
+        }
         ArrayList atracao = new ArrayList<>();
         atracao = new AtracaoDAO().buscarTodos();
         preencherTabela(atracao);
+
     }//GEN-LAST:event_formWindowOpened
 
     private void btnPesquisarActionPerformed(java.awt.event.ActionEvent evt) throws Exception {
@@ -279,6 +303,11 @@ public class ViewAtracao extends javax.swing.JDialog {
             preencherTabela(new AtracaoDAO().buscarTodos());
         }
     }//GEN-LAST:event_btncadastrarAtracaoActionPerformed
+
+    private void alterarAtracaoActionPerformed(java.awt.event.ActionEvent evt) throws Exception {//GEN-FIRST:event_alterarAtracaoActionPerformed
+       Usuario atracao = new AtracaoDAO().buscarPelaChave(Integer.valueOf(entradaIdAtracao.getText()));
+       new ViewCadastroUsuario(this, true, atracao, "alteraAtracao").setVisible(true);
+    }//GEN-LAST:event_alterarAtracaoActionPerformed
     private void preencherTabela(ArrayList<Atracao> atracaos) {
         DefaultTableModel listaAtracoes = (DefaultTableModel) tabelaAtracao.getModel();
         while (listaAtracoes.getRowCount() > 0){
@@ -330,7 +359,7 @@ public class ViewAtracao extends javax.swing.JDialog {
         /* Create and display the dialog */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                ViewAtracao dialog = new ViewAtracao(new javax.swing.JFrame(), true);
+                ViewAtracao dialog = new ViewAtracao(new javax.swing.JFrame(), true, "alterar");
                 dialog.addWindowListener(new java.awt.event.WindowAdapter() {
                     @Override
                     public void windowClosing(java.awt.event.WindowEvent e) {
@@ -343,6 +372,7 @@ public class ViewAtracao extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton alterarAtracao;
     private javax.swing.JComboBox<String> boxNomeID;
     private javax.swing.JButton btnListarTodos;
     private javax.swing.JButton btnPesquisar;

@@ -185,17 +185,9 @@
             <Property name="text" type="java.lang.String" value="Eventos"/>
           </Properties>
           <SubComponents>
-            <MenuItem class="javax.swing.JMenuItem" name="eventosDisponiveis">
-              <Properties>
-                <Property name="text" type="java.lang.String" value="Eventos "/>
-              </Properties>
-              <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="eventosDisponiveisActionPerformed"/>
-              </Events>
-            </MenuItem>
             <MenuItem class="javax.swing.JMenuItem" name="meusEventos">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Meus Eventos"/>
+                <Property name="text" type="java.lang.String" value=" Eventos"/>
               </Properties>
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="meusEventosActionPerformed"/>
@@ -205,8 +197,11 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Alterar Evento"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="atualizarEventosActionPerformed"/>
+              </Events>
             </MenuItem>
-            <MenuItem class="javax.swing.JMenuItem" name="jMenuItem6">
+            <MenuItem class="javax.swing.JMenuItem" name="deletarEvento">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Deletar Evento"/>
               </Properties>

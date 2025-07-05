@@ -250,6 +250,7 @@ public class ParticipanteDAO implements IGenericsDAO <Participante, Integer>, IU
         participante.setSenha(rs.getString("senha"));
         carregarAvaliacoes(participante);
         participante.setEventos(carregarEventos(id));
+        carregarAvaliacoes(participante);
         return participante;
     }
 

@@ -11,8 +11,6 @@ import Zezin.eventos.com.Model.Usuario.Participante;
 import Zezin.eventos.com.Model.Usuario.Usuario;
 import Zezin.eventos.com.Model.ZezinEventos.Evento;
 
-import java.awt.event.ActionEvent;
-
 import static Zezin.eventos.com.Controller.PrincipalController.user;
 
 /**
@@ -69,10 +67,9 @@ public class ViewPrincipal extends javax.swing.JFrame {
         cadastroAdministrador = new javax.swing.JMenuItem();
         cadastroAtracao = new javax.swing.JMenuItem();
         menuEvento = new javax.swing.JMenu();
-        eventosDisponiveis = new javax.swing.JMenuItem();
         meusEventos = new javax.swing.JMenuItem();
         atualizarEventos = new javax.swing.JMenuItem();
-        jMenuItem6 = new javax.swing.JMenuItem();
+        deletarEvento = new javax.swing.JMenuItem();
         menuAtracao = new javax.swing.JMenu();
         buscarAtracoes = new javax.swing.JMenuItem();
         alterarAtracao = new javax.swing.JMenuItem();
@@ -228,15 +225,7 @@ public class ViewPrincipal extends javax.swing.JFrame {
 
         menuEvento.setText("Eventos");
 
-        eventosDisponiveis.setText("Eventos ");
-        eventosDisponiveis.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                eventosDisponiveisActionPerformed(evt);
-            }
-        });
-        menuEvento.add(eventosDisponiveis);
-
-        meusEventos.setText("Meus Eventos");
+        meusEventos.setText(" Eventos");
         meusEventos.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 meusEventosActionPerformed(evt);
@@ -245,10 +234,15 @@ public class ViewPrincipal extends javax.swing.JFrame {
         menuEvento.add(meusEventos);
 
         atualizarEventos.setText("Alterar Evento");
+        atualizarEventos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                atualizarEventosActionPerformed(evt);
+            }
+        });
         menuEvento.add(atualizarEventos);
 
-        jMenuItem6.setText("Deletar Evento");
-        menuEvento.add(jMenuItem6);
+        deletarEvento.setText("Deletar Evento");
+        menuEvento.add(deletarEvento);
 
         jMenuBar1.add(menuEvento);
 
@@ -351,18 +345,21 @@ public class ViewPrincipal extends javax.swing.JFrame {
             menuCadastro.setVisible(false);
             menuParticipante.setVisible(false);
             deletarAtracao.setVisible(false);
-
+            atualizarEventos.setVisible(false);
+            deletarAtracao.setVisible(false);
+            atualizarParticipante.setVisible(false);
+            deletarEvento.setVisible(false);
         }
 
     }//GEN-LAST:event_formWindowOpened
 
     private void buscarAtracoesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buscarAtracoesActionPerformed
-        new ViewAtracao(this, true).setVisible(true);// TODO add your handling code here:
+        new ViewAtracao(this, true, "alterar").setVisible(true);// TODO add your handling code here:
     }//GEN-LAST:event_buscarAtracoesActionPerformed
 
     private void cadastroAtracaoMouseClicked(java.awt.event.MouseEvent evt) {
         Usuario atracao = new Atracao();
-        ViewCadastroUsuario vcu = new ViewCadastroUsuario(this, true, atracao);
+        ViewCadastroUsuario vcu = new ViewCadastroUsuario(this, true, "cadastro");
         vcu.setVisible(true);
 
     }
@@ -386,17 +383,15 @@ public class ViewPrincipal extends javax.swing.JFrame {
         user = null;
     }//GEN-LAST:event_formWindowClosed
 
-    private void eventosDisponiveisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_eventosDisponiveisActionPerformed
-        new ViewEventos(this, true, user).setVisible(true);        // TODO add your handling code here:
-    }//GEN-LAST:event_eventosDisponiveisActionPerformed
-
     private void alterarAtracaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_alterarAtracaoActionPerformed
-        // TODO add your handling code here:
+        new ViewAtracao(this, true, "alterar");
     }//GEN-LAST:event_alterarAtracaoActionPerformed
 
     private void logarOutroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logarOutroActionPerformed
         user = null;
+        this.setVisible(false);
         new ViewLogin(this,true).setVisible(true);
+        this.setVisible(true);
     }//GEN-LAST:event_logarOutroActionPerformed
 
     private void sairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sairActionPerformed
@@ -411,6 +406,11 @@ public class ViewPrincipal extends javax.swing.JFrame {
     private void meusEventosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_meusEventosActionPerformed
         new ViewEventos(this, true, user.getEventos()).setVisible(true);
     }//GEN-LAST:event_meusEventosActionPerformed
+
+    private void atualizarEventosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_atualizarEventosActionPerformed
+       Evento evento = new Evento();                                               
+        new ViewCadastroUsuario(this,true, evento).setVisible(true);
+    }//GEN-LAST:event_atualizarEventosActionPerformed
 
     /**
      * @param args the command line arguments
@@ -459,7 +459,7 @@ public class ViewPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenuItem cadastroParticipante;
     private javax.swing.JMenu cadastroUsuario;
     private javax.swing.JMenuItem deletarAtracao;
-    private javax.swing.JMenuItem eventosDisponiveis;
+    private javax.swing.JMenuItem deletarEvento;
     private javax.swing.JLabel imgPrincipal;
     private javax.swing.JCheckBoxMenuItem jCheckBoxMenuItem1;
     private javax.swing.JCheckBoxMenuItem jCheckBoxMenuItem2;
@@ -481,7 +481,6 @@ public class ViewPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenuItem jMenuItem10;
     private javax.swing.JMenuItem jMenuItem11;
     private javax.swing.JMenuItem jMenuItem2;
-    private javax.swing.JMenuItem jMenuItem6;
     private javax.swing.JMenuItem jMenuItem8;
     private javax.swing.JMenuItem jMenuItem9;
     private javax.swing.JRadioButton jRadioButton1;

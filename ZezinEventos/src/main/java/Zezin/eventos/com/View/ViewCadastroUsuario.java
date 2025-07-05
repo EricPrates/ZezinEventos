@@ -31,6 +31,7 @@ import java.util.Objects;
  */
 public class ViewCadastroUsuario extends javax.swing.JDialog {
 
+    private  String origem;
     private  Evento evento;
     private  Usuario usuario;
 
@@ -61,6 +62,27 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
     public ViewCadastroUsuario(ViewLogin parent, boolean modal, Usuario usuario) {
         super(parent, modal);
         this.usuario = usuario;
+        initComponents();
+    }
+
+    public ViewCadastroUsuario(ViewPrincipal parent, boolean modal, String origem) {
+        super(parent, modal);
+        this.usuario = usuario;
+        this.origem = origem;
+        initComponents();
+    }
+
+    public ViewCadastroUsuario(ViewAtracao parent, boolean modal, Usuario atracao, String origem) {
+        super(parent, modal);
+        this.usuario = atracao;
+        this.origem = origem;
+        initComponents();
+    }
+
+    public ViewCadastroUsuario(ViewEventos parent, boolean modal,Evento evento, String alterarEvento) {
+        super(parent, modal);
+        this.evento = evento;
+        this.origem = origem;
         initComponents();
     }
 
@@ -125,13 +147,12 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
                 try {
                     entradaDeNome(evt);
                 } catch (Exception e) {
-                    throw new RuntimeException(e);
                 }
             }
         });
 
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Zezin/eventos/com/View/resorce/img/event-planner_icon-icons.com_58034.png"))); // NOI18N
+        jLabel2.setIcon(new javax.swing.ImageIcon("C:\\Users\\ericp\\OneDrive\\Área de Trabalho\\JAVA2\\TRABALHO 2\\trabalho2\\ZezinEventos\\src\\main\\java\\Zezin\\eventos\\com\\View\\resorce\\img\\event-planner_icon-icons.com_58034.png")); // NOI18N
 
         textoLogin.setFont(new java.awt.Font("Haettenschweiler", 0, 18)); // NOI18N
         textoLogin.setForeground(new java.awt.Color(255, 255, 255));
@@ -309,12 +330,12 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
                         .addGap(59, 59, 59)
                         .addComponent(btnSair, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(entradaEventoId, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(60, Short.MAX_VALUE))
+                .addContainerGap(48, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(129, 129, 129)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -357,13 +378,11 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
                                 .addGap(18, 18, 18)
                                 .addComponent(textoAtracao)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(entradaAtracao, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-                .addGap(12, 12, 12)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(entradaHorário, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(15, 15, 15)
-                        .addComponent(textoPrecoAtracao)))
+                                .addComponent(entradaAtracao, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(entradaHorário, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(27, 27, 27)
+                .addComponent(textoPrecoAtracao)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(TextoIdAdministrador)
@@ -389,13 +408,17 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
@@ -433,6 +456,7 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
             new CadastroUsuarioControler().habilitarTelaDeCadastro(textoEventoID,entradaEventoId, evento,textoSenha,entradaSenha, textoLogin,entradaLogin,textoAtracao, entradaAtracao, textoPrecoAtracao, entradaDePreco );
         }
 
+
     }                                 
 
     private void entradaDePrecoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_entradaDePrecoActionPerformed
@@ -465,6 +489,7 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
             usuario.setNome(entradaDeBome.getText());
             usuario.setLogin(login);
             usuario.setSenha(senha);
+
             if(usuario instanceof Atracao){
                 ( (Atracao)usuario).setETipoAtracao((Objects.requireNonNull(entradaAtracao.getSelectedItem())).toString());
                 try {
@@ -475,8 +500,16 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
                 }
                 if(entradaEventoId.getText() != null){
                     Evento ev = new EventoDAO().buscarPelaChave(Integer.valueOf(entradaEventoId.getText()));
+                    usuario.addEventos(ev);
                     if(ev != null){
+
                         new AtracaoDAO().inserirEventos((Atracao) (usuario));
+                        if(origem.equalsIgnoreCase("alterarAtracao")){
+                            new AtracaoDAO().alterar((Atracao) (usuario));
+                        }
+                        else {
+                            new AtracaoDAO().inserir((Atracao) (usuario));
+                        }
                         JOptionPane.showMessageDialog(null, "Atração cadastrada");
                         this.setVisible(false);
                     }
@@ -509,7 +542,16 @@ public class ViewCadastroUsuario extends javax.swing.JDialog {
         }
 
     }else {
-
+            if(origem.equalsIgnoreCase("alterarEvento")){
+                evento.setNome(entradaDeBome.getText());
+                evento.setLocalString(Objects.requireNonNull(BoxElocal.getSelectedItem()).toString());
+                evento.setTipoString(Objects.requireNonNull(entradaTipoEvento.getSelectedItem()).toString());
+                evento.setVagas(evento.getLocal().getCapacidade());
+                evento.setAdm(new AdministradorDAO().buscarPelaChave(Integer.valueOf(entradaIdAdministrador.getText())));
+                new EventoDAO().inserir(evento);
+                JOptionPane.showMessageDialog(null, "Evento alterado");
+                this.setVisible(false);
+            }
             evento.setNome(entradaDeBome.getText());
             evento.setLocalString(Objects.requireNonNull(BoxElocal.getSelectedItem()).toString());
             evento.setTipoString(Objects.requireNonNull(entradaTipoEvento.getSelectedItem()).toString());

@@ -226,5 +226,22 @@ public class AdministradorDAO implements IGenericsDAO <Administrador, Integer>, 
 
         return buscarPelaChave(id);
     }
+
+    public static void main(String[] args) throws Exception {
+            try {
+                Administrador novoAdmin = new Administrador();
+                novoAdmin.setNome("Eric");
+                novoAdmin.setLogin("ericP");
+                novoAdmin.setSenha("senha123");
+                novoAdmin.setEventos(new ArrayList<>());
+                AdministradorDAO adminDAO = new AdministradorDAO();
+
+                System.out.println("Administrador cadastrado com sucesso! ID: " + novoAdmin.getId());
+                adminDAO.inserir(novoAdmin);
+            } catch (Exception e){
+                    e.getMessage();
+            }
+        }
+
 }
 
